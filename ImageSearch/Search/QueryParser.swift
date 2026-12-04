@@ -16,19 +16,20 @@ enum MetaPredicate: Sendable, Hashable {
         }
     }
 
+    /// 界面上显示的名字（跟着界面语言）
     var title: String {
         switch self {
-        case .screenshot: return "截图"
-        case .favorite: return "个人收藏"
-        case .selfie: return "自拍"
-        case .panorama: return "全景"
-        case .livePhoto: return "实况照片"
-        case .portrait: return "人像模式"
-        case .faces(let n): return n >= 3 ? "多人合影" : "有人脸"
-        case .qrCode: return "二维码"
-        case .barcode: return "条形码"
-        case .hasText: return "含文字"
-        case .imported: return "导入的图片"
+        case .screenshot: return String(localized: "截图")
+        case .favorite: return String(localized: "个人收藏")
+        case .selfie: return String(localized: "自拍")
+        case .panorama: return String(localized: "全景")
+        case .livePhoto: return String(localized: "实况照片")
+        case .portrait: return String(localized: "人像模式")
+        case .faces(let n): return n >= 3 ? String(localized: "多人合影") : String(localized: "有人脸")
+        case .qrCode: return String(localized: "二维码")
+        case .barcode: return String(localized: "条形码")
+        case .hasText: return String(localized: "含文字")
+        case .imported: return String(localized: "导入的图片")
         }
     }
 
@@ -69,9 +70,11 @@ struct QueryTerm: Sendable, Hashable {
     }
     let text: String
     let kind: Kind
+    /// 整条查询按中文还是日文理解（英文单词跟着整条查询）
+    var language: QueryLanguage = .chinese
 }
 
-/// 把用户输入拆成检索词：日期表达式、中文分词、英文短语
+/// 把用户输入拆成检索词：日期表达式、中文或日文分词、英文短语
 enum QueryParser {
     private static let countingPhrase = try! NSRegularExpression(
         pattern: "^[一二两三四五六七八九十几半多]+[只头匹个辆条张位对棵朵片块本支根把件双名座间台架艘颗粒杯碗盘份层群]?$")
@@ -90,30 +93,80 @@ enum QueryParser {
         "小", "大", "老", "新", "旧", "好", "美", "美丽", "漂亮", "可爱", "好看", "超", "特别", "非常", "很多",
         "the", "a", "an", "of", "with", "in", "on", "at", "and", "or", "to", "for", "my", "me", "is", "are",
         "photo", "photos", "picture", "pictures", "image", "images", "pic", "pics", "show", "find",
+        "from", "taken", "some", "all", "any", "this", "that", "these", "those", "our", "your",
     ]
 
-    /// 元数据关键词 → 条件与权重
+    /// 元数据关键词 → 条件与权重（中文、英文、日文）
     static let metaKeywords: [String: (MetaPredicate, Float)] = {
         var m: [String: (MetaPredicate, Float)] = [:]
         func put(_ words: [String], _ p: MetaPredicate, _ w: Float = 1.0) { for x in words { m[x] = (p, w) } }
-        put(["截图", "截屏", "屏幕截图", "屏幕快照", "screenshot", "screenshots"], .screenshot)
-        put(["收藏", "喜欢", "最爱", "个人收藏", "favorite", "favorites", "favourite"], .favorite)
-        put(["自拍", "selfie", "selfies"], .selfie)
-        put(["全景", "全景图", "panorama"], .panorama)
-        put(["实况", "实况照片", "动态照片", "livephoto"], .livePhoto)
-        put(["人像模式", "景深"], .portrait)
-        put(["人", "人脸", "脸", "面孔", "人像", "人物", "face", "faces"], .faces(atLeast: 1), 0.85)
-        put(["合影", "合照", "集体照", "大合照", "group"], .faces(atLeast: 3), 0.95)
-        put(["二维码", "qr", "qrcode", "二维"], .qrCode)
-        put(["条形码", "条码", "barcode"], .barcode)
-        put(["文字", "有文字", "文本", "text"], .hasText, 0.9)
-        put(["导入", "已导入", "imported"], .imported)
+        put(["截图", "截屏", "屏幕截图", "屏幕快照", "screenshot", "screenshots",
+             "スクリーンショット", "スクショ", "画面キャプチャ"], .screenshot)
+        put(["收藏", "喜欢", "最爱", "个人收藏", "favorite", "favorites", "favourite",
+             "お気に入り"], .favorite)
+        put(["自拍", "selfie", "selfies", "自撮り", "セルフィー"], .selfie)
+        put(["全景", "全景图", "panorama", "パノラマ"], .panorama)
+        put(["实况", "实况照片", "动态照片", "livephoto", "live photo", "ライブフォト", "live photos"], .livePhoto)
+        put(["人像模式", "景深", "ポートレート", "portrait mode"], .portrait)
+        put(["人", "人脸", "脸", "面孔", "人像", "人物", "face", "faces", "顔", "人の顔"], .faces(atLeast: 1), 0.85)
+        put(["合影", "合照", "集体照", "大合照", "group", "group photo", "集合写真", "記念写真"], .faces(atLeast: 3), 0.95)
+        put(["二维码", "qr", "qrcode", "二维", "qr code", "qrコード"], .qrCode)
+        put(["条形码", "条码", "barcode", "バーコード"], .barcode)
+        put(["文字", "有文字", "文本", "text", "テキスト"], .hasText, 0.9)
+        put(["导入", "已导入", "imported", "読み込み", "インポート"], .imported)
         return m
     }()
+
+    /// 字母和假名（或汉字）连写的常用词 → 切分前换成的词
+    static let mixedScriptAliases: [String: String] = ["qrコード": "qr code", "qr码": "qr code", "tシャツ": "t-shirt",
+                                                       "t恤": "t-shirt"]
+
+    /// 按语言归一化，再把字母和假名连写的词换掉（按文字体系切开就散了：qrコード → qr + コード）
+    private static func normalized(_ raw: String, _ language: QueryLanguage) -> String {
+        var text = language == .japanese ? TextNormalizer.normalizeJapanese(raw) : TextNormalizer.normalize(raw)
+        for (alias, word) in mixedScriptAliases where text.contains(alias) {
+            text = text.replacingOccurrences(of: alias, with: " \(word) ")
+        }
+        return text
+    }
+
+    /// 查询按哪种语言理解：文字本身看得出来时就用它（QueryLanguage.evident）；只有中日通用的汉字时，
+    /// 按中文、日文各切一遍，认不出的字少的那种胜出（「生日蛋糕」中文认识、日文不认识），一样多时按界面语言
+    static func language(of raw: String, dictionary: LabelDictionary, glossary: Glossary = .shared,
+                         prefersJapanese: Bool) -> QueryLanguage {
+        if let evident = QueryLanguage.evident(in: raw) { return evident }
+        guard raw.unicodeScalars.contains(where: JapaneseText.isHan) else { return .chinese }
+        let zh = unknownCharacters(raw, .chinese, dictionary, glossary)
+        let ja = unknownCharacters(raw, .japanese, dictionary, glossary)
+        if zh != ja { return zh < ja ? .chinese : .japanese }
+        return prefersJapanese ? .japanese : .chinese
+    }
+
+    /// 按这种语言切词以后，有几个中日文字落在不认识的词里（停用词、量词短语算认识）
+    private static func unknownCharacters(_ raw: String, _ language: QueryLanguage, _ dict: LabelDictionary,
+                                          _ glossary: Glossary) -> Int {
+        var text = normalized(raw, language)
+        _ = extractDates(from: &text, now: Date(), calendar: .current)
+        var n = 0
+        for run in scriptRuns(text) where run.isCJK {
+            if language == .japanese {
+                n += segmentJapanese(run.text, dict).filter { !isKnownJapanese($0, dict) }.reduce(0) { $0 + $1.count }
+            } else {
+                n += segmentChinese(run.text, dict, glossary: glossary)
+                    .filter { !isKnown($0, dict, glossary: glossary) }.reduce(0) { $0 + $1.count }
+            }
+        }
+        return n
+    }
 
     /// 认识的词会被单独切出来：词典词、照片属性词、以及能翻成英文给 MobileCLIP 的常用词（红色、夜晚、骑…）
     static func isKnown(_ term: String, _ dict: LabelDictionary) -> Bool {
         dict.knowsChinese(term) || metaKeywords[term] != nil || PromptLexicon.english[term] != nil
+    }
+
+    /// 日文里认识的词：日文标签词典、照片属性词、日文常用词表
+    static func isKnownJapanese(_ term: String, _ dict: LabelDictionary) -> Bool {
+        dict.knowsJapanese(term) || metaKeywords[term] != nil || JapaneseLexicon.english[term] != nil
     }
 
     /// 分词时也认中英对照表里的词，但只认拆不成已知词的：「富士山」里的「富士」不认识，所以整体保留；
@@ -137,23 +190,31 @@ enum QueryParser {
         return reachable[chars.count]
     }
 
+    /// prefersJapanese：只有中日通用汉字的查询按日文理解（界面是日文时），见 QueryLanguage.detect
     static func parse(_ raw: String, dictionary: LabelDictionary, glossary: Glossary = .shared, now: Date = Date(),
-                      calendar: Calendar = .current) -> [QueryTerm] {
-        var text = TextNormalizer.normalize(raw)
+                      calendar: Calendar = .current, prefersJapanese: Bool = false) -> [QueryTerm] {
+        let language = Self.language(of: raw, dictionary: dictionary, glossary: glossary, prefersJapanese: prefersJapanese)
+        var text = normalized(raw, language)
         var terms: [QueryTerm] = []
         terms += extractDates(from: &text, now: now, calendar: calendar)
 
-        // 按标点/符号切成片段，片段内再按中文/非中文切分
+        // 按标点/符号切成片段，片段内再按中日文/非中日文切分
         for run in scriptRuns(text) {
-            if run.isCJK {
-                for w in segmentChinese(run.text, dictionary, glossary: glossary) { terms.append(QueryTerm(text: w, kind: .word)) }
+            let words: [String]
+            if !run.isCJK {
+                words = segmentLatin(run.text, dictionary)
+            } else if language == .japanese {
+                words = segmentJapanese(run.text, dictionary)
             } else {
-                for w in segmentLatin(run.text, dictionary) { terms.append(QueryTerm(text: w, kind: .word)) }
+                words = segmentChinese(run.text, dictionary, glossary: glossary)
             }
+            terms += words.map { QueryTerm(text: $0, kind: .word) }
         }
 
         var seen = Set<QueryTerm>()
-        return terms.filter { seen.insert($0).inserted }
+        return terms.filter { seen.insert($0).inserted }.map {
+            QueryTerm(text: $0.text, kind: $0.kind, language: language)
+        }
     }
 
     // MARK: - 整句翻译用的文本
@@ -206,6 +267,43 @@ enum QueryParser {
         text = String(text[ranges[first].lowerBound..<ranges[last].upperBound])
         for name in PromptLexicon.placeNamesLongestFirst {
             text = text.replacingOccurrences(of: name, with: " \(PromptLexicon.placeNames[name] ?? name) ")
+        }
+        return text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    }
+
+    /// 开头的「私の」「うちの」：「私の猫」→ 猫
+    private static let japaneseLeadingFiller = try! NSRegularExpression(
+        pattern: "^(?:私|わたし|僕|ぼく|俺|自分|うち)の")
+    /// 结尾的「の写真」「で撮った写真」「を探して」「を見せてください」这类套话（「家族写真」「白黒写真」里的「写真」也去掉，译文意思不变）
+    private static let japaneseTrailingFiller = try! NSRegularExpression(
+        pattern: "(?:の|で|に)?(?:撮った|撮影した)?(?:の)?(?:写真|画像|フォト|写メ)?(?:を|が)?"
+            + "(?:探して|探す|さがして|見せて|みせて|見たい|検索して|検索)?(?:ください|下さい)?$")
+    /// 去掉日期以后开头剩下的助词：「去年の京都」→「の京都」→「京都」
+    private static let japaneseLeadingParticles = try! NSRegularExpression(pattern: "^(?:の|で|に|を|は|が|と|から)+")
+
+    /// 日文查询里描述画面的那部分，给系统翻译（日语 → 英语）整句译成英文用。作用同 descriptiveText（那边是中文）：
+    /// 去掉日期表达式、removing 里的词（スクショ、お気に入り这类照片属性）、开头的「私の」、结尾的「の写真」「を探して」。
+    /// 地名表里的地名先换成表里的英文名。没剩下内容时返回空字符串
+    static func descriptiveJapaneseText(_ raw: String, removing words: [String] = [], now: Date = Date(),
+                                        calendar: Calendar = .current) -> String {
+        var text = TextNormalizer.normalizeJapanese(raw)
+        _ = extractDates(from: &text, now: now, calendar: calendar)
+        for w in words {
+            if let r = text.range(of: w) { text.replaceSubrange(r, with: " ") }
+        }
+        text = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        func strip(_ regex: NSRegularExpression) {
+            if let m = regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)),
+               let r = Range(m.range, in: text), !r.isEmpty {
+                text.removeSubrange(r)
+            }
+        }
+        strip(japaneseLeadingParticles)
+        strip(japaneseLeadingFiller)
+        strip(japaneseTrailingFiller)
+        text = text.trimmingCharacters(in: .whitespaces)
+        for name in JapaneseLexicon.placeNamesLongestFirst {
+            text = text.replacingOccurrences(of: name, with: " \(JapaneseLexicon.placeNames[name] ?? name) ")
         }
         return text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
@@ -270,24 +368,26 @@ enum QueryParser {
             }
         }
 
+        // 中文、英文、日文。日文只收汉字写法和不易误配的假名写法：「きょう」会出现在「きょうと」（京都）里
         let relative: [([String], DateFilter?)] = [
-            (["今天", "今日", "today"], interval(.day, offset: 0)),
+            (["今天", "今日", "today", "本日"], interval(.day, offset: 0)),
             (["昨天", "昨日", "yesterday"], interval(.day, offset: -1)),
-            (["前天"], interval(.day, offset: -2)),
-            (["本周", "这周", "这星期", "这个星期", "本星期", "this week"], interval(.weekOfYear, offset: 0)),
-            (["上周", "上星期", "上个星期", "last week"], interval(.weekOfYear, offset: -1)),
-            (["本月", "这个月", "this month"], interval(.month, offset: 0)),
-            (["上个月", "上月", "last month"], interval(.month, offset: -1)),
+            (["前天", "一昨日", "おととい"], interval(.day, offset: -2)),
+            (["本周", "这周", "这星期", "这个星期", "本星期", "this week", "今週"], interval(.weekOfYear, offset: 0)),
+            (["上周", "上星期", "上个星期", "last week", "先週"], interval(.weekOfYear, offset: -1)),
+            (["本月", "这个月", "this month", "今月"], interval(.month, offset: 0)),
+            (["上个月", "上月", "last month", "先月"], interval(.month, offset: -1)),
             (["今年", "this year"], interval(.year, offset: 0)),
-            (["去年", "last year"], interval(.year, offset: -1)),
-            (["前年"], interval(.year, offset: -2)),
+            (["去年", "last year", "昨年"], interval(.year, offset: -1)),
+            (["前年", "一昨年", "おととし"], interval(.year, offset: -2)),
         ]
-        for (words, filter) in relative {
-            guard let filter else { continue }
-            for w in words.sorted(by: { $0.count > $1.count }) where text.contains(w) {
-                text = text.replacingOccurrences(of: w, with: " ")
-                out.append(QueryTerm(text: w, kind: .date(filter)))
-            }
+        // 长的先匹配：「一昨日」里有「昨日」，「一昨年」里有「昨年」
+        let pairs = relative.flatMap { words, filter in words.map { ($0, filter) } }
+            .sorted { $0.0.count > $1.0.count }
+        for (w, filter) in pairs {
+            guard let filter, text.contains(w) else { continue }
+            text = text.replacingOccurrences(of: w, with: " ")
+            out.append(QueryTerm(text: w, kind: .date(filter)))
         }
         return out
     }
@@ -374,6 +474,56 @@ enum QueryParser {
         return out.filter { !$0.isEmpty && !stopWords.contains($0) && (isKnown($0) || !isCountingPhrase($0)) }
     }
 
+    /// 日文分词：整段认识 → 直接用；地名先整个切出来；其余用 NLTokenizer（日文）分词，
+    /// 相邻能组成已知词的片段合并（自転+車 → 自転車），助词和「写真」这类停用词作分隔，相邻的未知片段拼回一个词
+    static func segmentJapanese(_ s: String, _ dict: LabelDictionary) -> [String] {
+        let isKnown: (String) -> Bool = { Self.isKnownJapanese($0, dict) }
+        if isKnown(s) { return [s] }
+        for name in JapaneseLexicon.placeNamesLongestFirst {
+            guard let r = s.range(of: name) else { continue }
+            let before = String(s[..<r.lowerBound]), after = String(s[r.upperBound...])
+            return (before.isEmpty ? [] : segmentJapanese(before, dict)) + [name]
+                + (after.isEmpty ? [] : segmentJapanese(after, dict))
+        }
+        let tokenizer = NLTokenizer(unit: .word)
+        tokenizer.string = s
+        tokenizer.setLanguage(.japanese)
+        let tokens = tokenizer.tokens(for: s.startIndex..<s.endIndex).map { String(s[$0]) }
+
+        var merged: [String] = []
+        var i = 0
+        while i < tokens.count {
+            var best = 1
+            var j = min(tokens.count, i + 4)
+            while j > i + 1 {
+                if isKnown(tokens[i..<j].joined()) { best = j - i; break }
+                j -= 1
+            }
+            merged.append(tokens[i..<(i + best)].joined())
+            i += best
+        }
+
+        var out: [String] = []
+        var unknown = ""
+        func flushUnknown() {
+            if !unknown.isEmpty { out.append(unknown); unknown = "" }
+        }
+        for t in merged {
+            if isKnown(t) {
+                flushUnknown()
+                out.append(t)
+            } else if JapaneseLexicon.stopWords.contains(t) {
+                flushUnknown()
+            } else {
+                unknown += t
+            }
+        }
+        flushUnknown()
+        // 「二匹」「三人」这类数量短语不当检索条件（整句翻译时它们还在译文里）
+        return out.filter { !$0.isEmpty && !JapaneseLexicon.stopWords.contains($0)
+            && (isKnown($0) || !JapaneseLexicon.isCountingPhrase($0)) }
+    }
+
     /// 正向最大匹配，用于把较长的未知词拆出词典里认识的部分（剩余部分保留为未知词）
     private static func forwardMaxMatch(_ s: String, _ dict: LabelDictionary, glossary: Glossary) -> [String] {
         let chars = Array(s)
@@ -401,7 +551,7 @@ enum QueryParser {
         return knownChars * 2 >= chars.count ? out : [s]
     }
 
-    /// 英文：按空格切词，合并成词典里的多词短语（如 birthday cake → birthday_cake）
+    /// 英文：按空格切词，合并成词典里的多词短语（如 birthday cake → birthday_cake）和照片属性短语（qr code、live photo）
     static func segmentLatin(_ s: String, _ dict: LabelDictionary) -> [String] {
         let words = s.split(separator: " ").map(String.init).filter { !$0.isEmpty }
         var out: [String] = []
@@ -411,7 +561,7 @@ enum QueryParser {
             var j = min(words.count, i + 3)
             while j > i + 1 {
                 let phrase = words[i..<j].joined(separator: " ")
-                if dict.knowsEnglish(phrase) { taken = j - i; break }
+                if dict.knowsEnglish(phrase) || metaKeywords[phrase] != nil { taken = j - i; break }
                 j -= 1
             }
             let w = words[i..<(i + taken)].joined(separator: " ")

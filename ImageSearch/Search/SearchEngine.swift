@@ -24,6 +24,9 @@ struct SearchHit: Sendable, Identifiable, Hashable {
     let reasons: [String]
     /// 与 MobileCLIP 描述的相似度（没有算过线时为 0）：得分相同时按它排
     var similarity: Float = 0
+    /// 每个检索词除了最强的一路证据，其它几路（画面标签、画面语义、图中文字…）也对得上的分数，按检索词平均。
+    /// 排序时加上 SearchOptions.agreementWeight 倍
+    var support: Float = 0
 }
 
 /// 这次检索用到的某项识别，在一部分图片上没跑成（结果可能不全）
@@ -48,6 +51,8 @@ struct SearchOutcome: Sendable {
     let unreadableCount: Int
     /// 这次检索要看图中文字，但文字还在等建索引第二步识别的图片数
     var textPendingCount = 0
+    /// 这次检索要看画面标签、人脸或二维码，但建索引的快速通道只算了向量、这几项还没识别的图片数（speed 会话加的）
+    var visionPendingCount = 0
     /// 交给 MobileCLIP 比对画面的英文描述（没用到时为 nil）
     var semanticPrompt: String? = nil
     /// 这句描述是系统翻译整句译出来的（否则是逐词拼出来的，或者查询本来就是英文）
@@ -88,6 +93,11 @@ struct SearchOptions: Sendable, Hashable {
     var termCheckBypassSimilarity: Float? = SearchEngine.termCheckBypassSimilarity
     /// 过线的 z 门槛随图库大小提高，让「纯属偶然」能过线的图大约保持在几张（semanticMinZ 是下限）
     var semanticAdaptiveZ = true
+    /// 画面语义比对时扣掉「跟什么描述都有点像」的通用成分，扣多少（0 表示不扣，就是原来的算法），见 SearchEngine.genericCorrection
+    var genericCorrection: Float = SearchEngine.genericCorrection
+    /// 单个词的查询排序时，几路识别都对得上（比如画面标签认出是狗、画面语义也像狗）的分数加上这个倍数；
+    /// 0 表示只看最强的一路，就是原来的算法。多个词的查询不加：描述一句话时，整句的画面语义比单个词的标签可靠
+    var agreementWeight: Float = SearchEngine.agreementWeight
 
     static let all = SearchOptions()
 }
@@ -101,6 +111,12 @@ struct SearchEngine: Sendable {
     var options: SearchOptions
     /// 中英对照表：内置词表和标签词典都翻不了的中文词（富士山、东京塔…），靠它转成英文交给 MobileCLIP
     let glossary: Glossary
+    /// MobileCLIP 描述向量里的通用成分（genericDirection(embedder:) 算出来的）；nil 表示不扣
+    let genericDirection: [Float]?
+    /// 只有中日通用汉字的查询（猫、写真、夜景）按日文理解：界面是日文时为 true。带假名的查询总是按日文理解
+    let prefersJapanese: Bool
+    /// 界面上显示标签名用的语言（检索本身不看它）
+    let displayLanguage: AppLanguage
 
     /// MobileCLIP 相似度至少要到这个值才算匹配。依据：5 张测试图里对得上的图文最低 0.203、对不上的最高 0.134
     static let semanticMinSimilarity: Float = 0.18
@@ -136,27 +152,116 @@ struct SearchEngine: Sendable {
     static let maxSynonymNeedles = 12
 
     init(dictionary: LabelDictionary = .shared, expander: SemanticExpander = .shared,
-         textEmbedder: (any TextEmbedder)? = nil, options: SearchOptions = .all, glossary: Glossary = .shared) {
+         textEmbedder: (any TextEmbedder)? = nil, options: SearchOptions = .all, glossary: Glossary = .shared,
+         genericDirection: [Float]? = nil, displayLanguage: AppLanguage = .current, prefersJapanese: Bool? = nil) {
         self.dictionary = dictionary
         self.expander = expander
         self.textEmbedder = textEmbedder
         self.options = options
         self.glossary = glossary
+        self.genericDirection = genericDirection
+        self.displayLanguage = displayLanguage
+        self.prefersJapanese = prefersJapanese ?? (displayLanguage == .japanese)
     }
 
-    /// 一张图与描述的语义匹配：分数（0.5～1）和原始相似度
+    // MARK: - 扣掉通用成分（「万金油」图）
+
+    /// 有些照片跟什么描述都有点像，不处理的话每次检索都容易混进来。原因是 MobileCLIP 的描述向量里有一大块是所有描述共有的
+    /// （「一张照片」这类意思）：把一批通用描述的向量取平均，得到这个方向；比对时每张图的相似度
+    /// 减去 λ ×（这张图和这个方向的相似度 − 这批图的平均），λ 就是这个值。
+    /// 在 COCO 5,000 张上只看 MobileCLIP 的排序：中文物体查询 mAP 0.559 → 0.608，中文短语对应的图排第 1 的 29.3% → 31.0%。
+    /// λ 取 0.5～1.25 结果都差不多，取中间的 0.75。
+    /// 扣过的相似度用来排序和算相对门槛（z 值、和最像的那张差多少）；绝对门槛（至少 0.18 等）是按原始相似度定的，照旧看原始相似度
+    static let genericCorrection: Float = 0.75
+    /// 通用描述：Vision 标签名每隔这么多个取一个，拼成「a photo of 标签名」（约 130 条）。
+    /// 在 COCO 上取 33 条到全部 1,303 条，结果几乎一样；130 条在 Mac 上编码约 0.3 秒
+    static let genericPromptStride = 10
+
+    /// 排序：几路识别互相印证的分数的倍数，见 SearchOptions.agreementWeight（数值由 COCO 上的对比定，见 eval/LOG.md）
+    static let agreementWeight: Float = 0.5
+
+    static func genericPrompts(dictionary: LabelDictionary) -> [String] {
+        let labels = dictionary.allLabels.sorted()
+        return stride(from: 0, to: labels.count, by: genericPromptStride).map {
+            "a photo of " + dictionary.englishName(for: labels[$0])
+        }
+    }
+
+    /// 通用成分的方向：通用描述向量的平均（不再缩放成单位向量）。一半以上编码不出来时返回 nil，检索就不扣
+    static func genericDirection(embedder: any TextEmbedder, dictionary: LabelDictionary = .shared) -> [Float]? {
+        let prompts = genericPrompts(dictionary: dictionary)
+        var sum: [Float] = []
+        var n = 0
+        for p in prompts {
+            guard let v = embedder.embed(text: p), !v.isEmpty else { continue }
+            if sum.isEmpty { sum = [Float](repeating: 0, count: v.count) }
+            guard v.count == sum.count else { continue }
+            for k in v.indices { sum[k] += v[k] }
+            n += 1
+        }
+        guard n > 0, n * 2 >= prompts.count else { return nil }
+        return sum.map { $0 / Float(n) }
+    }
+
+    /// 一张图与描述向量的相似度：raw 是原始的余弦相似度，adjusted 是扣掉通用成分以后的（没扣时两者相同）
+    struct Similarity: Sendable {
+        let id: String
+        let raw: Float
+        var adjusted: Float
+    }
+
+    /// 每张有向量的图与描述向量的相似度（按 ids 的顺序，没有向量的图不在里面）。
+    /// 有通用成分的方向、而且 options.genericCorrection > 0 时，adjusted 扣掉通用成分，见 genericCorrection
+    func similarities(to query: [Float], ids: [String], records: [String: ImageRecord], modelID: String) -> [Similarity] {
+        let direction = options.genericCorrection > 0 ? genericDirection : nil
+        var sims: [Similarity] = []
+        var generic: [Float] = []
+        sims.reserveCapacity(ids.count)
+        for id in ids {
+            guard let r = records[id], r.clipModel == modelID, let e = r.clipEmbedding else { continue }
+            let s = MobileCLIP.similarity(e, query)
+            sims.append(Similarity(id: id, raw: s, adjusted: s))
+            if let direction { generic.append(MobileCLIP.similarity(e, direction)) }
+        }
+        if !generic.isEmpty {
+            let mean = generic.reduce(0, +) / Float(generic.count)
+            let lambda = options.genericCorrection
+            for i in sims.indices { sims[i].adjusted -= lambda * (generic[i] - mean) }
+        }
+        return sims
+    }
+
+    /// 一张图与描述的语义匹配：分数（0.5～1）、扣掉通用成分后的相似度（排序和显示用）和原始相似度（绝对门槛用）
     struct SemanticMatch: Sendable {
         let score: Float
         let similarity: Float
+        var raw: Float
+
+        init(score: Float, similarity: Float, raw: Float? = nil) {
+            self.score = score
+            self.similarity = similarity
+            self.raw = raw ?? similarity
+        }
     }
 
     struct Needle: Sendable {
+        /// 去图中文字里找的写法（和图中文字一样归一化过）
         let text: String
         let isCJK: Bool
+        /// 界面上显示的写法：日文检索词要先转成和图中文字一样的写法才能匹配（東京 → 东京），显示时用原来的
+        let display: String
+
+        init(text: String, isCJK: Bool, display: String? = nil) {
+            self.text = text
+            self.isCJK = isCJK
+            self.display = display ?? text
+        }
     }
 
     struct TermPlan {
         let term: String
+        /// 这个词按中文还是日文理解（英文单词不分，跟着整条查询）
+        var language: QueryLanguage = .chinese
         var labels: [String: Float] = [:]
         /// 打分时的遍历顺序：权重高的在前；同分时优先显示名与检索词相同的标签（猫 而不是 猫科）
         var orderedLabels: [(label: String, weight: Float)] = []
@@ -179,28 +284,31 @@ struct SearchEngine: Sendable {
     // MARK: - 理解检索词
 
     func plan(for query: String, now: Date = Date(), calendar: Calendar = .current) -> [TermPlan] {
-        QueryParser.parse(query, dictionary: dictionary, glossary: glossary, now: now, calendar: calendar).map { term -> TermPlan in
+        QueryParser.parse(query, dictionary: dictionary, glossary: glossary, now: now, calendar: calendar,
+                          prefersJapanese: prefersJapanese).map { term -> TermPlan in
             var p = makePlan(term)
             p.orderedLabels = p.labels.map { (label: $0.key, weight: $0.value) }.sorted { a, b in
                 if a.weight != b.weight { return a.weight > b.weight }
-                return preferredLabel(a.label, over: b.label, term: p.term)
+                return preferredLabel(a.label, over: b.label, term: p.term, language: p.language)
             }
             p.promptWord = promptWord(for: p)
             return p
         }
     }
 
-    /// 同分时优先显示名与检索词相同的标签（猫 而不是 猫科），再优先名字短的
-    private func preferredLabel(_ a: String, over b: String, term: String) -> Bool {
-        let an = dictionary.displayName(for: a), bn = dictionary.displayName(for: b)
+    /// 同分时优先名字与检索词相同的标签（猫 而不是 猫科），再优先名字短的。日文检索词比日文名，其余比中文名
+    private func preferredLabel(_ a: String, over b: String, term: String, language: QueryLanguage = .chinese) -> Bool {
+        let an = dictionary.name(for: a, in: language), bn = dictionary.name(for: b, in: language)
         if (an == term) != (bn == term) { return an == term }
         return an.count != bn.count ? an.count < bn.count : a < b
     }
 
     /// 有 MobileCLIP 时，常用词表或中英对照表里有英文的词（菜单、下雨、富士山）交给画面语义比对，
     /// 不再拆字或找近义词去猜标签：「菜单」拆出「菜」会匹配食物，「富士山」拆出「山」会匹配所有的山
-    private func lexiconLeadsToSemantic(_ t: String) -> Bool {
-        options.semantic && textEmbedder != nil && (PromptLexicon.english[t] != nil || glossary.english(for: t) != nil)
+    private func lexiconLeadsToSemantic(_ t: String, language: QueryLanguage = .chinese) -> Bool {
+        guard options.semantic && textEmbedder != nil else { return false }
+        if language == .japanese { return JapaneseLexicon.english[t] != nil }
+        return PromptLexicon.english[t] != nil || glossary.english(for: t) != nil
     }
 
     /// 这个词放进 MobileCLIP 描述时的英文：英文词原样；中文词先查常用词表，再取词典里的标签名。
@@ -208,11 +316,13 @@ struct SearchEngine: Sendable {
     private func promptWord(for p: TermPlan) -> String? {
         guard p.date == nil, !p.hasLibraryAttribute else { return nil }
         if !TextNormalizer.containsCJK(p.term) { return p.term }
-        if let en = PromptLexicon.english[p.term] { return en }
+        let lexicon = p.language == .japanese ? JapaneseLexicon.english[p.term] : PromptLexicon.english[p.term]
+        if let lexicon { return lexicon }
         let best = p.dictionaryLabels.filter { $0.weight >= 1.0 }
-            .min { preferredLabel($0.label, over: $1.label, term: p.term) }
-        // 最后查中英对照表（富士山 → Mt. Fuji）
-        return best.map { dictionary.englishName(for: $0.label) } ?? glossary.english(for: p.term)
+            .min { preferredLabel($0.label, over: $1.label, term: p.term, language: p.language) }
+        if let best { return dictionary.englishName(for: best.label) }
+        // 中文词最后查中英对照表（富士山 → Mt. Fuji）。日文词没有对照表，交给系统翻译（见 textForTranslation）
+        return p.language == .chinese ? glossary.english(for: p.term) : nil
     }
 
     /// 词数达到这个数，就算每个词都有现成的英文，也整句翻译：词和词的关系（谁在做什么、在哪里、有几个）逐词拼不出来。
@@ -226,6 +336,12 @@ struct SearchEngine: Sendable {
     /// - 两个词，每个词在常用词表或标签词典里都有专门挑好的英文（「红色的汽车」「骑自行车的人」）。
     /// 其余的整句翻译：有词逐词翻不出来、有词的英文只来自中英对照表（「小花」→ popular young actress）、或者有三个词以上
     func textForTranslation(_ query: String, now: Date = Date(), calendar: Calendar = .current) -> String? {
+        translationRequest(for: query, now: now, calendar: calendar)?.text
+    }
+
+    /// 交给系统翻译的文字和它的语言（中文、日文分别用各自的翻译语言），规则见 textForTranslation
+    func translationRequest(for query: String, now: Date = Date(),
+                            calendar: Calendar = .current) -> (text: String, language: QueryLanguage)? {
         guard options.semantic, textEmbedder != nil, TextNormalizer.containsCJK(query) else { return nil }
         let plans = plan(for: query, now: now, calendar: calendar)
         let descriptive = plans.filter { $0.date == nil && !$0.hasLibraryAttribute }
@@ -235,16 +351,19 @@ struct SearchEngine: Sendable {
         } else if descriptive.count < Self.sentenceTranslationMinTerms, descriptive.allSatisfy(hasCuratedEnglish) {
             return nil
         }
-        let text = QueryParser.descriptiveText(query, removing: plans.filter(\.hasLibraryAttribute).map(\.term),
-                                               now: now, calendar: calendar)
-        return TextNormalizer.containsCJK(text) ? text : nil
+        let language = plans[0].language   // 整条查询的语言（每个词都一样）
+        let attributes = plans.filter(\.hasLibraryAttribute).map(\.term)
+        let text = language == .japanese
+            ? QueryParser.descriptiveJapaneseText(query, removing: attributes, now: now, calendar: calendar)
+            : QueryParser.descriptiveText(query, removing: attributes, now: now, calendar: calendar)
+        return TextNormalizer.containsCJK(text) ? (text, language) : nil
     }
 
     /// 这个词的英文是专门为找图挑好的：本来就是英文、在常用词表里、或者直接对应一个画面标签。
     /// 只在中英对照表里查得到的不算（对照表每个词只留一个释义，不一定是找图时的意思）
     private func hasCuratedEnglish(_ p: TermPlan) -> Bool {
-        !TextNormalizer.containsCJK(p.term) || PromptLexicon.english[p.term] != nil
-            || p.dictionaryLabels.contains { $0.weight >= 1.0 }
+        let lexicon = p.language == .japanese ? JapaneseLexicon.english[p.term] : PromptLexicon.english[p.term]
+        return !TextNormalizer.containsCJK(p.term) || lexicon != nil || p.dictionaryLabels.contains { $0.weight >= 1.0 }
     }
 
     /// 系统翻译出来的英文整理成描述：去掉两头的标点和开头的「a photo of」。
@@ -267,9 +386,20 @@ struct SearchEngine: Sendable {
     func semanticPrompt(for plans: [TermPlan], query: String, translation: String? = nil) -> String? {
         if let translation { return "a photo of " + translation }
         if isWholeEnglish(plans, query: query) {
-            let attributes = Set(plans.filter(\.hasLibraryAttribute).map { $0.term.lowercased() })
-            let words = query.lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
-                .filter { !attributes.contains($0.trimmingCharacters(in: .punctuationCharacters)) }
+            var words = query.lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
+            let attributes = plans.filter(\.hasLibraryAttribute).map { $0.term.lowercased().split(separator: " ").map(String.init) }
+            if !attributes.isEmpty {
+                // 去掉 screenshot、live photo 这类照片属性（可能是几个词的短语），以及去掉以后留在两头的 of、with…
+                words = words.map { $0.trimmingCharacters(in: .punctuationCharacters) }.filter { !$0.isEmpty }
+                for attribute in attributes where !attribute.isEmpty && words.count >= attribute.count {
+                    if let start = (0...(words.count - attribute.count))
+                        .first(where: { Array(words[$0..<($0 + attribute.count)]) == attribute }) {
+                        words.removeSubrange(start..<(start + attribute.count))
+                    }
+                }
+                while let first = words.first, QueryParser.stopWords.contains(first) { words.removeFirst() }
+                while let last = words.last, QueryParser.stopWords.contains(last) { words.removeLast() }
+            }
             return words.isEmpty ? nil : "a photo of " + words.joined(separator: " ")
         }
         let words = plans.compactMap(\.promptWord)
@@ -294,20 +424,29 @@ struct SearchEngine: Sendable {
         switch term.kind {
         case .date(let f):
             var p = TermPlan(term: term.text)
+            p.language = term.language
             p.date = f
             p.via = .date
             let compact = term.text.filter { !$0.isWhitespace }
             p.ocrNeedle = Needle(text: compact, isCJK: TextNormalizer.containsCJK(compact))
             return p
         case .word:
-            return planWord(term.text)
+            return planWord(term.text, language: term.language)
         }
     }
 
-    private func planWord(_ t: String) -> TermPlan {
+    private func planWord(_ t: String, language: QueryLanguage = .chinese) -> TermPlan {
         var p = TermPlan(term: t)
+        p.language = language
         let isCJK = TextNormalizer.containsCJK(t)
-        if options.text { p.ocrNeedle = (isCJK || t.count >= 2) ? Needle(text: t, isCJK: isCJK) : nil }
+        if options.text {
+            if isCJK {
+                // 日文检索词没做繁转简，匹配图中文字前转成和图中文字一样的写法（東京駅 → 东京駅）
+                p.ocrNeedle = Needle(text: language == .japanese ? TextNormalizer.normalize(t) : t, isCJK: true, display: t)
+            } else if t.count >= 2 {
+                p.ocrNeedle = Needle(text: t, isCJK: false)
+            }
+        }
 
         func merge(_ hits: [WeightedLabel], scale: Float = 1) {
             for h in hits { p.labels[h.label] = max(p.labels[h.label] ?? 0, h.weight * scale) }
@@ -319,7 +458,21 @@ struct SearchEngine: Sendable {
         }
 
         var direct: [WeightedLabel] = []
-        if isCJK {
+        if isCJK && language == .japanese {
+            direct = dictionary.lookupJapanese(t)
+            if options.labels {
+                if !direct.isEmpty {
+                    merge(direct)
+                    if p.metas.isEmpty { p.via = .dictionary }
+                } else if options.expansion && !lexiconLeadsToSemantic(t, language: .japanese) {
+                    // 包含词典里的词，如「黒猫」包含「猫」。日文没有系统词向量，不找近义词
+                    if let sub = longestKnownJapaneseSubstring(of: t) {
+                        merge(dictionary.lookupJapanese(sub), scale: sub.count >= 2 ? 0.8 : 0.6)
+                    }
+                    if !p.labels.isEmpty && p.metas.isEmpty { p.via = .semantic }
+                }
+            }
+        } else if isCJK {
             direct = dictionary.lookupChinese(t)
             if options.labels {
                 if !direct.isEmpty {
@@ -351,13 +504,19 @@ struct SearchEngine: Sendable {
         }
         p.dictionaryLabels = direct
 
-        // 同义词也去匹配图中文字（跨语言）：收据 → 小票/发票/receipt，invoice → 发票
+        // 同义词也去匹配图中文字（跨语言）：收据 → 小票/发票/receipt，invoice → 发票。
+        // 日文检索词再加上日文同义词（レシート → 領収書），转成和图中文字一样的写法
         if options.text && options.expansion {
             var seen: Set<String> = [t]
             for hit in direct.sorted(by: { $0.weight > $1.weight }) where hit.weight >= 1.0 {
-                for s in dictionary.textSynonyms(for: hit.label) where !seen.contains(s) {
-                    seen.insert(s)
-                    p.synonymNeedles.append(Needle(text: s, isCJK: TextNormalizer.containsCJK(s)))
+                var synonyms = dictionary.textSynonyms(for: hit.label).map { (text: $0, display: $0) }
+                if language == .japanese {
+                    synonyms = dictionary.japaneseTextSynonyms(for: hit.label)
+                        .map { (text: TextNormalizer.normalize($0), display: $0) } + synonyms
+                }
+                for s in synonyms where !seen.contains(s.text) {
+                    seen.insert(s.text)
+                    p.synonymNeedles.append(Needle(text: s.text, isCJK: TextNormalizer.containsCJK(s.text), display: s.display))
                     if p.synonymNeedles.count >= Self.maxSynonymNeedles { break }
                 }
                 if p.synonymNeedles.count >= Self.maxSynonymNeedles { break }
@@ -414,9 +573,23 @@ struct SearchEngine: Sendable {
         return nil
     }
 
+    /// 日文词里认识的最长一段（至少一个汉字，或两个字以上）：「黒猫」→「猫」
+    private func longestKnownJapaneseSubstring(of s: String) -> String? {
+        let chars = Array(s)
+        guard chars.count > 1 else { return nil }
+        for len in stride(from: min(chars.count - 1, dictionary.maxJapaneseKeyLength), through: 1, by: -1) {
+            for start in 0...(chars.count - len) {
+                let sub = String(chars[start..<(start + len)])
+                if len == 1, !sub.unicodeScalars.allSatisfy(JapaneseText.isHan) { continue }   // 单个假名不算
+                if dictionary.knowsJapanese(sub) { return sub }
+            }
+        }
+        return nil
+    }
+
     func interpretations(of plans: [TermPlan], covered: [Bool]? = nil) -> [TermInterpretation] {
         plans.enumerated().map { k, p in
-            let names = p.labels.sorted { $0.value > $1.value }.map { dictionary.displayName(for: $0.key) }
+            let names = p.labels.sorted { $0.value > $1.value }.map { dictionary.localizedName(for: $0.key, in: displayLanguage) }
             var unique: [String] = []
             for n in names where !unique.contains(n) && n != p.term { unique.append(n) }
             var shown = Array(unique.prefix(4))
@@ -459,7 +632,7 @@ struct SearchEngine: Sendable {
         return SearchOutcome(query: query, interpretations: interpretations(of: plans, covered: covered), hits: hits,
                              termCount: plans.count, fullMatchCount: full, isLowConfidence: lowConfidence,
                              incomplete: cov.incomplete, pendingCount: cov.pending, unreadableCount: cov.unreadable,
-                             textPendingCount: cov.textPending,
+                             textPendingCount: cov.textPending, visionPendingCount: cov.visionPending,
                              semanticPrompt: prompt, promptIsTranslated: prompt != nil && translated != nil)
     }
 
@@ -476,19 +649,19 @@ struct SearchEngine: Sendable {
             return SearchOutcome(query: query, interpretations: [], hits: [], termCount: 1, fullMatchCount: 0,
                                  isLowConfidence: false, incomplete: [], pendingCount: pending, unreadableCount: 0)
         }
-        var hits: [SearchHit] = []
-        var missing = 0
-        for id in ids {
-            guard let r = records[id] else { continue }
-            guard r.clipModel == embedder.modelID, let e = r.clipEmbedding else { missing += 1; continue }
-            let s = MobileCLIP.similarity(e, v)
-            hits.append(SearchHit(id: id, score: s, matchedTerms: 1,
-                                  reasons: ["相似度 \(String(format: "%.3f", s))"], similarity: s))   // 缩略图上放得下
+        let missing = ids.filter { id in
+            records[id].map { $0.clipModel != embedder.modelID || $0.clipEmbedding == nil } ?? false
+        }.count
+        var hits = similarities(to: v, ids: ids, records: records, modelID: embedder.modelID).map { s in
+            SearchHit(id: s.id, score: s.adjusted, matchedTerms: 1,
+                      reasons: [String(localized: "相似度 \(String(format: "%.3f", s.adjusted))")],   // 缩略图上放得下
+                      similarity: s.adjusted)
         }
         hits.sort { $0.similarity > $1.similarity }
         return SearchOutcome(query: query, interpretations: [], hits: hits, termCount: 1, fullMatchCount: hits.count,
                              isLowConfidence: false,
-                             incomplete: missing > 0 ? [IncompleteAnalysis(name: "画面语义比对", count: missing)] : [],
+                             incomplete: missing > 0
+                                ? [IncompleteAnalysis(name: String(localized: "画面语义比对"), count: missing)] : [],
                              pendingCount: pending, unreadableCount: 0, semanticPrompt: prompt,
                              promptIsTranslated: translated != nil)
     }
@@ -516,36 +689,34 @@ struct SearchEngine: Sendable {
     func semanticMatches(prompt: String, ids: [String], records: [String: ImageRecord],
                          minZ: Float, maxGap: Float?, minSimilarity: Float = semanticMinSimilarity) -> [String: SemanticMatch] {
         guard let embedder = textEmbedder, let query = embedder.embed(text: prompt) else { return [:] }
-        var sims: [(id: String, similarity: Float)] = []
-        sims.reserveCapacity(ids.count)
-        for id in ids {
-            guard let r = records[id], r.clipModel == embedder.modelID, let e = r.clipEmbedding else { continue }
-            sims.append((id, MobileCLIP.similarity(e, query)))
-        }
+        let sims = similarities(to: query, ids: ids, records: records, modelID: embedder.modelID)
         guard !sims.isEmpty else { return [:] }
+        // 相对门槛（z 值、和最像的那张差多少）和分数看扣过通用成分的相似度，绝对门槛看原始相似度
         let n = Float(sims.count)
-        let mean = sims.reduce(0) { $0 + $1.similarity } / n
-        let std = (sims.reduce(0) { $0 + ($1.similarity - mean) * ($1.similarity - mean) } / n).squareRoot()
-        let best = sims.map(\.similarity).max() ?? 0
+        let mean = sims.reduce(0) { $0 + $1.adjusted } / n
+        let std = (sims.reduce(0) { $0 + ($1.adjusted - mean) * ($1.adjusted - mean) } / n).squareRoot()
+        // 「和最像的那张差多少」从过了绝对门槛的图里找最像的：扣过以后，原始相似度不够的图也可能排到最前面
+        let best = sims.filter { $0.raw >= minSimilarity }.map(\.adjusted).max() ?? 0
         var out: [String: SemanticMatch] = [:]
         for s in sims {
-            if let maxGap, s.similarity < best - maxGap { continue }
-            let score = Self.semanticScore(similarity: s.similarity, mean: mean, std: std, count: sims.count, minZ: minZ,
-                                           minSimilarity: minSimilarity)
-            if score > 0 { out[s.id] = SemanticMatch(score: score, similarity: s.similarity) }
+            if let maxGap, s.adjusted < best - maxGap { continue }
+            let score = Self.semanticScore(similarity: s.adjusted, raw: s.raw, mean: mean, std: std, count: sims.count,
+                                           minZ: minZ, minSimilarity: minSimilarity)
+            if score > 0 { out[s.id] = SemanticMatch(score: score, similarity: s.adjusted, raw: s.raw) }
         }
         return out
     }
 
     /// 相似度换算成分数（0 表示不算匹配）。绝对值要够；图片较多时还要明显高于这次检索的平均水平，
     /// 避免"泛泛有点像"的图都进来。刚过线是 0.5，相似度每高 0.12 封顶到 1。
-    static func semanticScore(similarity s: Float, mean: Float, std: Float, count: Int,
+    /// raw：原始相似度，绝对门槛看它（没给就看 similarity）；similarity 是扣过通用成分的，z 值和分数看它
+    static func semanticScore(similarity s: Float, raw: Float? = nil, mean: Float, std: Float, count: Int,
                               minZ: Float = semanticMinZ, minSimilarity: Float = semanticMinSimilarity) -> Float {
-        guard s >= minSimilarity else { return 0 }
+        guard (raw ?? s) >= minSimilarity else { return 0 }
         if count >= semanticMinSampleForZ {
             guard std > 0.0001, (s - mean) / std >= minZ else { return 0 }
         }
-        return 0.5 + 0.5 * min(1, (s - semanticMinSimilarity) / 0.12)
+        return 0.5 + 0.5 * min(1, max(0, (s - semanticMinSimilarity) / 0.12))
     }
 
     /// 检索词依赖哪些识别：标签 → 画面识别，图中文字 → 文字识别，人脸 / 二维码 / 条码 → 对应检测
@@ -570,29 +741,33 @@ struct SearchEngine: Sendable {
     /// 还没建好索引的（pending）、图片读取失败的（unreadable）、某项需要的识别没跑成的（incomplete）、
     /// 要看图中文字但文字还在等第二步识别的（textPending）
     private func coverage(for plans: [TermPlan], ids: [String], records: [String: ImageRecord], semanticModel: String?)
-        -> (pending: Int, unreadable: Int, incomplete: [IncompleteAnalysis], textPending: Int) {
+        -> (pending: Int, unreadable: Int, incomplete: [IncompleteAnalysis], textPending: Int, visionPending: Int) {
         let need = Self.requiredAnalyses(for: plans)
-        var pending = 0, unreadable = 0, missingEmbedding = 0, textPending = 0
+        var pending = 0, unreadable = 0, missingEmbedding = 0, textPending = 0, visionPending = 0
         var counts: [Int: Int] = [:]
         for id in ids {
             guard let r = records[id] else { pending += 1; continue }
             if r.flags.contains(.analysisFailed) { unreadable += 1; continue }
             if need.contains(.textRecognitionFailed), r.flags.contains(.textRecognitionPending) { textPending += 1 }
+            // 快速通道只算了向量：要看画面标签、人脸、二维码的检索，这些图算「还没检查」，不是「没查到」
+            if r.flags.contains(.visionPending), !need.isDisjoint(with: RecordFlags.visionPendingAnalyses) { visionPending += 1 }
             var missing = r.flags.intersection(need)
             // 只拿到小预览图的没做文字识别：要看图中文字时，算「没能完成文字识别」
             if need.contains(.textRecognitionFailed), r.flags.contains(.smallPreview) { missing.insert(.textRecognitionFailed) }
             if let m = semanticModel, !r.hasEmbedding(from: m) { missingEmbedding += 1 }
             guard !missing.isEmpty else { continue }
-            for item in RecordFlags.analysisItems where missing.contains(item.flag) {
-                counts[item.flag.rawValue, default: 0] += 1
+            for flag in RecordFlags.analysisItems where missing.contains(flag) {
+                counts[flag.rawValue, default: 0] += 1
             }
         }
-        var incomplete = RecordFlags.analysisItems.compactMap { item in
-            counts[item.flag.rawValue].map { IncompleteAnalysis(name: item.name, count: $0) }
+        var incomplete = RecordFlags.analysisItems.compactMap { flag in
+            counts[flag.rawValue].map { IncompleteAnalysis(name: RecordFlags.analysisName(flag), count: $0) }
         }
         // 刚装上模型、还在补算向量时：这些图暂时只能按标签和文字匹配
-        if missingEmbedding > 0 { incomplete.append(IncompleteAnalysis(name: "画面语义比对", count: missingEmbedding)) }
-        return (pending, unreadable, incomplete, textPending)
+        if missingEmbedding > 0 {
+            incomplete.append(IncompleteAnalysis(name: String(localized: "画面语义比对"), count: missingEmbedding))
+        }
+        return (pending, unreadable, incomplete, textPending, visionPending)
     }
 
     /// 多个词时，有独立识别依据（画面标签、人脸等）的词要单独再和画面比一次：
@@ -624,74 +799,94 @@ struct SearchEngine: Sendable {
             var matched = 0
             var total: Float = 0
             var reasons: [String] = []
+            var support: Float = 0
             for (k, p) in plans.enumerated() {
-                var (s, reason) = score(p, id: id, record: record, meta: meta, threshold: threshold, calendar: calendar)
-                if covered[k], let match, match.score > s,
+                var e = evidence(p, id: id, record: record, meta: meta, threshold: threshold, calendar: calendar)
+                if covered[k], let match,
                    termChecks[k].map({ $0[id] != nil }) ?? true
-                    || options.termCheckBypassSimilarity.map({ match.similarity >= $0 }) ?? false {
-                    s = match.score
-                    reason = "画面语义相符 · 相似度 \(String(format: "%.2f", match.similarity))"
+                    || options.termCheckBypassSimilarity.map({ match.raw >= $0 }) ?? false {
+                    e.consider(.semantic, match.score,
+                               String(localized: "画面语义相符 · 相似度 \(String(format: "%.2f", match.similarity))"))
                 }
-                if s > 0 {
+                if e.best > 0 {
                     matched += 1
-                    total += s
-                    if let reason, !reasons.contains(reason) { reasons.append(reason) }
+                    total += e.best
+                    support += e.support
+                    if let reason = e.reason, !reasons.contains(reason) { reasons.append(reason) }
                 }
             }
             if matched > 0 {
                 hits.append(SearchHit(id: id, score: total / Float(plans.count), matchedTerms: matched, reasons: reasons,
-                                      similarity: match?.similarity ?? 0))
+                                      similarity: match?.similarity ?? 0, support: support / Float(plans.count)))
             }
         }
-        // 排序：命中的检索词数量 → 平均得分 → 画面语义相似度（语义分数封顶后靠它分高低）→ 时间新的在前（ids 已按时间倒序）
+        // 排序：命中的检索词数量 → 平均得分（单个词的查询再加上几路识别互相印证的分）→ 画面语义相似度（语义分数封顶后靠它分高低）
+        // → 时间新的在前（ids 已按时间倒序）
         let order = Dictionary(ids.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
+        let weight = plans.count == 1 ? options.agreementWeight : 0
         hits.sort {
             if $0.matchedTerms != $1.matchedTerms { return $0.matchedTerms > $1.matchedTerms }
-            if abs($0.score - $1.score) > 0.0001 { return $0.score > $1.score }
+            let a = $0.score + weight * $0.support, b = $1.score + weight * $1.support
+            if abs(a - b) > 0.0001 { return a > b }
             if $0.similarity != $1.similarity { return $0.similarity > $1.similarity }
             return (order[$0.id] ?? 0) < (order[$1.id] ?? 0)
         }
         return hits
     }
 
-    private func score(_ p: TermPlan, id: String, record: ImageRecord?, meta: ImageMeta?,
-                       threshold: Float, calendar: Calendar) -> (Float, String?) {
-        var best: Float = 0
-        var reason: String?
-        func consider(_ s: Float, _ r: @autoclosure () -> String) {
+    /// 一个检索词在一张图上的证据。分好几路：画面标签、图中文字（含同义词和文件名）、相册属性和检测（截图、人脸…）、
+    /// 拍摄日期、画面语义。打分和理由用最强的一项；support 是其它几路各自最好的分数加起来，排序时用来区分「几路都对得上」和「只有一路对得上」
+    struct TermEvidence {
+        enum Channel: Int, CaseIterable { case label, text, attribute, date, semantic }
+        private(set) var best: Float = 0
+        private(set) var reason: String?
+        private var channels = [Float](repeating: 0, count: Channel.allCases.count)
+        /// 除了最强的那一路，其它几路加起来
+        var support: Float { channels.reduce(0, +) - (channels.max() ?? 0) }
+
+        mutating func consider(_ channel: Channel, _ s: Float, _ r: @autoclosure () -> String) {
+            channels[channel.rawValue] = max(channels[channel.rawValue], s)
             if s > best { best = s; reason = r() }
         }
+    }
 
+    private func evidence(_ p: TermPlan, id: String, record: ImageRecord?, meta: ImageMeta?,
+                          threshold: Float, calendar: Calendar) -> TermEvidence {
+        var e = TermEvidence()
         if let record {
             for (label, w) in p.orderedLabels {
                 let c = record.confidence(of: label)
                 if c >= threshold {
                     // 写明是"置信度"：这是 Vision 对画面内容的把握，不是搜索相关度
-                    consider(c * w, "\(dictionary.displayName(for: label)) · 置信度 \(Int((c * 100).rounded()))%")
+                    e.consider(.label, c * w, String(localized:
+                        "\(dictionary.localizedName(for: label, in: displayLanguage)) · 置信度 \(Int((c * 100).rounded()))%"))
                 }
             }
+            var textFound = false
             if let needle = p.ocrNeedle, ocrContains(record, needle, digitBoundary: p.date != nil) {
                 let s = p.date != nil ? Self.ocrDateScore
                     : (needle.isCJK && needle.text.count == 1 ? Self.ocrSingleCharScore : Self.ocrScore)
-                consider(s, "图中文字含「\(needle.text)」")
+                e.consider(.text, s, String(localized: "图中文字含「\(needle.display)」"))
+                textFound = s >= Self.ocrSynonymScore
             }
-            if best < Self.ocrSynonymScore {
+            if !textFound {
                 for needle in p.synonymNeedles where ocrContains(record, needle) {
-                    consider(Self.ocrSynonymScore, "图中文字含「\(needle.text)」")
+                    e.consider(.text, Self.ocrSynonymScore, String(localized: "图中文字含「\(needle.display)」"))
                     break
                 }
             }
         }
         for (m, w) in p.metas where m.matches(id: id, record: record, meta: meta) {
-            consider(w, m.title)
+            e.consider(.attribute, w, m.title)
         }
         if let d = p.date, let created = meta?.creationDate, d.contains(created, calendar: calendar) {
-            consider(1.0, "拍摄于\(p.term)")
+            e.consider(.date, 1.0, String(localized: "拍摄于\(p.term)"))
         }
-        if let needle = p.ocrNeedle, let name = meta?.fileName?.lowercased(), name.contains(needle.text) {
-            consider(Self.fileNameScore, "文件名含「\(needle.text)」")
+        if let needle = p.ocrNeedle, let name = meta?.fileName?.lowercased(),
+           name.contains(needle.text) || (needle.display != needle.text && name.contains(needle.display)) {
+            e.consider(.text, Self.fileNameScore, String(localized: "文件名含「\(needle.display)」"))
         }
-        return (best, reason)
+        return e
     }
 
     /// 中文按子串匹配；英文按单词边界匹配。digitBoundary：前后也不能紧挨数字（年份 2024 不匹配单号 20241231）
