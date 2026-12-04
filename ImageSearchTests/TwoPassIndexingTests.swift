@@ -88,7 +88,8 @@ struct TwoPassIndexingTests {
         // 第二步只动文字：画面识别的结果原样保留
         #expect(second.labels == first.labels)
         #expect(second.faceCount == first.faceCount)
-        #expect(second.flags == first.flags.subtracting(.textRecognitionPending))
+        // 标记只变两处：去掉「待识别」，加上「文字是自动判断语言识别的」
+        #expect(second.flags == first.flags.subtracting(.textRecognitionPending).union(.textAutoLanguage))
 
         let single = try #require(await IndexingEngine.process(.imported(id: "i:text.png", url: url),
                                                                context: .init(deferText: false)))

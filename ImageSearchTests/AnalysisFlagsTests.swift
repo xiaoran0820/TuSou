@@ -13,12 +13,12 @@ struct AnalysisFlagsTests {
         }
     }
 
-    @Test("每一项识别失败都留下自己的标记，互不影响")
+    @Test("每一项识别失败都留下自己的标记，互不影响（文字识别跑成时另有「自动判断语言识别」的标记）")
     func eachFailureHasItsOwnFlag() {
-        #expect(analyze(failing: { $0 is VNClassifyImageRequest }).flags == .classifierUnavailable)
+        #expect(analyze(failing: { $0 is VNClassifyImageRequest }).flags == [.classifierUnavailable, .textAutoLanguage])
         #expect(analyze(failing: { $0 is VNRecognizeTextRequest }).flags == .textRecognitionFailed)
-        #expect(analyze(failing: { $0 is VNDetectFaceRectanglesRequest }).flags == .faceDetectionFailed)
-        #expect(analyze(failing: { $0 is VNDetectBarcodesRequest }).flags == .barcodeDetectionFailed)
+        #expect(analyze(failing: { $0 is VNDetectFaceRectanglesRequest }).flags == [.faceDetectionFailed, .textAutoLanguage])
+        #expect(analyze(failing: { $0 is VNDetectBarcodesRequest }).flags == [.barcodeDetectionFailed, .textAutoLanguage])
     }
 
     @Test("人脸检测没跑成：人脸数是 0，但能和「没有人脸」区分开")
@@ -30,9 +30,9 @@ struct AnalysisFlagsTests {
         #expect(!ranButFoundNothing.flags.contains(.faceDetectionFailed))
     }
 
-    @Test("都跑成时没有失败标记")
+    @Test("都跑成时没有失败标记（只有「文字是自动判断语言识别的」）")
     func noFlagsWhenEverythingRuns() {
-        #expect(analyze(failing: { _ in false }).flags.isEmpty)
+        #expect(analyze(failing: { _ in false }).flags == .textAutoLanguage)
     }
 
     @Test("有识别没跑成的记录，会在「重新扫描」时重试")

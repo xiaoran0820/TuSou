@@ -140,9 +140,17 @@ struct IndexingEngineTests {
                 return r
             case .imported(let id, _):
                 return Fixture.record(id, ocr: "gen\(g)")
+            case .quick(let id, _, let modified):
+                // 快速通道（有模型时）：只算向量，其余待做
+                var r = Fixture.record(id, ocr: "gen\(g)", flags: [.visionPending, .textRecognitionPending], modified: modified)
+                if let quick = context.quick { r.clipEmbedding = [1, 0]; r.clipModel = quick.modelID }
+                return r
             case .embedding(var record, _):
                 // 只补算向量：其它内容原样保留
                 if let embedder = context.embedder { record.clipEmbedding = [0, 1]; record.clipModel = embedder.modelID }
+                return record
+            case .visual(var record, _):
+                record.flags.remove(.visionPending)
                 return record
             case .text(var record, _), .textInMemory(var record, _):
                 record.flags.remove(.textRecognitionPending)
@@ -164,7 +172,14 @@ struct IndexingEngineTests {
                 log.add("content:\(id)", deferText: context.deferText)
                 return Fixture.record(id, ocr: context.deferText ? "" : "text-\(id)",
                                       flags: context.deferText ? .textRecognitionPending : [])
+            case .quick(let id, _, let modified):
+                log.add("quick:\(id)")
+                return Fixture.record(id, flags: [.visionPending, .textRecognitionPending], modified: modified)
             case .embedding(let record, _):
+                return record
+            case .visual(var record, _):
+                log.add("visual:\(record.id)")
+                record.flags.remove(.visionPending)
                 return record
             case .text(var record, _):
                 log.add("text:\(record.id)")
@@ -193,7 +208,12 @@ struct IndexingEngineTests {
                 return Fixture.record(id, flags: context.deferText ? .textRecognitionPending : [], modified: modified)
             case .imported(let id, _):
                 return Fixture.record(id)
+            case .quick(let id, _, let modified):
+                return Fixture.record(id, flags: [.visionPending, .textRecognitionPending], modified: modified)
             case .embedding(let record, _):
+                return record
+            case .visual(var record, _):
+                record.flags.remove(.visionPending)
                 return record
             case .text(var record, _), .textInMemory(var record, _):
                 text.enter(); defer { text.leave() }
@@ -212,7 +232,7 @@ struct IndexingEngineTests {
         let store = FakeStore()
         let content = Concurrency(), text = Concurrency()
         let engine = makeEngine(photos: FakePhotos(count: 40), store: store,
-                                analyze: pipelineAnalyzer(log, content: content, text: text))
+                                analyze: pipelineAnalyzer(log, content: content, text: text), textPipeline: true)
         await engine.bootstrap()
         await engine.waitUntilIdle()
         let calls = log.calls
@@ -229,7 +249,32 @@ struct IndexingEngineTests {
         #expect(await store.rows.values.allSatisfy { $0.ocrText == "text-\($0.id)" && !$0.flags.contains(.textRecognitionPending) })
     }
 
-    @Test("卡死保护：一段时间没有任何一张图做完，就调用取消（默认是取消卡住的 Vision 请求），提示出来，之后照常做完",
+    @Test("流水线默认关（11-20 手机上卡住过）：第一步不做文字识别，也不在内存里交接图；第一步全部做完后，第二步重新读图识别文字")
+    func pipelineOffByDefault() async {
+        let key = IndexingEngine.textPipelineKey
+        let saved = UserDefaults.standard.object(forKey: key)
+        defer { UserDefaults.standard.set(saved, forKey: key) }
+        UserDefaults.standard.removeObject(forKey: key)
+        let log = CallLog()
+        let store = FakeStore()
+        let content = Concurrency(), text = Concurrency()
+        let engine = makeEngine(photos: FakePhotos(count: 40), store: store,
+                                analyze: pipelineAnalyzer(log, content: content, text: text), textPipeline: nil)
+        #expect(engine.textPipeline == false)
+        await engine.bootstrap()
+        await engine.waitUntilIdle()
+        let calls = log.calls
+        #expect(calls.filter { $0.hasPrefix("memtext:") }.isEmpty)
+        #expect(calls.filter { $0.hasPrefix("text:") }.count == 40)
+        let firstText = calls.firstIndex { $0.hasPrefix("text:") } ?? -1
+        let lastContent = calls.lastIndex { $0.hasPrefix("content:") } ?? .max
+        #expect(lastContent < firstText)
+        #expect(text.maximum <= 2)
+        #expect(content.maximum <= 4)
+        #expect(engine.textPendingCount == 0)
+    }
+
+    @Test("卡死保护：一段时间没有任何一张图做完，就调用取消（默认是取消卡住的 Vision 请求），提示里写出卡住时正在做什么，之后照常做完",
           .timeLimit(.minutes(1)))
     func watchdogBreaksStall() async {
         let gate = Gate()
@@ -239,6 +284,9 @@ struct IndexingEngineTests {
         let engine = IndexingEngine(imports: imports, photos: FakePhotos(count: 3), openStore: { store },
                                     textInSecondPass: false, stallTimeout: 0.2, onStall: { gate.open() },
                                     analyze: { item, _ in
+                                        // 假装卡在文字识别里
+                                        AnalysisActivity.begin(.text)
+                                        defer { AnalysisActivity.end(.text) }
                                         while !gate.isOpen {
                                             if Task.isCancelled { return nil }
                                             try? await Task.sleep(for: .milliseconds(10))
@@ -250,13 +298,22 @@ struct IndexingEngineTests {
         await engine.waitUntilIdle()
         #expect(engine.stallCount >= 1)
         #expect(engine.lastError?.contains("没有进展") == true)
+        #expect(engine.lastError?.contains("卡住时正在做：") == true)
+        #expect(engine.lastError?.contains("文字识别") == true)
         #expect(engine.indexedCount == 3)
+    }
+
+    @Test("正在进行的识别：按读图、画面分类……MobileCLIP 的顺序写成一句话；什么都没在做时没有")
+    func activitySummary() {
+        #expect(AnalysisActivity.summary([.clip: 1, .text: 2, .load: 1]) == "读图 1 个、文字识别 2 个、MobileCLIP 1 个")
+        #expect(AnalysisActivity.summary([:]) == nil)
     }
 
     /// store 为 nil 表示数据库打不开
     private func makeEngine(photos: FakePhotos, store: FakeStore?, textInSecondPass: Bool = true,
                             analyze: @escaping IndexingEngine.Analyzer,
-                            indexLimit: Int? = 0, skipTextRecognition: Bool? = false) -> IndexingEngine {
+                            indexLimit: Int? = 0, skipTextRecognition: Bool? = false,
+                            textPipeline: Bool? = false) -> IndexingEngine {
         let imports = ImportedImageStore(baseDirectory: FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString, isDirectory: true))
         return IndexingEngine(imports: imports, photos: photos,
@@ -267,7 +324,8 @@ struct IndexingEngineTests {
                               textInSecondPass: textInSecondPass,
                               analyze: analyze,
                               indexLimit: indexLimit,
-                              skipTextRecognition: skipTextRecognition)
+                              skipTextRecognition: skipTextRecognition,
+                              textPipeline: textPipeline)
     }
 
     @Test("两步建索引：第一步全部做完才开始第二步；做完后每张图都有文字，不再「待识别」；两步的耗时都记下")
@@ -289,6 +347,8 @@ struct IndexingEngineTests {
         let rows = await store.rows
         #expect(rows.count == 30)
         #expect(rows.values.allSatisfy { !$0.flags.contains(.textRecognitionPending) && $0.ocrText == "text-\($0.id)" })
+        // 第二步认出的字在这次运行里就能搜到（检索用的派生文字跟着更新，不用等重开 App）
+        #expect(engine.records.values.allSatisfy { $0.ocrCompact == "text-\($0.id)" })
         #expect(engine.lastPassStats.map(\.pass) == [.content, .text])
         #expect(engine.lastPassStats.allSatisfy { $0.images == 30 && $0.finished })
         #expect(engine.lastPassStats.map(\.concurrency) == [4, 2])
@@ -323,6 +383,23 @@ struct IndexingEngineTests {
         #expect(await store.rows.values.allSatisfy { $0.ocrText == "text-\($0.id)" })
         // 少于 20 张：不覆盖耗时统计
         #expect(engine.lastPassStats.isEmpty)
+    }
+
+    @Test("11-20 之前识别的图中文字（没有「自动判断语言」标记）：再打开只重新识别文字，不重做第一步；已经是新方式的不动")
+    func upgradesOldTextOnly() async {
+        let log = CallLog()
+        let store = FakeStore()
+        var current = Fixture.record("p:2", ocr: "新文字")
+        current.flags.insert(.textAutoLanguage)
+        try? await store.upsert([Fixture.record("p:0", ocr: "旧文字"), Fixture.record("p:1"), current])
+        let engine = makeEngine(photos: FakePhotos(count: 3), store: store, analyze: twoPassAnalyzer(log))
+        await engine.bootstrap()
+        await engine.waitUntilIdle()
+        #expect(Set(log.calls) == ["text:p:0", "text:p:1"])
+        #expect(engine.textPendingCount == 0)
+        let rows = await store.rows
+        #expect(rows["p:0"]?.ocrText == "text-p:0")
+        #expect(rows["p:2"]?.ocrText == "新文字")
     }
 
     @Test("写库失败：结果不放进内存索引并提示没保存；数据库恢复后再扫描全部补上")
