@@ -197,6 +197,7 @@ case "app":
     let clip = loadCLIP(models: models, resources: resources)
     let dictionary = try LabelDictionary(contentsOf: resources.appendingPathComponent("LabelDictionary.txt"))
     let glossary = try Glossary(contentsOf: resources.appendingPathComponent("cedict-glossary.tsv"))
+    let generic = SearchEngine.genericDirection(embedder: clip, dictionary: dictionary)
 
     var translations: [String: String] = [:]
     if args.count > 9 {
@@ -251,7 +252,7 @@ case "app":
         var row: [String: Any] = ["query": text, "categories": cats, "relevant": rel.count]
         for (k, cfg) in configs.enumerated() {
             let engine = SearchEngine(dictionary: dictionary, expander: .shared, textEmbedder: clip,
-                                      options: cfg.options ?? .all, glossary: glossary)
+                                      options: cfg.options ?? .all, glossary: glossary, genericDirection: generic)
             var ranked: [String], shown: [String]?
             let translation = engine.textForTranslation(text).flatMap { translations[$0] }
             if cfg.options == nil {
@@ -302,7 +303,8 @@ case "app":
     }
 
     // 中文短语 vs 英文原描述：描述对应的那张图排第几（只看 MobileCLIP 相似度），以及 App 默认会不会显示它
-    let engine = SearchEngine(dictionary: dictionary, expander: .shared, textEmbedder: clip, options: .all, glossary: glossary)
+    let engine = SearchEngine(dictionary: dictionary, expander: .shared, textEmbedder: clip, options: .all, glossary: glossary,
+                              genericDirection: generic)
     func rank(of target: String, prompt: String?) -> Int {
         guard let p = prompt, let v = clip.embed(text: p), let t = records[target]?.clipEmbedding else { return Int.max }
         let ts = MobileCLIP.similarity(t, v)
@@ -356,23 +358,31 @@ case "sweep":
     let clip = loadCLIP(models: URL(fileURLWithPath: args[6]), resources: resources)
     let dictionary = try LabelDictionary(contentsOf: resources.appendingPathComponent("LabelDictionary.txt"))
     let glossary = try Glossary(contentsOf: resources.appendingPathComponent("cedict-glossary.tsv"))
-    // 都用差距 0.10、逐词核对 z 1.5 / 相似度 0.15；比较 z 门槛（固定 3.0 或随图库大小变）和「整句强匹配免核对」
+    let generic = SearchEngine.genericDirection(embedder: clip, dictionary: dictionary)
+    // 都用差距 0.10、逐词核对 z 1.5 / 相似度 0.15；比较 z 门槛（固定 3.0 或随图库大小变）和「整句强匹配免核对」。
+    // 这几组是 11-10 定过线标准时的对比，按当时的排序（不扣通用成分、不加印证分）；最后两行比较 11-20 的两项排序改进
     func opt(adaptive: Bool, z: Float = 2.5, check: Bool = true, bypass: Float?) -> SearchOptions {
         SearchOptions(semanticMinZ: z, semanticMaxGap: 0.10, termCheckMinZ: check ? 1.5 : nil, termCheckMinSimilarity: 0.15,
-                      termCheckBypassSimilarity: bypass, semanticAdaptiveZ: adaptive)
+                      termCheckBypassSimilarity: bypass, semanticAdaptiveZ: adaptive, genericCorrection: 0, agreementWeight: 0)
     }
+    var only = SearchOptions.all
+    only.agreementWeight = 0
     let variants: [(String, SearchOptions)] = [
-        ("改前：不核对，z 2.5，无差距", SearchOptions(semanticMinZ: 2.5, semanticMaxGap: nil, termCheckMinZ: nil, semanticAdaptiveZ: false)),
+        ("改前：不核对，z 2.5，无差距", SearchOptions(semanticMinZ: 2.5, semanticMaxGap: nil, termCheckMinZ: nil, semanticAdaptiveZ: false,
+                                            genericCorrection: 0, agreementWeight: 0)),
         ("固定 z 3.0，总是核对", opt(adaptive: false, z: 3.0, bypass: nil)),
         ("随图库变 z，总是核对", opt(adaptive: true, bypass: nil)),
         ("随图库变 z，整句 ≥0.22 免核对", opt(adaptive: true, bypass: 0.22)),
         ("随图库变 z，整句 ≥0.25 免核对", opt(adaptive: true, bypass: 0.25)),
         ("随图库变 z，整句 ≥0.28 免核对", opt(adaptive: true, bypass: 0.28)),
         ("随图库变 z，不核对", opt(adaptive: true, check: false, bypass: nil)),
+        ("11-20：只扣通用成分", only),
+        ("11-20：再加单个词印证分", .all),
     ]
     print("方案                          单类：显示 不相关  召回 |  组合：显示 不相关  召回 | 中文短语：找到 平均显示 | 英文原句：找到")
     for (name, options) in variants {
-        let engine = SearchEngine(dictionary: dictionary, expander: .shared, textEmbedder: clip, options: options, glossary: glossary)
+        let engine = SearchEngine(dictionary: dictionary, expander: .shared, textEmbedder: clip, options: options, glossary: glossary,
+                                  genericDirection: generic)
         var stats = [(shown: 0, wrong: 0, found: 0, relevant: 0), (shown: 0, wrong: 0, found: 0, relevant: 0)]
         for q in queryList {
             let cats = q["categories"] as! [String]
