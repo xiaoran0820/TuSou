@@ -75,8 +75,11 @@ private struct DetailOverlay: View {
         let hit = app.search.hit(for: id)
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Label(ImageID.source(of: id) == .imported ? "导入的图片" : "相册",
-                      systemImage: ImageID.source(of: id) == .imported ? "square.and.arrow.down" : "photo")
+                if ImageID.source(of: id) == .imported {
+                    Label("导入的图片", systemImage: "square.and.arrow.down")
+                } else {
+                    Label("相册", systemImage: "photo")
+                }
                 if let date = meta?.creationDate {
                     Text(date.formatted(date: .abbreviated, time: .shortened))
                 }
@@ -87,7 +90,7 @@ private struct DetailOverlay: View {
             .foregroundStyle(.white.opacity(0.85))
 
             if let hit, !hit.reasons.isEmpty {
-                Text("匹配：" + hit.reasons.joined(separator: "；"))
+                Text("匹配：\(hit.reasons.joined(separator: L10n.clauseSeparator))")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white)
             }
@@ -115,12 +118,12 @@ private struct DetailOverlay: View {
 }
 
 enum LabelSummary {
-    /// 去重后的中文标签名（带置信度），用于展示
+    /// 去重后的标签名（带置信度，名字跟着界面语言），用于展示
     static func topNames(_ record: ImageRecord, limit: Int, minConfidence: Float = 0.3) -> [String] {
         var seen = Set<String>()
         var out: [String] = []
         for l in record.labels where l.confidence >= minConfidence {
-            let name = LabelDictionary.shared.displayName(for: l.id)
+            let name = LabelDictionary.shared.localizedName(for: l.id)
             guard seen.insert(name).inserted else { continue }
             out.append("\(name) \(Int((l.confidence * 100).rounded()))%")
             if out.count >= limit { break }
@@ -140,16 +143,16 @@ private struct PhotoInfoSheet: View {
         NavigationStack {
             List {
                 Section("基本信息") {
-                    row("来源", ImageID.source(of: id) == .imported ? "App 内导入" : "系统相册")
+                    row("来源", ImageID.source(of: id) == .imported ? String(localized: "App 内导入") : String(localized: "系统相册"))
                     if let name = meta?.fileName { row("文件名", name) }
                     if let d = meta?.creationDate { row("时间", d.formatted(date: .long, time: .shortened)) }
-                    if let r = record, r.faceCount > 0 { row("人脸", "\(r.faceCount) 张") }
-                    if let r = record, r.flags.contains(.hasQRCode) { row("二维码", "有") }
+                    if let r = record, r.faceCount > 0 { row("人脸", r.faceCount.formatted()) }
+                    if let r = record, r.flags.contains(.hasQRCode) { row("二维码", String(localized: "有")) }
                     if let r = record, !r.flags.unavailableAnalysisNames.isEmpty {
-                        row("没跑成的识别", r.flags.unavailableAnalysisNames.joined(separator: "、"))
+                        row("没跑成的识别", L10n.list(r.flags.unavailableAnalysisNames))
                     }
                     let tags = metaTags(meta)
-                    if !tags.isEmpty { row("类型", tags.joined(separator: "、")) }
+                    if !tags.isEmpty { row("类型", L10n.list(tags)) }
                 }
                 if let hit = app.search.hit(for: id), !hit.reasons.isEmpty {
                     Section {
@@ -180,19 +183,19 @@ private struct PhotoInfoSheet: View {
         }
     }
 
-    private func row(_ k: String, _ v: String) -> some View {
+    private func row(_ k: LocalizedStringKey, _ v: String) -> some View {
         HStack { Text(k).foregroundStyle(.secondary); Spacer(); Text(v).multilineTextAlignment(.trailing) }
     }
 
     private func metaTags(_ m: ImageMeta?) -> [String] {
         guard let m else { return [] }
         var t: [String] = []
-        if m.isScreenshot { t.append("截图") }
-        if m.isFavorite { t.append("个人收藏") }
-        if m.isSelfie { t.append("自拍") }
-        if m.isPanorama { t.append("全景") }
-        if m.isLivePhoto { t.append("实况") }
-        if m.isPortrait { t.append("人像模式") }
+        if m.isScreenshot { t.append(MetaPredicate.screenshot.title) }
+        if m.isFavorite { t.append(MetaPredicate.favorite.title) }
+        if m.isSelfie { t.append(MetaPredicate.selfie.title) }
+        if m.isPanorama { t.append(MetaPredicate.panorama.title) }
+        if m.isLivePhoto { t.append(MetaPredicate.livePhoto.title) }
+        if m.isPortrait { t.append(MetaPredicate.portrait.title) }
         return t
     }
 }

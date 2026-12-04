@@ -4,8 +4,10 @@ import Photos
 struct SettingsView: View {
     @Environment(AppModel.self) private var app
     @State private var confirmRebuild = false
+    /// 评测模式「测快速通道」用最新几张照片
+    @State private var quickPassCount = 1_000
     /// 实验项：默认值和 MobileCLIP / ImageAnalyzer 里读的默认值一致
-    @AppStorage(MobileCLIP.imageConcurrencyKey) private var clipConcurrency = 1
+    @AppStorage(MobileCLIP.imageConcurrencyKey) private var clipConcurrency = MobileCLIP.recommendedImageConcurrency
     @AppStorage(ImageAnalyzer.textFastGateKey) private var textFastGate = false
     @AppStorage(IndexingEngine.skipSmallPreviewEmbeddingKey) private var skipSmallEmbedding = false
 
@@ -56,10 +58,11 @@ struct SettingsView: View {
                     stat("已建立索引", engine.indexedCount)
                     if engine.failedCount > 0 { stat("暂时无法分析", engine.failedCount) }
                     if engine.unsavedCount > 0 { stat("索引没能保存（下次扫描重试）", engine.unsavedCount) }
+                    if engine.visionPendingCount > 0 { stat("画面标签、人脸和二维码还没识别", engine.visionPendingCount) }
                     if engine.textPendingCount > 0 { stat("图中文字还没识别", engine.textPendingCount) }
                     if engine.smallPreviewCount > 0 { stat("只拿到小预览图的照片", engine.smallPreviewCount) }
                     HStack {
-                        Text("画面语义（MobileCLIP-S2）")
+                        Text("画面语义（\(MobileCLIP.displayName)）")
                         Spacer()
                         switch app.semanticStatus {
                         case .loading: Text("正在加载模型…").foregroundStyle(.secondary)
@@ -83,7 +86,7 @@ struct SettingsView: View {
                     }
                     if engine.phase == .indexing {
                         ProgressView(value: Double(engine.progressDone), total: Double(max(engine.progressTotal, 1))) {
-                            Text("\(engine.currentPass.map { $0 == .single ? "正在建立索引" : $0.title } ?? "正在建立索引") \(engine.progressDone)/\(engine.progressTotal)")
+                            Text(verbatim: "\(Self.passTitle(engine.currentPass)) \(engine.progressDone)/\(engine.progressTotal)")
                                 .font(.footnote)
                         }
                     }
@@ -97,7 +100,7 @@ struct SettingsView: View {
                 } header: {
                     Text("索引")
                 } footer: {
-                    Text("新拍的照片、编辑或删除照片都会自动增量更新索引。建索引时先识别画面，做完整个相册就能按画面搜；图中文字同时在识别，跟不上的随后补上。建索引时屏幕保持常亮，因为锁屏后 App 会被系统暂停。「只拿到小预览图的照片」是原图不在这台 iPhone 上（多半在 iCloud）、系统只给了很小预览图的照片：图搜不联网下载原图，这些照片画面识别不准，也认不出图中文字。照片下载到本机后，点「重新扫描」会重新识别。")
+                    Text("新拍的照片、编辑或删除照片都会自动增量更新索引。建索引时先只算画面语义，做完整个相册就能按画面搜；画面标签、人脸、二维码和图中文字随后接着识别。建索引时屏幕保持常亮，因为锁屏后 App 会被系统暂停。「只拿到小预览图的照片」是原图不在这台 iPhone 上（多半在 iCloud）、系统只给了很小预览图的照片：图搜不联网下载原图，这些照片画面识别不准，也认不出图中文字。照片下载到本机后，点「重新扫描」会重新识别。")
                 }
 
                 if !engine.lastPassStats.isEmpty {
@@ -121,43 +124,46 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Text("内置中英词典覆盖 Apple Vision 全部 1303 类识别结果的常用中文说法（含常见猫狗品种）。词典里没有的词，会用 iOS 自带的离线词向量找近义词（如「喵星人」→ 猫），并在图中文字里查找。")
+                    Text("内置词典覆盖 Apple Vision 全部 1303 类识别结果的常用中文、日文和英文说法（含常见猫狗品种）。中文词典里没有的词，会用 iOS 自带的离线词向量找近义词（如「喵星人」→ 猫），并在图中文字里查找。查询里有假名或日文专用汉字（駅、桜）时按日文理解，有简体中文专用字（发、边）时按中文理解；只有中日通用的汉字时，按认识的词更多的那种语言理解，一样多就按界面语言。")
                         .font(.footnote).foregroundStyle(.secondary)
                 } header: {
                     Text("关键词识别")
                 }
 
                 Section {
-                    HStack {
-                        Text("系统翻译")
-                        Spacer()
-                        switch app.translator.status {
-                        case .ready: Text("可用").foregroundStyle(.secondary)
-                        case .notInstalled: Text("翻译语言未下载").foregroundStyle(.orange)
-                        case .unsupported:
-                            #if targetEnvironment(simulator)
-                            Text("不可用（模拟器限制）").foregroundStyle(.orange)
-                            #else
-                            Text("需要 iOS 18 或更新的系统").foregroundStyle(.orange)
-                            #endif
-                        }
-                    }
-                    Toggle("整句翻译中文查询", isOn: Bindable(app.translator).isEnabled)
-                        .disabled(app.translator.status != .ready)
+                    translationRow("中文 → 英语", app.translator.status(for: .chinese))
+                    translationRow("日语 → 英语", app.translator.status(for: .japanese))
+                    Toggle("整句翻译中文、日文查询", isOn: Bindable(app.translator).isEnabled)
+                        .disabled(!app.translator.anyReady)
                 } header: {
-                    Text("中文查询的翻译")
+                    Text("查询的翻译")
                 } footer: {
-                    Text("MobileCLIP 只认英文。打开后，中文查询先由 iOS 自带的翻译整句译成英文，再去比对画面；翻译在这台 iPhone 上完成，不联网。这需要系统里已经下载好「中文（简体）」和「英语」两种翻译语言，可以在系统自带的「翻译」App 里下载。图搜自己不会下载；没有下载、或者关掉这个开关时，照旧逐词翻译。")
+                    Text("MobileCLIP 只认英文。打开后，中文、日文查询先由 iOS 自带的翻译整句译成英文，再去比对画面；翻译在这台 iPhone 上完成，不联网。这需要系统里已经下载好对应的翻译语言（「中文（简体）」或「日语」，以及「英语」），可以在系统自带的「翻译」App 里下载。图搜自己不会下载；没有下载、或者关掉这个开关时，照旧逐词翻译。")
                 }
 
                 if app.search.evalMode {
                     Section {
-                        Toggle("先识别画面，再识别文字", isOn: Bindable(engine).textInSecondPass)
+                        Toggle("检索排序的两项改进", isOn: Bindable(app.search).improvedRanking)
+                    } header: {
+                        Text("检索方式（评测用）")
+                    } footer: {
+                        Text("打开（默认）：一是画面语义比对时，先扣掉所有描述都有的「一张照片」这类成分，跟什么描述都有点像的照片不再老是混进结果、排到前面；二是只搜一个词时，画面标签和画面语义都认出来的照片，排在只有一种认出来的前面。关掉：回到 11-20 之前的算法，同一个查询可以开、关各搜一次对比。离开评测模式时会恢复成打开。")
+                    }
+
+                    Section {
+                        Toggle("先只算画面语义（快速通道）", isOn: Bindable(engine).quickPass)
                             .disabled(engine.isBusy)
+                        Picker("快速通道同时算", selection: Bindable(engine).quickLanes) {
+                            Text("默认（\(IndexingEngine.defaultQuickLanes) 张）").tag(0)
+                            ForEach([1, 2, 3, 4, 6, 8, 12], id: \.self) { n in Text("\(n) 张").tag(n) }
+                        }
+                        .disabled(engine.isBusy || !engine.quickPass)
+                        Toggle("先识别画面，再识别文字", isOn: Bindable(engine).textInSecondPass)
+                            .disabled(engine.isBusy || engine.quickPass)
                     } header: {
                         Text("建索引方式（评测用）")
                     } footer: {
-                        Text("打开（默认）：先识别画面，做完整个相册就能按画面搜；图中文字同时识别，跟不上的随后补上。关掉：回到原来一张图一次做完全部识别的方式。改了以后点「重建全部索引」，在「最近一次建索引的耗时」里就能对比两种方式。")
+                        Text("「先只算画面语义」打开（默认）时分三步：先只读小图、算 MobileCLIP 向量，做完整个相册就能按画面搜；再识别画面标签、人脸和二维码；最后识别图中文字。关掉：回到原来的两步，先识别画面（含 MobileCLIP），再识别图中文字；没有 MobileCLIP 模型时也是这两步。「快速通道同时算」是第 1 步同时算几张图；某张图超过 20 秒没算完时，这一轮会自动降到一次一张。「先识别画面，再识别文字」只在快速通道关掉时起作用，关掉它回到最早一张图一次做完全部识别的方式。改了以后点「重建全部索引」，在「最近一次建索引的耗时」里就能对比。离开评测模式时，快速通道的两项会恢复成默认。")
                     }
 
                     Section {
@@ -166,17 +172,65 @@ struct SettingsView: View {
                             ForEach([100, 200, 500, 1000, 2000], id: \.self) { n in Text("\(n) 张").tag(n) }
                         }
                         Toggle("跳过文字识别", isOn: Bindable(engine).skipTextRecognition)
+                        Toggle("第一步时同时识别文字（流水线）", isOn: Bindable(engine).textPipeline)
+                            .disabled(engine.isBusy)
                         Picker("MobileCLIP 并发", selection: $clipConcurrency) {
-                            Text("1 张（默认）").tag(1)
+                            Text("1 张").tag(1)
                             Text("2 张").tag(2)
-                            Text("4 张").tag(4)
+                            Text("4 张（默认）").tag(4)
+                        }
+                        Button {
+                            Task { await app.runClipBenchmark() }
+                        } label: {
+                            if app.clipBenchmark.isRunning { Text("正在测…") } else { Text("测 MobileCLIP 同时算几张最快") }
+                        }
+                        .disabled(app.clipBenchmark.isRunning || app.clipBenchmark.quickPassRunning || engine.isBusy
+                                  || app.semanticStatus != .ready)
+                        if let status = app.clipBenchmark.status {
+                            Text(status).font(.footnote).foregroundStyle(.secondary)
+                        }
+                        ForEach(app.clipBenchmark.rows) { row in
+                            HStack {
+                                Text("同时 \(row.lanes) 张")
+                                Spacer()
+                                Text(verbatim: Self.benchmarkLine(row))
+                                    .foregroundStyle(.secondary)
+                            }
+                            .font(.footnote)
                         }
                         Toggle("小预览图先不建语义向量", isOn: $skipSmallEmbedding)
                         Toggle("文字识别先用快速模式探路", isOn: $textFastGate)
                     } header: {
                         Text("建索引实验（开发用）")
                     } footer: {
-                        Text("「每次扫描最多分析」只做前 N 张新图，其余的留到下次扫描（不会删记录），适合开发时快速看到结果；想看全部就选「全部」再点「重新扫描」。打开「跳过文字识别」后，图片会标成文字待识别，搜索会如实提示结果不全，但建索引快很多。「MobileCLIP 并发」和「快速模式探路」都是实验项，重开 App 生效：并发解决的是第一步里 CLIP 只能一张一张算的问题；探路解决的是没有字的照片也要跑一遍慢识别的问题，开启后请确认漏字的比例可以接受。「小预览图先不建语义向量」针对原图只在 iCloud、系统只给很小预览图的照片：它们本来画面识别就不准，先跳过 CLIP 能明显缩短第一步，代价是这些图暂时不能按画面语义搜到，搜索会提示有多少张没比对；原图下载到本机后点「重新扫描」会补上。关掉评测模式会把这些实验开关恢复成默认。")
+                        Text("「每次扫描最多分析」只做前 N 张新图，其余的留到下次扫描（不会删记录），适合开发时快速看到结果；想看全部就选「全部」再点「重新扫描」。打开「跳过文字识别」后，图片会标成文字待识别，搜索会如实提示结果不全，但建索引快很多。「第一步时同时识别文字」是让文字识别和第一步一起做，不用等第一步做完；默认关，因为 11-20 第一次在 iPhone 上打开它时，第一步做到第 4 张就不动了，打开它来测试时，卡住两分钟后的提示会写出卡在哪一步。「MobileCLIP 并发」是 MobileCLIP 最多同时算几张图，默认 4 张（原来一次只算 1 张，其余的图要排队等它），改了以后重开 App 生效。「测 MobileCLIP 同时算几张最快」用相册里最新的 60 张照片，在这台手机上把同时算 1、2、3、4、6、8 张各测两遍，列出每秒算几张；建索引进行中不能测，测的时候别切出 App。「快速模式探路」是实验项，重开 App 生效：它解决的是没有字的照片也要跑一遍慢识别的问题，但 Mac 上量过会漏掉约三分之一的字，开启后请确认漏字的比例可以接受。「小预览图先不建语义向量」针对原图只在 iCloud、系统只给很小预览图的照片：它们本来画面识别就不准，先跳过 CLIP 能明显缩短第一步，代价是这些图暂时不能按画面语义搜到，搜索会提示有多少张没比对；原图下载到本机后点「重新扫描」会补上。关掉评测模式会把这些实验开关恢复成默认。")
+                    }
+
+                    Section {
+                        Picker("实测张数", selection: $quickPassCount) {
+                            ForEach(ClipBenchmark.quickPassCounts, id: \.self) { n in Text("最新 \(n) 张").tag(n) }
+                        }
+                        Button {
+                            Task { await app.runQuickPassBenchmark(count: quickPassCount) }
+                        } label: {
+                            if app.clipBenchmark.quickPassRunning { Text("正在测…") } else { Text("测快速通道（端到端）") }
+                        }
+                        .disabled(app.clipBenchmark.quickPassRunning || app.clipBenchmark.isRunning || engine.isBusy
+                                  || app.semanticStatus != .ready)
+                        if let status = app.clipBenchmark.quickPassStatus {
+                            Text(status).font(.footnote).foregroundStyle(.secondary)
+                        }
+                        if let report = app.clipBenchmark.quickPassReport {
+                            Text(verbatim: report).font(.footnote).textSelection(.enabled)
+                            Button("拷贝结果") { UIPasteboard.general.string = report }
+                        }
+                        ForEach(app.startupTimes.lines, id: \.self) { line in
+                            Text(verbatim: line).font(.footnote).foregroundStyle(.secondary)
+                        }
+                    } header: {
+                        Text("测速（开发用）")
+                    } footer: {
+                        Text("「测快速通道」照建索引第 1 步的做法，把相册里最新的这些照片读小图、算 MobileCLIP 向量、写进临时数据库，做完第 1 步就停，不动真正的索引；结果列出枚举相册和各步骤的耗时、每秒几张、推算的一万张用时，可以拷贝出来。用的是上面「快速通道同时算」的设置；建索引进行中不能测，测的时候别切出 App。按钮下面几行是这次打开 App 到能搜各段的耗时。")
                     }
                 }
 
@@ -200,6 +254,12 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("设置")
+            // 离开评测模式：快速通道的两项实验设置恢复成默认（其它开发用开关由 SearchModel 恢复）
+            .onChange(of: app.search.evalMode) { _, on in
+                guard !on else { return }
+                engine.quickPass = true
+                engine.quickLanes = 0
+            }
             .confirmationDialog("清空并重建全部索引？", isPresented: $confirmRebuild, titleVisibility: .visible) {
                 Button("重建", role: .destructive) { Task { await engine.rebuildAll() } }
             } message: {
@@ -208,11 +268,11 @@ struct SettingsView: View {
         }
     }
 
-    private func stat(_ title: String, _ value: Int) -> some View {
-        HStack { Text(title); Spacer(); Text("\(value)").monospacedDigit().foregroundStyle(.secondary) }
+    private func stat(_ title: LocalizedStringKey, _ value: Int) -> some View {
+        HStack { Text(title); Spacer(); Text(value.formatted()).monospacedDigit().foregroundStyle(.secondary) }
     }
 
-    private func statusText(_ s: PHAuthorizationStatus) -> String {
+    private func statusText(_ s: PHAuthorizationStatus) -> LocalizedStringKey {
         switch s {
         case .authorized: return "全部照片"
         case .limited: return "部分照片"
@@ -221,5 +281,38 @@ struct SettingsView: View {
         case .notDetermined: return "未授权"
         @unknown default: return "未知"
         }
+    }
+
+    /// 某种语言的系统翻译现在能不能用
+    @ViewBuilder
+    private func translationRow(_ title: LocalizedStringKey, _ status: SystemTranslator.Status) -> some View {
+        HStack {
+            Text(title)
+            Spacer()
+            switch status {
+            case .ready: Text("可用").foregroundStyle(.secondary)
+            case .notInstalled: Text("翻译语言未下载").foregroundStyle(.orange)
+            case .unsupported:
+                #if targetEnvironment(simulator)
+                Text("不可用（模拟器限制）").foregroundStyle(.orange)
+                #else
+                Text("需要 iOS 18 或更新的系统").foregroundStyle(.orange)
+                #endif
+            }
+        }
+    }
+
+    /// 进度条上的标题：分两步时写第几步
+    private static func passTitle(_ pass: IndexPass?) -> String {
+        guard let pass, pass != .single else { return String(localized: "正在建立索引") }
+        return pass.title
+    }
+
+    /// 测速结果的一行：每秒几张、比一张一张算快几倍，有失败或结果不一致时写出来
+    private static func benchmarkLine(_ row: ClipBenchmark.Row) -> String {
+        var line = String(localized: "每秒 \(Int(row.imagesPerSecond.rounded())) 张 · \(String(format: "%.1f", row.speedup)) 倍")
+        if row.failures > 0 { line += String(localized: " · 失败 \(row.failures)") }
+        if row.maxDifference >= 0.001 { line += String(localized: " · 结果有差异") }
+        return line
     }
 }

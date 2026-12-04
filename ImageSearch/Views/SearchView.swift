@@ -83,7 +83,7 @@ private struct PhotoAccessCard: View {
         }
     }
 
-    private func card<Actions: View>(icon: String, title: String, text: String,
+    private func card<Actions: View>(icon: String, title: LocalizedStringKey, text: LocalizedStringKey,
                                      @ViewBuilder actions: () -> Actions) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(title, systemImage: icon).font(.headline)
@@ -126,15 +126,14 @@ private struct IndexStatusCard: View {
         case .loading, .scanning:
             HStack(spacing: 8) {
                 ProgressView()
-                Text(engine.isRebuilding ? "正在清空旧索引…" : engine.phase == .loading ? "正在载入索引…" : "正在读取相册…")
+                Text(scanningText(engine))
                     .font(.footnote).foregroundStyle(.secondary)
             }
             .padding(.horizontal)
         case .indexing:
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
-                    Label(engine.currentPass.map { $0 == .single ? "正在本机建立索引" : $0.title } ?? "正在本机建立索引",
-                          systemImage: "cpu")
+                    Label(Self.indexingTitle(engine.currentPass), systemImage: "cpu")
                         .font(.subheadline.weight(.semibold))
                     Spacer()
                     Text("\(engine.progressDone) / \(engine.progressTotal)")
@@ -157,8 +156,23 @@ private struct IndexStatusCard: View {
         }
     }
 
-    private func indexingNote(_ pass: IndexPass?) -> String {
+    private func scanningText(_ engine: IndexingEngine) -> LocalizedStringKey {
+        if engine.isRebuilding { return "正在清空旧索引…" }
+        return engine.phase == .loading ? "正在载入索引…" : "正在读取相册…"
+    }
+
+    /// 进度卡片的标题：分两步时写第几步，一步做完时写「正在本机建立索引」
+    static func indexingTitle(_ pass: IndexPass?) -> String {
+        guard let pass, pass != .single else { return String(localized: "正在本机建立索引") }
+        return pass.title
+    }
+
+    private func indexingNote(_ pass: IndexPass?) -> LocalizedStringKey {
         switch pass {
+        case .semantic:
+            "先只算画面语义：这一步做完，整个相册就能按画面内容搜；画面标签、人脸、二维码和图中文字随后接着识别。建索引时屏幕保持常亮。"
+        case .visual:
+            "整个相册已经能按画面内容搜了；现在识别场景标签、人脸和二维码，做完的图片按这些也能搜到，图中文字在最后一步识别。建索引时屏幕保持常亮。"
         case .content:
             "先识别场景、物体、人脸和画面语义，这一步做完整个相册就能按画面搜；图中文字同时在识别，跟不上的在第 2 步补上。建索引时屏幕保持常亮。"
         case .text:
@@ -175,10 +189,19 @@ private struct AnalysisNoticeCard: View {
     @Environment(AppModel.self) private var app
 
     /// 模拟器跑不了 Vision 神经网络模型时的说明；MobileCLIP 能用时，画面内容仍然可以按语义搜
-    private var simulatorNote: String {
-        app.semanticStatus == .ready
-            ? "iOS 模拟器（Apple 芯片的 Mac）跑不了 Apple Vision 的神经网络模型，画面内容目前只靠 MobileCLIP 的画面语义比对来搜。装到 iPhone 真机上，Vision 的画面标签、人脸和二维码检测也会一起用上。"
-            : "iOS 模拟器（Apple 芯片的 Mac）跑不了 Apple Vision 的神经网络模型，现在只能按图中文字、日期、截图等检索。装到 iPhone 真机上即可按画面内容（海边、猫、蛋糕…）搜索。"
+    private var simulatorNote: LocalizedStringKey {
+        if app.semanticStatus == .ready {
+            return "iOS 模拟器（Apple 芯片的 Mac）跑不了 Apple Vision 的神经网络模型，画面内容目前只靠 MobileCLIP 的画面语义比对来搜。装到 iPhone 真机上，Vision 的画面标签、人脸和二维码检测也会一起用上。"
+        }
+        return "iOS 模拟器（Apple 芯片的 Mac）跑不了 Apple Vision 的神经网络模型，现在只能按图中文字、日期、截图等检索。装到 iPhone 真机上即可按画面内容（海边、猫、蛋糕…）搜索。"
+    }
+
+    private func headline(_ classifierDown: Bool) -> LocalizedStringKey {
+        classifierDown ? "此设备无法运行画面识别模型" : "部分图片没能完成识别"
+    }
+
+    private func advice(_ classifierDown: Bool) -> LocalizedStringKey {
+        classifierDown ? simulatorNote : "可以在「设置」里点「重新扫描」重试。"
     }
 
     var body: some View {
@@ -186,14 +209,13 @@ private struct AnalysisNoticeCard: View {
         if !names.isEmpty {
             let classifierDown = app.engine.classifierUnavailable
             VStack(alignment: .leading, spacing: 6) {
-                Label(classifierDown ? "此设备无法运行画面识别模型" : "部分图片没能完成识别",
-                      systemImage: "exclamationmark.triangle.fill")
+                Label(headline(classifierDown), systemImage: "exclamationmark.triangle.fill")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.orange)
-                Text("没跑成：\(names.joined(separator: "、"))。依赖这些识别的搜索结果可能不全。")
+                Text("没跑成：\(L10n.list(names))。依赖这些识别的搜索结果可能不全。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text(classifierDown ? simulatorNote : "可以在「设置」里点「重新扫描」重试。")
+                Text(advice(classifierDown))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -209,7 +231,13 @@ private struct AnalysisNoticeCard: View {
 
 private struct SuggestionsSection: View {
     @Environment(AppModel.self) private var app
-    private let examples = ["海边", "猫", "生日蛋糕", "发票", "日落", "美食", "二维码", "截图"]
+    /// 每个都是这种界面语言下能直接搜的词（日文界面给日文词）
+    private var examples: [String] {
+        [String(localized: "海边", comment: "试试搜的示例词，要能直接搜"), String(localized: "猫", comment: "试试搜的示例词"),
+         String(localized: "生日蛋糕", comment: "试试搜的示例词"), String(localized: "发票", comment: "试试搜的示例词"),
+         String(localized: "日落", comment: "试试搜的示例词"), String(localized: "美食", comment: "试试搜的示例词"),
+         String(localized: "二维码", comment: "试试搜的示例词"), String(localized: "截图", comment: "试试搜的示例词")]
+    }
 
     var body: some View {
         let _ = app.engine.revision   // 索引更新时刷新热门标签
@@ -275,8 +303,14 @@ private struct ResultsSection: View {
                     Text("没有找到相关图片").font(.headline)
                 } else if showAll {
                     // 评测模式：全部按得分顺序列出，标题写明用的是哪种检索方式
-                    Text(search.effectiveMode == .clipOnly ? "按相似度排列 \(outcome.hits.count) 张" : "找到 \(outcome.hits.count) 张")
-                        .font(.headline)
+                    Group {
+                        if search.effectiveMode == .clipOnly {
+                            Text("按相似度排列 \(outcome.hits.count) 张")
+                        } else {
+                            Text("找到 \(outcome.hits.count) 张")
+                        }
+                    }
+                    .font(.headline)
                 } else if onlyPartial {
                     Text("没有同时符合全部条件的图片").font(.headline)
                 } else {
@@ -284,8 +318,14 @@ private struct ResultsSection: View {
                 }
                 Spacer()
                 if showAll {
-                    Text(search.effectiveMode.title + (search.importedOnly ? " · 只搜导入的" : " · 全部"))
-                        .font(.caption.weight(.semibold)).foregroundStyle(.orange)
+                    Group {
+                        if search.importedOnly {
+                            Text("\(search.effectiveMode.title) · 只搜导入的")
+                        } else {
+                            Text("\(search.effectiveMode.title) · 全部")
+                        }
+                    }
+                    .font(.caption.weight(.semibold)).foregroundStyle(.orange)
                 }
             }
             .padding(.horizontal)
@@ -308,14 +348,21 @@ private struct ResultsSection: View {
             }
             if !outcome.incomplete.isEmpty {
                 // 区分"没有"和"没检测成"：如 3 张图人脸检测没跑成，搜「合影」时它们不会出现
-                Label(outcome.incomplete.map { "\($0.count) 张图片没能完成\($0.name)" }.joined(separator: "，")
-                      + "，结果可能不全", systemImage: "exclamationmark.circle")
+                Label(String(localized: "\(L10n.list(outcome.incomplete.map { String(localized: "\($0.count) 张图片没能完成\($0.name)") }))，结果可能不全"),
+                      systemImage: "exclamationmark.circle")
                     .font(.footnote).foregroundStyle(.orange)
                     .padding(.horizontal)
             }
             // 建索引第二步还没做完：按图中文字找的结果暂时不全
             if outcome.textPendingCount > 0 {
                 Label("还有 \(outcome.textPendingCount) 张图片的文字没识别完，按图中文字找到的结果可能不全；识别完后结果会自动更新。",
+                      systemImage: "hourglass")
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .padding(.horizontal)
+            }
+            // 快速通道之后的第 2 步还没做完：按画面标签、人脸、二维码找的结果暂时不全
+            if outcome.visionPendingCount > 0 {
+                Label("还有 \(outcome.visionPendingCount) 张图片的画面标签、人脸和二维码还没识别完，按这些找到的结果可能不全；识别完后结果会自动更新。",
                       systemImage: "hourglass")
                     .font(.footnote).foregroundStyle(.secondary)
                     .padding(.horizontal)
@@ -349,9 +396,14 @@ private struct ResultsSection: View {
                 Button {
                     withAnimation { showPartial.toggle() }
                 } label: {
-                    Label(showPartial ? "收起只符合部分条件的 \(collapsed.count) 张" : "另有 \(collapsed.count) 张只符合部分条件",
-                          systemImage: showPartial ? "chevron.up" : "chevron.down")
-                        .font(.subheadline)
+                    Group {
+                        if showPartial {
+                            Label("收起只符合部分条件的 \(collapsed.count) 张", systemImage: "chevron.up")
+                        } else {
+                            Label("另有 \(collapsed.count) 张只符合部分条件", systemImage: "chevron.down")
+                        }
+                    }
+                    .font(.subheadline)
                 }
                 .padding(.horizontal)
                 if showPartial {
@@ -367,7 +419,7 @@ private struct ResultsSection: View {
         Dictionary(hits.map { h in
             let reason = h.reasons.first ?? ""
             let partial = termCount.map { h.matchedTerms < $0 } ?? false
-            return (h.id, partial ? "部分 · " + reason : reason)
+            return (h.id, partial ? String(localized: "部分 · \(reason)") : reason)
         }, uniquingKeysWith: { a, _ in a })
     }
 }
@@ -394,10 +446,14 @@ private struct EvalControls: View {
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if search.mode == .clipOnly && app.semanticStatus != .ready {
-                Label(app.semanticStatus == .loading ? "MobileCLIP 还在加载，加载好之前这个方式没有结果"
-                                                     : "这台设备上 MobileCLIP 不可用，这个方式没有结果",
-                      systemImage: "exclamationmark.triangle")
-                    .font(.caption).foregroundStyle(.orange)
+                Group {
+                    if app.semanticStatus == .loading {
+                        Label("MobileCLIP 还在加载，加载好之前这个方式没有结果", systemImage: "exclamationmark.triangle")
+                    } else {
+                        Label("这台设备上 MobileCLIP 不可用，这个方式没有结果", systemImage: "exclamationmark.triangle")
+                    }
+                }
+                .font(.caption).foregroundStyle(.orange)
             }
         }
         .padding(12)
@@ -424,8 +480,8 @@ private struct InterpretationBar: View {
             // 交给 MobileCLIP 的英文描述：让用户知道"画面语义相符"是拿什么比的
             if let prompt = search.outcome.semanticPrompt {
                 // 「系统翻译」表示这句是 iOS 自带的翻译整句译出来的，不是逐词拼的
-                Label("画面语义比对（MobileCLIP\(search.outcome.promptIsTranslated ? " · 系统翻译" : "")）：\(prompt)",
-                      systemImage: "eye")
+                let model = search.outcome.promptIsTranslated ? String(localized: "MobileCLIP · 系统翻译") : "MobileCLIP"
+                Label("画面语义比对（\(model)）：\(prompt)", systemImage: "eye")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
@@ -436,11 +492,12 @@ private struct InterpretationBar: View {
         let names = i.labelNames.prefix(3).joined(separator: "·")
         switch i.via {
         case .semantic:
-            return names.isEmpty ? i.term : "\(i.term) ≈ \(names)（近义词）"
+            return names.isEmpty ? i.term : String(localized: "\(i.term) ≈ \(names)（近义词）")
         case .textOnly:
-            return i.bySemantic ? "\(i.term)：画面语义 + 图中文字" : "\(i.term)：只匹配图中文字"
+            return i.bySemantic ? String(localized: "\(i.term)：画面语义 + 图中文字")
+                                : String(localized: "\(i.term)：只匹配图中文字")
         case .date:
-            return "\(i.term)：按日期"
+            return String(localized: "\(i.term)：按日期")
         default:
             return names.isEmpty ? i.term : "\(i.term) → \(names)"
         }

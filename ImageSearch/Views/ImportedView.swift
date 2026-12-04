@@ -63,9 +63,11 @@ struct ImportedView: View {
                 }
                 if !items.isEmpty {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button(isSelecting ? "完成" : "选择") {
+                        Button {
                             isSelecting.toggle()
                             selection.removeAll()
+                        } label: {
+                            if isSelecting { Text("完成") } else { Text("选择") }
                         }
                     }
                 }
@@ -136,7 +138,9 @@ struct ImportedView: View {
         }
     }
 
-    private static let evalHint = "评测模式：按文件名排列。从「文件」导入时保留原来的文件名；从相册选择时，原文件名已经是 IMG_07 这样的编号就沿用，其余按点选的顺序编号。"
+    private static var evalHint: String {
+        String(localized: "评测模式：按文件名排列。从「文件」导入时保留原来的文件名；从相册选择时，原文件名已经是 IMG_07 这样的编号就沿用，其余按点选的顺序编号。")
+    }
 
     /// 评测模式下缩略图左上角显示导入时的文件名（IMG_07）
     private func badge(_ item: ImportedImageStore.Item) -> String? {
@@ -169,7 +173,7 @@ struct ImportedView: View {
             }
             let type = item.supportedContentTypes.first { $0.conforms(to: .image) }
             let ext = type?.preferredFilenameExtension ?? "jpg"
-            payloads.append((data, (evalNames?[i] ?? "相册图片") + ".\(ext)", ext))
+            payloads.append((data, (evalNames?[i] ?? String(localized: "相册图片", comment: "从相册导入的图片的文件名")) + ".\(ext)", ext))
         }
         var result = await app.imports.importData(payloads)
         result.failed += unreadable
@@ -190,14 +194,14 @@ struct ImportedView: View {
         let missing = expected.filter { !present.contains($0) }.sorted(by: byNumber)
         let duplicated = Set(expected).filter { name in stems.filter { $0 == name }.count > 1 }.sorted(by: byNumber)
         var parts: [String] = []
-        if !ok.isEmpty { parts.append("编号 " + Self.list(ok)) }
+        if !ok.isEmpty { parts.append(String(localized: "编号 \(Self.list(ok))")) }
         if !missing.isEmpty {
-            parts.append("没导入成功的编号：" + missing.joined(separator: "、") + "（重新选这几张导入，会补上这些编号）")
+            parts.append(String(localized: "没导入成功的编号：\(L10n.list(missing))（重新选这几张导入，会补上这些编号）"))
         }
         if !duplicated.isEmpty {
-            parts.append(duplicated.joined(separator: "、") + " 现在有不止一张，可以在「选择」里删掉多余的")
+            parts.append(String(localized: "\(L10n.list(duplicated)) 现在有不止一张，可以在「选择」里删掉多余的"))
         }
-        return parts.isEmpty ? "" : "。" + parts.joined(separator: "；")
+        return parts.isEmpty ? "" : String(localized: "。", comment: "两句话之间的句号") + parts.joined(separator: L10n.clauseSeparator)
     }
 
     /// 连续的编号写成「IMG_01–IMG_40」，否则逐个列出
@@ -206,15 +210,18 @@ struct ImportedView: View {
         if names.count > 2, nums.count == names.count, zip(nums, nums.dropFirst()).allSatisfy({ $1 == $0 + 1 }) {
             return "\(names[0])–\(names[names.count - 1])"
         }
-        return names.joined(separator: "、")
+        return L10n.list(names)
     }
 
     /// 成功和失败分开说，失败时带上原因
     private func describe(_ r: ImportedImageStore.ImportResult) -> String {
         var parts: [String] = []
-        if r.imported > 0 { parts.append("已导入 \(r.imported) 张，可以去「搜索」里按关键词找到它们") }
-        if r.failed > 0 { parts.append("\(r.failed) 张没能导入" + (r.errorMessage.map { "（\($0)）" } ?? "")) }
-        return parts.isEmpty ? "没有导入任何图片" : parts.joined(separator: "；")
+        if r.imported > 0 { parts.append(String(localized: "已导入 \(r.imported) 张，可以去「搜索」里按关键词找到它们")) }
+        if r.failed > 0 {
+            parts.append(r.errorMessage.map { String(localized: "\(r.failed) 张没能导入（\($0)）") }
+                         ?? String(localized: "\(r.failed) 张没能导入"))
+        }
+        return parts.isEmpty ? String(localized: "没有导入任何图片") : parts.joined(separator: L10n.clauseSeparator)
     }
 
     private func deleteSelection() {
@@ -230,7 +237,7 @@ struct ImportedView: View {
             message = nil
             app.engine.scheduleRescan()
         } catch {
-            message = "删除失败，图片都还在：\(error.localizedDescription)"
+            message = String(localized: "删除失败，图片都还在：\(error.localizedDescription)")
         }
     }
 }
