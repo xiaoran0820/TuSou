@@ -1,6 +1,7 @@
+import CoreGraphics
 import Foundation
+import ImageIO
 import Observation
-import UIKit
 
 /// 相册照片的来源。默认是 PhotoKit（PhotoLibraryService）；测试时换成假的照片列表。
 protocol PhotoSource: AnyObject, Sendable {
@@ -10,7 +11,21 @@ protocol PhotoSource: AnyObject, Sendable {
     func fetchSnapshots() -> [AssetSnapshot]
 }
 
-extension PhotoLibraryService: PhotoSource {}
+/// 相册里一张照片的快照（只读元数据）
+struct AssetSnapshot: Sendable {
+    let id: String               // ImageID（带 p: 前缀）
+    let localIdentifier: String
+    let modificationDate: Date?
+    let meta: ImageMeta
+}
+
+/// 从相册读进来、交给识别的一张图：原样的像素和方向（Vision 用）；
+/// MobileCLIP 没有方向参数，要转正的图时调用 upright（方向本来就正时是同一张）
+struct LoadedPhoto: @unchecked Sendable {
+    let image: CGImage
+    let orientation: CGImagePropertyOrientation
+    let upright: @Sendable () -> CGImage
+}
 
 /// 界面上显示的索引统计
 struct IndexStats: Equatable, Sendable {
@@ -23,6 +38,8 @@ struct IndexStats: Equatable, Sendable {
     var textPending = 0
     /// 只拿到很小预览图的图片数
     var smallPreview = 0
+    /// 快速通道只算了画面语义、画面标签和人脸还没识别的图片数
+    var visionPending = 0
 
     /// 只统计当前存在的图片（ids）；已移除、但数据库还没删掉的旧记录不算
     static func compute(ids: [String], records: [String: ImageRecord], embeddingModel: String? = nil) -> IndexStats {
@@ -35,6 +52,7 @@ struct IndexStats: Equatable, Sendable {
             if let m = embeddingModel, r.hasEmbedding(from: m) { s.embedded += 1 }
             if r.flags.contains(.textRecognitionPending) { s.textPending += 1 }
             if r.flags.contains(.smallPreview) { s.smallPreview += 1 }
+            if r.flags.contains(.visionPending) { s.visionPending += 1 }
         }
         return s
     }
@@ -66,10 +84,13 @@ final class ImageHandoff: @unchecked Sendable {
 /// 索引调度：对比相册/导入图片与已有索引，增量分析新增或修改过的图片，删除已不存在的。
 /// 新照片优先（按时间倒序处理），分批写库，边建边可搜。全部在本机完成，不联网。
 ///
-/// 默认分两步：第一步做画面分类、人脸、二维码条码和 MobileCLIP，多开几路并行，做完整个相册就能按画面搜；
-/// 文字识别（最花时间）同时以流水线的方式跟着做：第一步读进来的图直接在内存里交给最多 2 路文字识别，
-/// 跟不上的标「文字待识别」，第一步做完后再重新读图补上（第二步）。
-/// 设置 › 评测模式里可以关掉，回到一张图一次做完的原来方式。
+/// 有 MobileCLIP 时默认分三步（快速通道，2026-12-03）：
+/// 1. 画面语义：只读小图（短边够模型输入就行）、只算 MobileCLIP 向量，做完整个相册就能按画面搜；
+/// 2. 画面标签、人脸、二维码条码：读 1280 像素的图交给 Vision；
+/// 3. 图中文字（最花时间）。
+/// 没有模型时，或在评测模式里关掉快速通道时，是原来的两步：识别画面（含 MobileCLIP）→ 识别图中文字；
+/// 评测模式里还可以回到一张图一次做完的最早的方式。没做完的步骤记在记录的标记上（画面识别待做、文字待识别），
+/// 重开 App 后从没做完的那一步接着做。
 ///
 /// 一致性约定：
 /// - 先写数据库，成功后才更新内存索引；写库失败的图片不算"已索引"，下次扫描重新分析。
@@ -83,25 +104,36 @@ final class IndexingEngine {
     enum WorkItem: Sendable {
         case photo(id: String, localIdentifier: String, modificationDate: Date?)
         case imported(id: String, url: URL)
+        /// 快速通道第 1 步：新图片（或要整张重做的图片）只读小图、只算 MobileCLIP 向量；
+        /// 画面标签、人脸、二维码条码和图中文字标成「待做」，留给后面两步
+        case quick(id: String, location: ImageLocation, modificationDate: Date?)
         /// 其它识别都已完成，只缺 MobileCLIP 向量（例如刚装上模型）：只补算向量，不重跑画面和文字识别
         case embedding(record: ImageRecord, location: ImageLocation)
-        /// 第一步已经做完，只差文字识别（建索引的第二步）
+        /// 快速通道第 2 步：向量已经有了，读 1280 像素的图做画面分类、人脸、二维码条码
+        case visual(record: ImageRecord, location: ImageLocation)
+        /// 画面已经识别完，只差文字识别（建索引的最后一步）
         case text(record: ImageRecord, location: ImageLocation)
         /// 第一步刚做完、图还在内存里：直接做文字识别（流水线），不用再读一次
         case textInMemory(record: ImageRecord, image: AnalysisImage)
 
         var id: String {
             switch self {
-            case .photo(let id, _, _), .imported(let id, _): return id
-            case .embedding(let record, _), .text(let record, _), .textInMemory(let record, _): return record.id
+            case .photo(let id, _, _), .imported(let id, _), .quick(let id, _, _): return id
+            case .embedding(let record, _), .visual(let record, _), .text(let record, _), .textInMemory(let record, _):
+                return record.id
             }
         }
     }
 
-    /// 补算向量时到哪里重新读图
+    /// 到哪里读图
     enum ImageLocation: Sendable {
         case photo(localIdentifier: String)
         case file(URL)
+
+        var source: ImageSourceKind {
+            if case .photo = self { return .photoLibrary }
+            return .imported
+        }
     }
 
     /// 分析一张图片时用到的设置
@@ -112,6 +144,10 @@ final class IndexingEngine {
         var deferText = false
         /// 第一步做完后，把还在内存里的图放进这里，交给流水线上的文字识别（没有就不交）
         var handoff: ImageHandoff?
+        /// 快速通道的编码器（只在第 1 步「画面语义」有）：新图片和补算向量都读小图、自己做模型输入
+        var quick: QuickEncoder?
+        /// 快速通道的期限：读小图、预处理、预测这一段超时就当卡住（见 QuickPassWatch）
+        var watch: QuickPassWatch?
     }
 
     /// 分析一张图片得到索引记录；返回 nil 表示任务被取消、这次不算。默认是 `IndexingEngine.process`
@@ -147,6 +183,8 @@ final class IndexingEngine {
     private(set) var textPendingCount = 0
     /// 只拿到很小预览图（原图多半只在 iCloud）的图片数
     private(set) var smallPreviewCount = 0
+    /// 快速通道已算好向量、画面标签人脸二维码还没识别的图片数
+    private(set) var visionPendingCount = 0
     /// 正在进行哪一步（界面显示「第 1 步：识别画面」「第 2 步：识别图中文字」）
     private(set) var currentPass: IndexPass?
     /// 最近一次建索引（20 张以上）各步的耗时，只在内存里
@@ -173,12 +211,41 @@ final class IndexingEngine {
         }
     }
     static let skipTextRecognitionKey = "indexSkipText"
+    /// 实验：第一步时同时识别文字（流水线，见 index(_:epoch:pass:)）。默认关：11-20 第一次在手机上（iPhone 17 Pro）用流水线，
+    /// 第一步做到第 4 张就不动了。那时 Vision 同时处理的请求从 4 个变成 6 个，和模拟器里同时 4 个文字识别时卡死（11-13）的情形相似。
+    /// 关掉时和 11-13 在两台新手机上跑完上万张的做法一样：先识别画面，第二步再单独识别文字
+    var textPipeline: Bool {
+        didSet { UserDefaults.standard.set(textPipeline, forKey: Self.textPipelineKey) }
+    }
+    static let textPipelineKey = "indexTextPipeline"
     /// 实验：小预览图（原图多半只在 iCloud）先不建语义向量。这类图本来画面识别就不准，
     /// 先跳过 CLIP 能明显缩短第一步；「重新扫描」时原图下载好了会重新识别
     nonisolated static let skipSmallPreviewEmbeddingKey = "skipSmallPreviewEmbedding"
     nonisolated static var skipSmallPreviewEmbedding: Bool {
         UserDefaults.standard.bool(forKey: skipSmallPreviewEmbeddingKey)
     }
+    /// 快速通道（默认开，有 MobileCLIP 时才用得上）：第 1 步只读小图、只算向量，整个相册很快就能按画面搜，
+    /// 画面标签、人脸、二维码条码和图中文字随后接着做。评测模式里可以关掉，回到原来的两步，用来对比
+    var quickPass: Bool {
+        didSet { UserDefaults.standard.set(quickPass, forKey: Self.quickPassKey) }
+    }
+    static let quickPassKey = "indexQuickPass"
+    /// 快速通道同时算几张（0 = 默认 defaultQuickLanes）。评测模式里可以调；卡住时这一轮自动降到 1
+    var quickLanes: Int {
+        didSet { UserDefaults.standard.set(quickLanes, forKey: Self.quickLanesKey) }
+    }
+    static let quickLanesKey = "indexQuickLanes"
+    static let defaultQuickLanes = 4
+    /// 评测模式里最多几路。12-04 Mac 上量的（team/reports/speed.md 第二轮）：MobileCLIP-S0 时 CPU 空闲的话 8 路就让
+    /// 神经网络引擎吃饱了（一万张约 7.7 秒），10～16 路一样快、也不更慢。多给一个 12 路是留给手机上试：向 PhotoKit 取小图
+    /// 可能比 Mac 上读文件慢，需要更多路才能让模型一直有图可算。默认值等手机上测了再定
+    static let maxQuickLanes = 12
+    /// 这一次扫描实际用的同时张数
+    var effectiveQuickLanes: Int { quickLanes > 0 ? min(quickLanes, Self.maxQuickLanes) : Self.defaultQuickLanes }
+    /// 快速通道一轮里卡住这么多张以后，这一轮剩下的图先不算向量（只建记录，后面几步照做，向量下次扫描补）
+    static let maxQuickStalls = 3
+    /// 本次运行里快速通道卡住过的张数（界面和测试用）
+    private(set) var quickStallCount = 0
 
     @ObservationIgnored private(set) var records: [String: ImageRecord] = [:]
     @ObservationIgnored private(set) var metas: [String: ImageMeta] = [:]
@@ -188,6 +255,12 @@ final class IndexingEngine {
     @ObservationIgnored private let openStore: @Sendable () throws -> any IndexPersistence
     @ObservationIgnored private let analyze: Analyzer
     @ObservationIgnored private var embedder: (any ImageEmbedder)?
+    @ObservationIgnored private var quickEncoder: QuickEncoder?
+    /// 快速通道一张图的同步那一段（读小图、预处理、预测）最多等多久
+    @ObservationIgnored private let quickTimeout: TimeInterval
+    /// 启动时先等 MobileCLIP 加载完（setEmbedder）再开始第一次扫描：
+    /// 不然新装时第一次扫描赶在模型之前，就走不了快速通道（见 holdScansUntilEmbedder）
+    @ObservationIgnored private var waitingForEmbedder = false
     @ObservationIgnored private var store: (any IndexPersistence)?
     @ObservationIgnored private var worker: Task<Void, Never>?
     @ObservationIgnored private var rescanRequested = false
@@ -206,8 +279,16 @@ final class IndexingEngine {
     /// 文字识别不能超过 2 路：模拟器里同时跑 4 个，Vision 内部限制并发的队列（VNControlledCapacityTasksQueue）
     /// 在第 2,861 张时互相等待、卡死不动（11-13）；2 路在 iPhone 上跑完了 6,938 张。原来的一步做完也是 2 路
     static func concurrency(for pass: IndexPass) -> Int {
-        pass == .content ? 4 : 2
+        switch pass {
+        case .content, .visual: return 4
+        case .semantic: return defaultQuickLanes
+        case .text, .single: return 2
+        }
     }
+
+    /// 快速通道每张图很快（Mac 上约 2 毫秒）：写库攒大一点的批，一次事务写完，少打断调度
+    static let quickFlushCount = 256
+    static let quickFlushInterval: TimeInterval = 0.5
 
     /// 只统计 20 张以上的建索引：新拍一两张照片的增量更新不覆盖整体建索引的耗时
     static let minImagesForStats = 20
@@ -232,7 +313,11 @@ final class IndexingEngine {
          onStall: @escaping @Sendable () -> Void = { ImageAnalyzer.cancelInFlightRequests() },
          analyze: @escaping Analyzer = { await IndexingEngine.process($0, context: $1) },
          indexLimit: Int? = nil,
-         skipTextRecognition: Bool? = nil) {
+         skipTextRecognition: Bool? = nil,
+         textPipeline: Bool? = nil,
+         quickPass: Bool? = nil,
+         quickLanes: Int? = nil,
+         quickTimeout: TimeInterval = 20) {
         self.imports = imports
         self.photos = photos
         self.openStore = openStore
@@ -244,6 +329,10 @@ final class IndexingEngine {
         self.indexLimit = indexLimit ?? UserDefaults.standard.integer(forKey: Self.indexLimitKey)
         self.skipTextRecognition = skipTextRecognition
             ?? UserDefaults.standard.bool(forKey: Self.skipTextRecognitionKey)
+        self.textPipeline = textPipeline ?? UserDefaults.standard.bool(forKey: Self.textPipelineKey)
+        self.quickPass = quickPass ?? (UserDefaults.standard.object(forKey: Self.quickPassKey) as? Bool ?? true)
+        self.quickLanes = quickLanes ?? UserDefaults.standard.integer(forKey: Self.quickLanesKey)
+        self.quickTimeout = quickTimeout
     }
 
     var isBusy: Bool { isRebuilding || phase == .loading || phase == .scanning || phase == .indexing }
@@ -260,17 +349,17 @@ final class IndexingEngine {
         do {
             store = try openStore()
         } catch {
-            storageProblem = "索引数据库打不开（\(error.localizedDescription)）。本次建立的索引不会保存，下次启动需要重新建立。"
+            storageProblem = String(localized: "索引数据库打不开（\(error.localizedDescription)）。本次建立的索引不会保存，下次启动需要重新建立。")
         }
         if let store {
             do {
                 let loaded = try await store.loadAll()
                 var map: [String: ImageRecord] = [:]
-                for r in loaded { map[r.id] = r }
+                for r in loaded { map[r.id] = Self.markedForTextUpgrade(r) }
                 records = map
                 unavailableAnalyses = loaded.reduce(into: []) { $0.formUnion(Self.unavailableAnalyses(of: $1)) }
             } catch {
-                lastError = "读取已有索引失败：\(error.localizedDescription)"
+                lastError = String(localized: "读取已有索引失败：\(error.localizedDescription)")
             }
         }
         photos.onChange = { [weak self] in
@@ -285,8 +374,8 @@ final class IndexingEngine {
     func scheduleRescan(retryFailed: Bool = false) {
         if retryFailed { retryFailedRequested = true }
         rescanRequested = true
-        // 还没启动完成或正在重建：先记下请求，由 bootstrap / 重建结束时统一开始
-        guard ready, !isRebuilding, worker == nil else { return }
+        // 还没启动完成、还在等模型或正在重建：先记下请求，由 bootstrap / setEmbedder / 重建结束时统一开始
+        guard ready, !waitingForEmbedder, !isRebuilding, worker == nil else { return }
         let epoch = self.epoch
         worker = Task { [weak self] in
             guard let self else { return }
@@ -299,9 +388,18 @@ final class IndexingEngine {
         }
     }
 
+    /// 启动时调用（在 bootstrap 之前）：先不扫描，等 setEmbedder 告诉有没有 MobileCLIP 以后再开始。
+    /// 读已有索引和加载模型同时进行；模型加载不成功也要调用 setEmbedder(nil)，否则不会开始扫描
+    func holdScansUntilEmbedder() {
+        waitingForEmbedder = true
+    }
+
     /// MobileCLIP 加载完成后调用：之后分析的图片会顺带算向量，已有索引的图片补算向量
     func setEmbedder(_ e: (any ImageEmbedder)?) {
+        let wasWaiting = waitingForEmbedder
+        waitingForEmbedder = false
         embedder = e
+        quickEncoder = e.map(QuickEncoder.init)
         semanticModel = e?.modelID
         // 把「等 CLIP 门」的时间单独记进耗时统计，用来判断瓶颈是排队还是在算
         if e is MobileCLIP {
@@ -313,12 +411,22 @@ final class IndexingEngine {
             MobileCLIP.timingObserver = nil
         }
         refreshCounts()
-        if e != nil { scheduleRescan() }
+        if e != nil || wasWaiting { scheduleRescan() }
     }
 
     /// 等当前的扫描/索引任务全部结束（测试用）
     func waitUntilIdle() async {
         while let w = worker { await w.value }
+    }
+
+    /// 停下正在进行的扫描和建索引，等它结束；还没写库的结果丢掉（评测模式里「测快速通道」测完第 1 步就停，用的是另建的临时引擎）
+    func stop() async {
+        epoch += 1
+        rescanRequested = false
+        if let w = worker {
+            w.cancel()
+            await w.value
+        }
     }
 
     /// 清空索引并全部重建。先停掉正在进行的扫描并等它结束，旧任务的结果不会写回。
@@ -334,7 +442,7 @@ final class IndexingEngine {
         do {
             try await store?.deleteAll()
         } catch {
-            lastError = "清空索引失败，原有索引保持不变：\(error.localizedDescription)"
+            lastError = String(localized: "清空索引失败，原有索引保持不变：\(error.localizedDescription)")
             isRebuilding = false
             scheduleRescan()
             return
@@ -388,7 +496,7 @@ final class IndexingEngine {
                 for id in stale { records[id] = nil }
             } catch {
                 // 留在内存里（不在 orderedIDs 中，不参与检索和计数），下次扫描再删
-                lastError = "\(stale.count) 张已移除图片的索引没能删除，下次扫描会重试：\(error.localizedDescription)"
+                lastError = String(localized: "\(stale.count) 张已移除图片的索引没能删除，下次扫描会重试：\(error.localizedDescription)")
             }
         }
 
@@ -400,29 +508,35 @@ final class IndexingEngine {
         var work: [WorkItem] = []
         var edited: [String] = []
         let model = embedder?.modelID
+        // 快速通道：有模型、没在评测模式里关掉。新图片（和要整张重做的）第 1 步只算向量，补算向量也走这条路
+        let quick = quickPass && quickEncoder != nil
         for id in orderedIDs {
             let existing = records[id]
             if let s = snapshotByID[id] {
+                let location = ImageLocation.photo(localIdentifier: s.localIdentifier)
                 let modified = existing.map { Self.isModified($0.sourceModificationDate, s.modificationDate) } ?? false
                 if let r = existing, r.analyzerVersion == ImageAnalyzer.version, !modified,
                    !(retryFailed && Self.isPartial(r)) {
                     if let model, Self.needsEmbedding(r, model: model, retryFailed: retryFailed) {
-                        work.append(.embedding(record: r, location: .photo(localIdentifier: s.localIdentifier)))
+                        work.append(.embedding(record: r, location: location))
                     }
                     continue
                 }
                 if modified { edited.append(id) }
-                work.append(.photo(id: id, localIdentifier: s.localIdentifier, modificationDate: s.modificationDate))
+                work.append(quick ? .quick(id: id, location: location, modificationDate: s.modificationDate)
+                                  : .photo(id: id, localIdentifier: s.localIdentifier, modificationDate: s.modificationDate))
             } else if let item = importByID[id] {
-                let url = imports.fileURL(forFileName: item.fileName)
+                let location = ImageLocation.file(imports.fileURL(forFileName: item.fileName))
                 if let r = existing, r.analyzerVersion == ImageAnalyzer.version,
                    !(retryFailed && Self.isPartial(r)) {
                     if let model, Self.needsEmbedding(r, model: model, retryFailed: retryFailed) {
-                        work.append(.embedding(record: r, location: .file(url)))
+                        work.append(.embedding(record: r, location: location))
                     }
                     continue
                 }
-                work.append(.imported(id: id, url: url))
+                if case .file(let url) = location {
+                    work.append(quick ? .quick(id: id, location: location, modificationDate: nil) : .imported(id: id, url: url))
+                }
             }
         }
         // 编辑过的照片：缓存里的旧缩略图作废，界面会重新加载
@@ -431,17 +545,40 @@ final class IndexingEngine {
         refreshCounts()
         revision += 1
         if !work.isEmpty {
-            await index(work, epoch: epoch, pass: textInSecondPass ? .content : .single)
+            await index(work, epoch: epoch, pass: quick ? .semantic : (textInSecondPass ? .content : .single))
             // 相册又变了、开始重建、任务取消或写不进数据库：先停下，下次扫描从头安排
+            guard epoch == self.epoch, !Task.isCancelled, !rescanRequested, !persistFailedThisRound else { return }
+        }
+        // 快速通道之后的第 2 步：画面标签、人脸、二维码条码（包括上次没做完的；关掉快速通道以后也接着做完）
+        var visualWork = pendingVisualWork(snapshots: snapshotByID, imports: importByID)
+        if indexLimit > 0, visualWork.count > indexLimit { visualWork = Array(visualWork.prefix(indexLimit)) }
+        if !visualWork.isEmpty {
+            await index(visualWork, epoch: epoch, pass: .visual)
             guard epoch == self.epoch, !Task.isCancelled, !rescanRequested, !persistFailedThisRound else { return }
         }
         // 开发用：先不做文字识别。记录保持「文字待识别」，搜索会报告这些图还没检查
         guard !skipTextRecognition else { return }
-        // 第二步：画面已识别、只差图中文字的图片（包括刚在第一步做完的，以及上次没做完的）
+        // 最后一步：画面已识别、只差图中文字的图片（包括刚在前面做完的，以及上次没做完的）
         var textWork = pendingTextWork(snapshots: snapshotByID, imports: importByID)
         if indexLimit > 0, textWork.count > indexLimit { textWork = Array(textWork.prefix(indexLimit)) }
         guard !textWork.isEmpty else { return }
         await index(textWork, epoch: epoch, pass: .text)
+    }
+
+    /// 快速通道算好了向量、画面标签人脸二维码还没识别的图片，按时间倒序
+    private func pendingVisualWork(snapshots: [String: AssetSnapshot],
+                                   imports importByID: [String: ImportedImageStore.Item]) -> [WorkItem] {
+        var out: [WorkItem] = []
+        for id in orderedIDs {
+            guard let r = records[id], r.flags.contains(.visionPending),
+                  r.analyzerVersion == ImageAnalyzer.version, !r.flags.contains(.analysisFailed) else { continue }
+            if let s = snapshots[id] {
+                out.append(.visual(record: r, location: .photo(localIdentifier: s.localIdentifier)))
+            } else if let item = importByID[id] {
+                out.append(.visual(record: r, location: .file(imports.fileURL(forFileName: item.fileName))))
+            }
+        }
+        return out
     }
 
     /// 还在等文字识别的图片，按时间倒序（新照片先补上文字）
@@ -449,7 +586,7 @@ final class IndexingEngine {
                                  imports importByID: [String: ImportedImageStore.Item]) -> [WorkItem] {
         var out: [WorkItem] = []
         for id in orderedIDs {
-            guard let r = records[id], r.flags.contains(.textRecognitionPending),
+            guard let r = records[id], r.flags.contains(.textRecognitionPending), !r.flags.contains(.visionPending),
                   r.analyzerVersion == ImageAnalyzer.version, !r.flags.contains(.analysisFailed) else { continue }
             if let s = snapshots[id] {
                 out.append(.text(record: r, location: .photo(localIdentifier: s.localIdentifier)))
@@ -458,6 +595,18 @@ final class IndexingEngine {
             }
         }
         return out
+    }
+
+    /// 2026-11-20 之前的图中文字只按中英文识别（记录上没有 textAutoLanguage 标记）：载入时标成「文字待识别」，
+    /// 建索引第二步自动用认得日文的方式重新识别一遍。画面标签、人脸、MobileCLIP 向量都不重做；
+    /// 旧的图中文字留在记录里，重新识别完之前照样能搜到。识别没跑成、只有小预览图的不在这里处理（「重新扫描」整张重做）
+    nonisolated static func markedForTextUpgrade(_ r: ImageRecord) -> ImageRecord {
+        let skip: RecordFlags = [.analysisFailed, .textRecognitionPending, .textRecognitionFailed, .smallPreview,
+                                 .textAutoLanguage]
+        guard r.analyzerVersion == ImageAnalyzer.version, r.flags.isDisjoint(with: skip) else { return r }
+        var upgraded = r
+        upgraded.flags.insert(.textRecognitionPending)
+        return upgraded
     }
 
     /// 分析失败，或有某一项识别没跑成：「重新扫描」时重试
@@ -492,13 +641,23 @@ final class IndexingEngine {
         var lastFlush = Date()
         var stopped = false
         let analyze = self.analyze
-        let width = Self.concurrency(for: pass)
+        var width = pass == .semantic ? effectiveQuickLanes : Self.concurrency(for: pass)
+        let plannedWidth = width
+        // 快速通道每张很快：攒大一点再写库；其余几步每张都慢，照原来 12 张或 1.2 秒写一次
+        let flushCount = pass == .semantic ? Self.quickFlushCount : 12
+        let flushInterval = pass == .semantic ? Self.quickFlushInterval : 1.2
         // 开发用：跳过文字识别时，第一步也不做、也不留到第二步，记录保持「文字待识别」
         let deferText = pass == .content || skipTextRecognition
-        // 流水线：第一步做完的图还在内存里时，直接交给最多 2 路文字识别（只在第一步时）
-        let textWidth = pass == .content && !skipTextRecognition ? Self.pipelineTextConcurrency : 0
-        // 跳过文字识别时不要交接图：没有人来取，交接的图会一直留在内存里
-        let handoff = pass == .content && !skipTextRecognition ? ImageHandoff() : nil
+        // 流水线（实验，默认关，见 textPipeline）：读进来的 1280 像素的图还在内存里时，直接交给最多 2 路文字识别
+        // （只在原来的第一步、快速通道的第 2 步时）
+        let pipeline = (pass == .content || pass == .visual) && !skipTextRecognition && textPipeline
+        let textWidth = pipeline ? Self.pipelineTextConcurrency : 0
+        // 不走流水线时不要交接图：没有人来取，交接的图会一直留在内存里
+        let handoff = pipeline ? ImageHandoff() : nil
+        // 快速通道：同步的那一段有期限，卡住了就降到一路；卡住太多次，这一轮剩下的先不算向量
+        let watch = pass == .semantic ? QuickPassWatch(timeout: quickTimeout) : nil
+        var seenStalls = 0
+        var quickSuspended = false
         var textQueue: [WorkItem] = []
         var running = 0, textRunning = 0
         let timer = IndexTimer.shared
@@ -507,12 +666,17 @@ final class IndexingEngine {
         lastProgress = Date()
         let watchdog = startWatchdog()
         defer { watchdog.cancel() }
+        // 模型中途加载完成的话，之后的图片就会用上
+        func context() -> AnalysisContext {
+            AnalysisContext(embedder: embedder, deferText: deferText, handoff: handoff,
+                            quick: pass == .semantic && !quickSuspended ? quickEncoder : nil, watch: watch)
+        }
 
         await withTaskGroup(of: (WorkItem, ImageRecord?).self) { group in
             var iterator = work.makeIterator()
             while running < width, let w = iterator.next() {
                 running += 1
-                let context = AnalysisContext(embedder: embedder, deferText: deferText, handoff: handoff)
+                let context = context()
                 group.addTask { (w, await analyze(w, context)) }
             }
             while let finished = await group.next() {
@@ -534,7 +698,21 @@ final class IndexingEngine {
                         textQueue.append(.textInMemory(record: r, image: image))
                     }
                 }
-                if buffer.count >= 12 || Date().timeIntervalSince(lastFlush) > 1.2 {
+                // 快速通道有图卡住：这一轮降到一次一张；卡住太多次，剩下的先不算向量（后面几步照做）
+                if let watch, watch.stalls > seenStalls {
+                    let newStalls = watch.stalls - seenStalls
+                    seenStalls = watch.stalls
+                    quickStallCount += newStalls
+                    width = 1
+                    let seconds = Int(quickTimeout.rounded())
+                    if seenStalls >= Self.maxQuickStalls {
+                        quickSuspended = true
+                        lastError = String(localized: "画面语义（MobileCLIP）有 \(seenStalls) 张图超过 \(seconds) 秒没算完，这次先跳过画面语义，接着识别画面标签、人脸和文字；下次打开图搜时会补上。")
+                    } else {
+                        lastError = String(localized: "画面语义（MobileCLIP）有 \(seenStalls) 张图超过 \(seconds) 秒没算完，可能卡住了；建索引改成一次只算一张，接着做。没算完的图下次打开图搜时会补上。")
+                    }
+                }
+                if buffer.count >= flushCount || Date().timeIntervalSince(lastFlush) > flushInterval {
                     await flush(&buffer, epoch: epoch)
                     lastFlush = Date()
                 }
@@ -546,8 +724,7 @@ final class IndexingEngine {
                 }
                 while running < width, let w = iterator.next() {
                     running += 1
-                    // 模型中途加载完成的话，之后的图片就会用上
-                    let context = AnalysisContext(embedder: embedder, deferText: deferText, handoff: handoff)
+                    let context = context()
                     group.addTask { (w, await analyze(w, context)) }
                 }
                 while textRunning < textWidth, !textQueue.isEmpty {
@@ -562,7 +739,7 @@ final class IndexingEngine {
         refreshCounts()
         if progressDone >= Self.minImagesForStats {
             record(timer.stats(pass: pass, images: progressDone, seconds: Date().timeIntervalSince(started),
-                               finished: !stopped && progressDone == work.count, concurrency: width))
+                               finished: !stopped && progressDone == work.count, concurrency: plannedWidth))
         }
         currentPass = nil
     }
@@ -580,19 +757,28 @@ final class IndexingEngine {
                 if Date().timeIntervalSince(self.lastProgress) > timeout {
                     self.stallCount += 1
                     self.lastProgress = Date()
-                    self.lastError = "建索引有 \(Int(timeout.rounded())) 秒没有进展，系统的图片识别可能卡住了。请把图搜从后台划掉再打开，会从没做完的地方接着做。"
+                    // 先记下卡住时正在做什么（取消以后就看不出来了）
+                    let doing = AnalysisActivity.summary().map { String(localized: "（卡住时正在做：\($0)）") } ?? ""
+                    self.lastError = String(localized: "建索引有 \(Int(timeout.rounded())) 秒没有进展，系统的图片识别可能卡住了\(doing)。请把图搜从后台划掉再打开，会从没做完的地方接着做。")
                     onStall()
                 }
             }
         }
     }
 
-    /// 第二步接在第一步后面记；其它情况都从这一轮重新记
+    /// 后面的步骤接在前面的步骤后面记（画面语义 → 画面标签 → 文字，或识别画面 → 文字）；其它情况都从这一轮重新记
     private func record(_ stats: IndexPassStats) {
-        if stats.pass == .text, let last = lastPassStats.last, last.pass == .content {
-            lastPassStats = [last, stats]
+        if let last = lastPassStats.last, Self.passFollows(stats.pass, after: last.pass) {
+            lastPassStats.append(stats)
         } else {
             lastPassStats = [stats]
+        }
+    }
+
+    nonisolated static func passFollows(_ next: IndexPass, after previous: IndexPass) -> Bool {
+        switch (previous, next) {
+        case (.semantic, .visual), (.semantic, .text), (.visual, .text), (.content, .text): return true
+        default: return false
         }
     }
 
@@ -601,6 +787,12 @@ final class IndexingEngine {
         guard !buffer.isEmpty else { return }
         let batch = buffer
         buffer.removeAll()
+        // 写库连同更新内存索引和统计，平摊到每张图上记一笔（建索引的调度在这段时间里不会排新的图）
+        let start = DispatchTime.now().uptimeNanoseconds
+        defer {
+            IndexTimer.shared.add(.persist, seconds: Double(DispatchTime.now().uptimeNanoseconds - start) / 1e9,
+                                  images: batch.count)
+        }
         guard epoch == self.epoch else { return }               // 已经开始重建：旧批次作废
         if let store {
             do {
@@ -609,7 +801,7 @@ final class IndexingEngine {
                 // 没写进数据库：不放进内存索引（否则重启后会凭空消失），下次扫描重新分析
                 unsavedCount += batch.count
                 persistFailedThisRound = true
-                lastError = "有 \(batch.count) 张图片的索引没能保存，下次扫描会重试：\(error.localizedDescription)"
+                lastError = String(localized: "有 \(batch.count) 张图片的索引没能保存，下次扫描会重试：\(error.localizedDescription)")
                 return
             }
             guard epoch == self.epoch else { return }           // 写库期间开始了重建：重建会清掉数据库
@@ -637,6 +829,7 @@ final class IndexingEngine {
         embeddedCount = s.embedded
         textPendingCount = s.textPending
         smallPreviewCount = s.smallPreview
+        visionPendingCount = s.visionPending
     }
 
     // MARK: - 单张图片的分析（后台线程）
@@ -652,15 +845,15 @@ final class IndexingEngine {
                 // 被取消导致没拿到图，不算分析失败
                 return Task.isCancelled ? nil : failedRecord(id, .photoLibrary, modificationDate)
             }
-            let (ui, cg) = loaded
-            let orientation = CGImagePropertyOrientation(ui.imageOrientation)
+            let cg = loaded.image
+            let orientation = loaded.orientation
             var r = analyze(id: id, source: .photoLibrary, modificationDate: modificationDate, image: cg,
                             orientation: orientation, deferText: context.deferText, timer: timer)
             if let embedder = context.embedder {
                 if Self.skipSmallPreviewEmbedding, isSmallPreview(cg) {
                     r.clipModel = embedder.modelID   // 记下已尝试，免得每次扫描都重算；重新扫描时会再试
                 } else {
-                    attachEmbedding(&r, image: ui.imageOrientation == .up ? cg : (render(ui) ?? cg), embedder, timer: timer)
+                    attachEmbedding(&r, image: loaded.upright(), embedder, timer: timer)
                 }
             }
             // 还等着文字识别：图留在内存里交给流水线，用的是同一张图、同样的方向
@@ -681,7 +874,45 @@ final class IndexingEngine {
             }
             if r.flags.contains(.textRecognitionPending) { context.handoff?.put(id, AnalysisImage(cg, orientation: .up)) }
             return r
+        case let .quick(id, location, modificationDate):
+            // 画面标签、人脸、二维码条码和图中文字都还没做：标成「待做」，后面两步接着做
+            var r = ImageRecord(id: id, source: location.source, sourceModificationDate: modificationDate, labels: [],
+                                ocrText: "", faceCount: 0, flags: [.visionPending, .textRecognitionPending],
+                                pixelWidth: 0, pixelHeight: 0, analyzerVersion: ImageAnalyzer.version, indexedAt: Date())
+            // 快速通道这一轮卡住太多次、先停了：只建记录，向量下次扫描补
+            guard let encoder = context.quick else { return r }
+            switch await quickEmbedding(at: location, encoder: encoder, watch: context.watch, timer: timer) {
+            case .cancelled:
+                return nil
+            case .unreadable:
+                // 连小图都读不到：和原来读不到图一样算读取失败，「重新扫描」时整张重做
+                return failedRecord(id, location.source, modificationDate)
+            case .stalled:
+                return r   // 没有向量（clipModel 也空着）：下次扫描补算；后面两步照做
+            case let .embedded(vector, width, height):
+                r.clipEmbedding = vector
+                r.clipModel = encoder.modelID   // 没算成也记下，避免每次扫描都重试；「重新扫描」时再试
+                r.pixelWidth = width
+                r.pixelHeight = height
+                return r
+            }
+        case let .visual(record, location):
+            return await visualAnalysis(record, at: location, context: context, timer: timer)
         case let .embedding(record, location):
+            if let encoder = context.quick {
+                // 快速通道里补算向量：同样读小图、自己做模型输入，和新图片的向量一致
+                var r = record
+                switch await quickEmbedding(at: location, encoder: encoder, watch: context.watch, timer: timer) {
+                case .cancelled, .stalled:
+                    return nil   // 这次不算，记录不变，下次扫描再补
+                case .unreadable:
+                    r.clipModel = encoder.modelID   // 读不到图：记下已尝试，「重新扫描」时再试
+                case let .embedded(vector, _, _):
+                    r.clipEmbedding = vector
+                    r.clipModel = encoder.modelID
+                }
+                return r
+            }
             guard let embedder = context.embedder else { return nil }
             var r = record
             if let cg = await uprightImage(at: location) {
@@ -701,7 +932,7 @@ final class IndexingEngine {
                 }
             }
             r.ocrText = result.text
-            if result.failed { r.flags.insert(.textRecognitionFailed) }
+            r.flags.insert(result.failed ? .textRecognitionFailed : .textAutoLanguage)
             return r
         case let .text(record, location):
             var r = record
@@ -710,7 +941,7 @@ final class IndexingEngine {
             switch location {
             case .photo(let localIdentifier):
                 if let photo = await loadPhoto(localIdentifier, timer: timer) {
-                    loaded = (photo.1, CGImagePropertyOrientation(photo.0.imageOrientation))
+                    loaded = (photo.image, photo.orientation)
                 }
             case .file(let url):
                 if let cg = loadFile(url, timer: timer) { loaded = (cg, .up) }
@@ -733,25 +964,129 @@ final class IndexingEngine {
                     timer.add(IndexStep(request: $0), seconds: $1)
                 }
             }
+            if result.failed {
+                // 重新识别（加日文）没跑成时留着原来的文字，标成没跑成，「重新扫描」时整张重做
+                r.flags.insert(.textRecognitionFailed)
+                if !r.flags.contains(.textAutoLanguage) && !r.ocrText.isEmpty { return r }
+            } else {
+                r.flags.insert(.textAutoLanguage)
+            }
             r.ocrText = result.text
-            if result.failed { r.flags.insert(.textRecognitionFailed) }
             return r
         }
     }
 
+    /// 快速通道里一张图的结果
+    enum QuickOutcome: Sendable {
+        /// 读到了小图（宽、高是小图的尺寸）；vector 为 nil 是模型没算出来
+        case embedded(vector: [Float]?, width: Int, height: Int)
+        /// 连小图都读不到
+        case unreadable
+        /// 超过期限还没做完（当成卡住，见 QuickPassWatch）
+        case stalled
+        /// 任务被取消
+        case cancelled
+    }
+
+    /// 快速通道：读短边够模型输入的小图，自己做模型输入、预测。
+    /// 相册照片向 PhotoKit 要小图（异步，有自己的 15 秒期限），读文件、预处理和预测放在 watch 的期限里做
+    nonisolated static func quickEmbedding(at location: ImageLocation, encoder: QuickEncoder, watch: QuickPassWatch?,
+                                           timer: IndexTimer) async -> QuickOutcome {
+        let skipSmall = skipSmallPreviewEmbedding
+        let work: @Sendable () -> QuickOutcome
+        switch location {
+        case .photo(let localIdentifier):
+            let start = DispatchTime.now().uptimeNanoseconds
+            AnalysisActivity.begin(.load)
+            let thumbnail = await PhotoLibraryService.loadThumbnail(localIdentifier: localIdentifier,
+                                                                    minShortSide: encoder.inputShortSide)
+            AnalysisActivity.end(.load)
+            guard let thumbnail else { return Task.isCancelled ? .cancelled : .unreadable }
+            timer.add(.thumbnail, seconds: Double(DispatchTime.now().uptimeNanoseconds - start) / 1e9)
+            let image = thumbnail.image, orientation = thumbnail.orientation
+            timer.addImage(width: image.width, height: image.height)
+            work = {
+                // 实验开关：小预览图先不建向量（见 skipSmallPreviewEmbedding）
+                if skipSmall, isSmallPreview(image) { return .embedded(vector: nil, width: image.width, height: image.height) }
+                return .embedded(vector: encoder.embed(image, orientation: orientation, timer: timer),
+                                 width: image.width, height: image.height)
+            }
+        case .file(let url):
+            work = {
+                let start = DispatchTime.now().uptimeNanoseconds
+                AnalysisActivity.begin(.load)
+                let image = QuickEmbedding.fileThumbnail(at: url, minShortSide: encoder.inputShortSide)
+                AnalysisActivity.end(.load)
+                guard let image else { return .unreadable }
+                timer.add(.thumbnail, seconds: Double(DispatchTime.now().uptimeNanoseconds - start) / 1e9)
+                timer.addImage(width: image.width, height: image.height)
+                if skipSmall, isSmallPreview(image) { return .embedded(vector: nil, width: image.width, height: image.height) }
+                return .embedded(vector: encoder.embed(image, orientation: .up, timer: timer),
+                                 width: image.width, height: image.height)
+            }
+        }
+        if Task.isCancelled { return .cancelled }
+        guard let watch else { return autoreleasepool { work() } }
+        return await watch.run(work) ?? .stalled
+    }
+
+    /// 快速通道的第 2 步：读 1280 像素的图，做画面分类、人脸、二维码条码，向量保留第 1 步算好的
+    nonisolated private static func visualAnalysis(_ record: ImageRecord, at location: ImageLocation,
+                                                   context: AnalysisContext, timer: IndexTimer) async -> ImageRecord? {
+        var r = record
+        var loaded: (image: CGImage, orientation: CGImagePropertyOrientation)?
+        switch location {
+        case .photo(let localIdentifier):
+            if let photo = await loadPhoto(localIdentifier, timer: timer) { loaded = (photo.image, photo.orientation) }
+        case .file(let url):
+            if let cg = loadFile(url, timer: timer) { loaded = (cg, .up) }
+        }
+        r.flags.remove(.visionPending)
+        guard let loaded else {
+            if Task.isCancelled { return nil }
+            // 读不到图：这几项算没跑成（「重新扫描」时整张重做）；向量照旧能用，文字那一步照常去试
+            r.flags.formUnion(RecordFlags.visionPendingAnalyses)
+            return r
+        }
+        let small = isSmallPreview(loaded.image)
+        let result = autoreleasepool {
+            ImageAnalyzer.analyze(loaded.image, orientation: loaded.orientation, includeText: false) {
+                timer.add(IndexStep(request: $0), seconds: $1)
+            }
+        }
+        r.labels = result.labels
+        r.faceCount = result.faceCount
+        r.flags.formUnion(result.flags)
+        // 图太小：认不出字，不做文字识别，标上「只拿到小预览图」（和原来的第一步一样）
+        if small {
+            r.flags.remove(.textRecognitionPending)
+            r.flags.insert(.smallPreview)
+        }
+        r.pixelWidth = loaded.image.width
+        r.pixelHeight = loaded.image.height
+        r.indexedAt = Date()
+        if r.flags.contains(.textRecognitionPending) {
+            context.handoff?.put(r.id, AnalysisImage(loaded.image, orientation: loaded.orientation))
+        }
+        return r
+    }
+
     /// 从相册取分析用的图（最长边 1280），记下耗时和实际拿到的尺寸
-    nonisolated private static func loadPhoto(_ localIdentifier: String, timer: IndexTimer) async -> (UIImage, CGImage)? {
+    nonisolated private static func loadPhoto(_ localIdentifier: String, timer: IndexTimer) async -> LoadedPhoto? {
         let start = DispatchTime.now().uptimeNanoseconds
-        guard let ui = await PhotoLibraryService.loadImage(localIdentifier: localIdentifier,
-                                                          maxPixel: ImageAnalyzer.analysisMaxPixel),
-              let cg = ui.cgImage ?? render(ui) else { return nil }
+        AnalysisActivity.begin(.load)
+        defer { AnalysisActivity.end(.load) }
+        guard let photo = await PhotoLibraryService.loadForAnalysis(localIdentifier: localIdentifier,
+                                                                    maxPixel: ImageAnalyzer.analysisMaxPixel) else { return nil }
         timer.add(.load, seconds: Double(DispatchTime.now().uptimeNanoseconds - start) / 1e9)
-        timer.addImage(width: cg.width, height: cg.height)
-        return (ui, cg)
+        timer.addImage(width: photo.image.width, height: photo.image.height)
+        return photo
     }
 
     /// 读导入的图片文件（缩到最长边 1280）
     nonisolated private static func loadFile(_ url: URL, timer: IndexTimer) -> CGImage? {
+        AnalysisActivity.begin(.load)
+        defer { AnalysisActivity.end(.load) }
         guard let cg = timer.measure(.load, {
             ImageAnalyzer.downsampledImage(at: url, maxPixel: ImageAnalyzer.analysisMaxPixel)
         }) else { return nil }
@@ -773,10 +1108,11 @@ final class IndexingEngine {
 
     /// 补算向量时读图：MobileCLIP 的输入是 256×256，读 512 像素的图就够了
     nonisolated private static func uprightImage(at location: ImageLocation) async -> CGImage? {
+        AnalysisActivity.begin(.load)
+        defer { AnalysisActivity.end(.load) }
         switch location {
         case .photo(let localIdentifier):
-            guard let ui = await PhotoLibraryService.loadImage(localIdentifier: localIdentifier, maxPixel: 512) else { return nil }
-            return ui.imageOrientation == .up ? (ui.cgImage ?? render(ui)) : render(ui)
+            return await PhotoLibraryService.loadUprightImage(localIdentifier: localIdentifier, maxPixel: 512)
         case .file(let url):
             return ImageAnalyzer.downsampledImage(at: url, maxPixel: 512)
         }
@@ -814,20 +1150,16 @@ final class IndexingEngine {
                     analyzerVersion: ImageAnalyzer.version, indexedAt: Date())
     }
 
-    nonisolated private static func render(_ image: UIImage) -> CGImage? {
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        return UIGraphicsImageRenderer(size: image.size, format: format).image { _ in image.draw(at: .zero) }.cgImage
-    }
-
     // MARK: - 统计（设置页、热门标签）
 
     /// 热门标签的缓存：搜索页每次重绘都会调用 topLabels，图库大时全量遍历会掉帧。
     /// 索引每变一次 revision 加一，缓存跟着失效
     @ObservationIgnored private var topLabelsCache: (revision: Int, limit: Int, values: [(name: String, count: Int)])?
 
-    /// 出现最多的标签（用于搜索页的"热门标签"）；只统计当前存在的图片
-    func topLabels(limit: Int, dictionary: LabelDictionary = .shared) -> [(name: String, count: Int)] {
+    /// 出现最多的标签（用于搜索页的"热门标签"）；只统计当前存在的图片。
+    /// 名字跟着界面语言：点一下就用它搜，所以日文界面给日文名、英文界面给英文名
+    func topLabels(limit: Int, dictionary: LabelDictionary = .shared,
+                   language: AppLanguage = .current) -> [(name: String, count: Int)] {
         // 只有用内置词典时才缓存（测试会传自己的词典）
         let cacheable = dictionary === LabelDictionary.shared
         if cacheable, let c = topLabelsCache, c.revision == revision, c.limit == limit { return c.values }
@@ -840,7 +1172,7 @@ final class IndexingEngine {
             guard let r = records[id] else { continue }
             var names = Set<String>()   // 同一张图里同名标签（猫/成年猫）只算一次
             for l in r.labels where l.confidence >= 0.5 && !generic.contains(l.id) {
-                names.insert(dictionary.displayName(for: l.id))
+                names.insert(dictionary.localizedName(for: l.id, in: language))
             }
             for n in names { counts[n, default: 0] += 1 }
         }

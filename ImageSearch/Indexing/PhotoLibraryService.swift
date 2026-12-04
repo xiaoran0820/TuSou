@@ -2,13 +2,7 @@ import Foundation
 import Photos
 import UIKit
 
-/// 相册里一张照片的快照（只读元数据）
-struct AssetSnapshot: Sendable {
-    let id: String               // ImageID（带 p: 前缀）
-    let localIdentifier: String
-    let modificationDate: Date?
-    let meta: ImageMeta
-}
+extension PhotoLibraryService: PhotoSource {}
 
 /// PhotoKit 封装：权限、读取照片列表、监听相册变化、按需取图
 final class PhotoLibraryService: NSObject, PHPhotoLibraryChangeObserver, @unchecked Sendable {
@@ -38,6 +32,10 @@ final class PhotoLibraryService: NSObject, PHPhotoLibraryChangeObserver, @unchec
         onChange?()
     }
 
+    /// 最近一次 fetchSnapshots 枚举到的 PHAsset，按 localIdentifier 查。建索引每张图都要取一次 PHAsset，
+    /// 逐张调用 fetchAssets(withLocalIdentifiers:) 是一次数据库查询；有了这个，快速通道和后面几步都直接用
+    private static let assetCache = AssetCache()
+
     /// 读取全部照片（不含视频），按拍摄时间倒序
     func fetchSnapshots() -> [AssetSnapshot] {
         guard Self.canRead(Self.authorizationStatus) else { return [] }
@@ -54,7 +52,10 @@ final class PhotoLibraryService: NSObject, PHPhotoLibraryChangeObserver, @unchec
 
         var out: [AssetSnapshot] = []
         out.reserveCapacity(assets.count)
+        var byID: [String: PHAsset] = [:]
+        byID.reserveCapacity(assets.count)
         assets.enumerateObjects { asset, _, _ in
+            byID[asset.localIdentifier] = asset
             let sub = asset.mediaSubtypes
             let meta = ImageMeta(
                 creationDate: asset.creationDate,
@@ -67,25 +68,46 @@ final class PhotoLibraryService: NSObject, PHPhotoLibraryChangeObserver, @unchec
             out.append(AssetSnapshot(id: ImageID.photo(asset.localIdentifier), localIdentifier: asset.localIdentifier,
                                      modificationDate: asset.modificationDate, meta: meta))
         }
+        Self.assetCache.replace(with: byID)
         return out
+    }
+
+    /// 按 localIdentifier 取 PHAsset：先查最近一次枚举的结果，没有（例如刚拍的、还没重新扫描）再查数据库
+    static func asset(localIdentifier: String) -> PHAsset? {
+        if let cached = assetCache.asset(localIdentifier) { return cached }
+        return PHAsset.fetchAssets(withLocalIdentifiers: [localIdentifier], options: nil).firstObject
     }
 
     /// 取一张图（用于 Vision 分析或显示）。只读本机数据，绝不从 iCloud 下载：
     /// 若开启了「优化 iPhone 储存空间」而原图只在 iCloud，就退而使用本机保存的预览图。
     static func loadImage(localIdentifier: String, maxPixel: CGFloat, highQuality: Bool = true) async -> UIImage? {
-        guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [localIdentifier], options: nil).firstObject else {
-            return nil
-        }
+        guard let asset = asset(localIdentifier: localIdentifier) else { return nil }
         if let image = await request(asset, maxPixel: maxPixel, highQuality: highQuality) { return image }
         // 高质量版本拿不到（原图只在 iCloud、出错、超时）时退回本机预览图；任务已取消就不再发请求
         guard highQuality, !Task.isCancelled else { return nil }
         return await request(asset, maxPixel: maxPixel, highQuality: false)
     }
 
+    /// 建索引快速通道的小图：短边至少 minShortSide（模型输入是正方形、中心裁剪，所以按填满正方形要图）。
+    /// 和 loadImage 一样只读本机数据、绝不从 iCloud 下载；拿不到时退回本机预览图
+    static func loadThumbnail(localIdentifier: String, minShortSide: Int) async
+        -> (image: CGImage, orientation: CGImagePropertyOrientation)? {
+        guard let asset = asset(localIdentifier: localIdentifier) else { return nil }
+        let side = CGFloat(minShortSide)
+        var ui = await request(asset, maxPixel: side, highQuality: true, contentMode: .aspectFill)
+        if ui == nil, !Task.isCancelled {
+            ui = await request(asset, maxPixel: side, highQuality: false, contentMode: .aspectFill)
+        }
+        guard let ui, let cg = ui.cgImage ?? render(ui) else { return nil }
+        // render 已经按方向画正了；cgImage 是原样的像素，方向交给预处理去转
+        return (cg, ui.cgImage == nil ? .up : CGImagePropertyOrientation(ui.imageOrientation))
+    }
+
     /// 单次请求最长等多久：本机取图远快于这个值，超过说明 PhotoKit 没有给出最终回调
     static let requestTimeout: TimeInterval = 15
 
-    private static func request(_ asset: PHAsset, maxPixel: CGFloat, highQuality: Bool) async -> UIImage? {
+    private static func request(_ asset: PHAsset, maxPixel: CGFloat, highQuality: Bool,
+                                contentMode: PHImageContentMode = .aspectFit) async -> UIImage? {
         let options = PHImageRequestOptions()
         options.deliveryMode = highQuality ? .highQualityFormat : .fastFormat
         options.resizeMode = .fast
@@ -98,7 +120,7 @@ final class PhotoLibraryService: NSObject, PHPhotoLibraryChangeObserver, @unchec
         return await withTaskCancellationHandler {
             await withCheckedContinuation { (cont: CheckedContinuation<UIImage?, Never>) in
                 guard state.begin(cont) else { return }   // 发请求前任务就被取消了
-                let id = PHImageManager.default().requestImage(for: asset, targetSize: target, contentMode: .aspectFit,
+                let id = PHImageManager.default().requestImage(for: asset, targetSize: target, contentMode: contentMode,
                                                                options: options) { image, info in
                     state.handle(image: image, info: info)
                 }
@@ -114,9 +136,52 @@ final class PhotoLibraryService: NSObject, PHPhotoLibraryChangeObserver, @unchec
     }
 
     static func originalFileName(localIdentifier: String) -> String? {
-        guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [localIdentifier], options: nil).firstObject else { return nil }
+        guard let asset = asset(localIdentifier: localIdentifier) else { return nil }
         return PHAssetResource.assetResources(for: asset).first?.originalFilename
     }
+
+    // MARK: - 建索引用的取图（只交出 CGImage 和方向，建索引的代码不碰 UIKit）
+
+    /// 取分析用的图：原样的像素和方向交给 Vision；MobileCLIP 要转正的图时再调用 upright（方向本来就正时是同一张）
+    static func loadForAnalysis(localIdentifier: String, maxPixel: CGFloat) async -> LoadedPhoto? {
+        guard let ui = await loadImage(localIdentifier: localIdentifier, maxPixel: maxPixel),
+              let cg = ui.cgImage ?? render(ui) else { return nil }
+        let box = UIImageBox(ui)
+        return LoadedPhoto(image: cg, orientation: CGImagePropertyOrientation(ui.imageOrientation),
+                           upright: { box.image.imageOrientation == .up ? cg : (render(box.image) ?? cg) })
+    }
+
+    /// 取一张转正的图（补算 MobileCLIP 向量时用）
+    static func loadUprightImage(localIdentifier: String, maxPixel: CGFloat) async -> CGImage? {
+        guard let ui = await loadImage(localIdentifier: localIdentifier, maxPixel: maxPixel) else { return nil }
+        return ui.imageOrientation == .up ? (ui.cgImage ?? render(ui)) : render(ui)
+    }
+
+    /// 按 UIImage 的方向画成一张转正的图
+    static func render(_ image: UIImage) -> CGImage? {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: image.size, format: format).image { _ in image.draw(at: .zero) }.cgImage
+    }
+}
+
+/// 最近一次枚举到的 PHAsset（多个线程同时查，加锁）
+private final class AssetCache: @unchecked Sendable {
+    private let lock = NSLock()
+    private var assets: [String: PHAsset] = [:]
+
+    func replace(with new: [String: PHAsset]) { lock.lock(); assets = new; lock.unlock() }
+
+    func asset(_ localIdentifier: String) -> PHAsset? {
+        lock.lock(); defer { lock.unlock() }
+        return assets[localIdentifier]
+    }
+}
+
+/// UIImage 本身不可变，跨线程交给转正用
+private final class UIImageBox: @unchecked Sendable {
+    let image: UIImage
+    init(_ image: UIImage) { self.image = image }
 }
 
 /// 一次 PhotoKit 取图请求的状态。等待只会结束一次，结束的原因可能是：

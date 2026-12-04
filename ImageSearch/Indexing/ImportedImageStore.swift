@@ -31,7 +31,7 @@ final class ImportedImageStore: ObservableObject {
         case manifestWriteFailed(String)
         var errorDescription: String? {
             switch self {
-            case .manifestWriteFailed(let m): return "导入清单保存失败：\(m)"
+            case .manifestWriteFailed(let m): return String(localized: "导入清单保存失败：\(m)")
             }
         }
     }

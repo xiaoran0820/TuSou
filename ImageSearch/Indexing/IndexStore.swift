@@ -17,7 +17,7 @@ actor IndexStore: IndexPersistence {
     enum StoreError: Error, LocalizedError {
         case sqlite(String)
         var errorDescription: String? {
-            if case .sqlite(let m) = self { return "数据库错误：\(m)" }
+            if case .sqlite(let m) = self { return String(localized: "数据库错误：\(m)") }
             return nil
         }
     }

@@ -66,7 +66,7 @@ enum ImageAnalyzer {
         if includeText {
             let text = recognizeText(perform: perform)
             ocrText = text.text
-            if text.failed { flags.insert(.textRecognitionFailed) }
+            flags.insert(text.failed ? .textRecognitionFailed : .textAutoLanguage)
         } else {
             flags.insert(.textRecognitionPending)
         }
@@ -106,26 +106,62 @@ enum ImageAnalyzer {
         return recognizeText { try run($0, with: handler, timing: timing) }
     }
 
-    /// 文字识别（简体/繁体中文 + 英文）
+    /// 文字识别：自动判断语言（简体/繁体中文、日文、英文等）。
+    /// Vision 只用语言列表里第一种语言的模型：原来的 [简体, 繁体, 英文] 认不出假名，把日文放第一又会把简体字认错
+    /// （合成测试图上「发票」→「友票」）。自动判断时两种都认得对：中日英繁 284 字错 7 个，原来的设置错 83 个（2026-11-20，Mac）
+    ///
+    /// 自动判断偶尔会把夹着数字的中文行当成拉丁文认（开发集的中文小票：「收银员：012」→「4KERA : 012」、
+    /// 「纯牛奶 250ml×12」→「< + ≤ 250mlX12」）。所以认出来的多半是中文时（见 looksChinese），
+    /// 再用中文优先的设置认一遍，把多出来的行补上。Mac 上这样只有约 4% 的图要认第二遍，
+    /// 开发集每张平均多 9% 的时间，COCO 多 1.5%（2026-11-21）
     static func recognizeText(perform: (VNRequest) throws -> Void) -> (text: String, failed: Bool) {
         // 实验：先用 .fast 探路。没有字时（相册里的大多数照片）就不必再跑慢的 .accurate
         if textFastGateEnabled, !hasTextFast(perform: perform) { return ("", false) }
-        let request = VNRecognizeTextRequest()
-        request.recognitionLevel = .accurate
-        request.recognitionLanguages = ["zh-Hans", "zh-Hant", "en-US"]
-        request.usesLanguageCorrection = true
-        request.minimumTextHeight = 0.012
+        let request = textRequest(languages: nil)
         do {
             try perform(request)
         } catch {
             return ("", true)
         }
-        let text = (request.results ?? [])
+        var lines = recognizedLines(request)
+        if looksChinese(lines) {
+            let chinese = textRequest(languages: ["zh-Hans", "zh-Hant", "en-US"])
+            if (try? perform(chinese)) != nil {
+                for line in recognizedLines(chinese) where !lines.contains(line) { lines.append(line) }
+            }
+        }
+        return (lines.joined(separator: "\n"), false)
+    }
+
+    /// 精确模式的文字识别请求：languages 为 nil 时自动判断语言，否则按给的语言（第一种决定用哪个模型）
+    private static func textRequest(languages: [String]?) -> VNRecognizeTextRequest {
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        if let languages {
+            request.recognitionLanguages = languages
+        } else {
+            request.automaticallyDetectsLanguage = true
+        }
+        request.usesLanguageCorrection = true
+        request.minimumTextHeight = 0.012
+        return request
+    }
+
+    private static func recognizedLines(_ request: VNRecognizeTextRequest) -> [String] {
+        (request.results ?? [])
             .compactMap { $0.topCandidates(1).first }
             .filter { $0.confidence >= 0.3 }
             .map(\.string)
-            .joined(separator: "\n")
-        return (text, false)
+    }
+
+    /// 认出来的多半是中文：至少两个汉字，假名不到中日文字的一成。
+    /// 日文句子里假名通常占三成以上；英文招牌里偶尔认出一个零星汉字（「R脆IOS」）不算
+    static func looksChinese(_ lines: [String]) -> Bool {
+        var han = 0, kana = 0
+        for u in lines.joined().unicodeScalars {
+            if JapaneseText.isKana(u) { kana += 1 } else if JapaneseText.isHan(u) { han += 1 }
+        }
+        return han >= 2 && kana * 10 < han + kana
     }
 
     /// 快速模式先看一眼：任何一处文字置信度不低于 0.4 就认为可能有字，再跑精确识别。
@@ -147,6 +183,9 @@ enum ImageAnalyzer {
     private static func run(_ request: VNRequest, with handler: VNImageRequestHandler, timing: RequestTiming?) throws {
         inFlight.insert(request)
         defer { inFlight.remove(request) }
+        let kind = AnalysisActivity.Kind(request: request)
+        AnalysisActivity.begin(kind)
+        defer { AnalysisActivity.end(kind) }
         let start = DispatchTime.now().uptimeNanoseconds
         defer { timing?(request, Double(DispatchTime.now().uptimeNanoseconds - start) / 1e9) }
         try handler.perform([request])
@@ -208,5 +247,65 @@ enum ImageAnalyzer {
             date = f.date(from: s)
         }
         return (w, h, date)
+    }
+}
+
+/// 此刻正在进行的识别各有几个。建索引卡住时，提示里写出卡在哪一步（读图、Vision 的哪种识别、MobileCLIP）。
+/// 11-20 iPhone 17 Pro 上第一步做到第 4 张就不动了，当时看不出卡在哪里，所以加了这个
+enum AnalysisActivity {
+    enum Kind: Int, CaseIterable, Sendable {
+        case load, classify, faces, codes, text, clipWaiting, clip
+
+        var name: String {
+            switch self {
+            case .load: String(localized: "读图")
+            case .classify: String(localized: "画面分类")
+            case .faces: String(localized: "人脸")
+            case .codes: String(localized: "二维码条码")
+            case .text: String(localized: "文字识别")
+            case .clipWaiting: String(localized: "排队等 MobileCLIP")
+            case .clip: "MobileCLIP"
+            }
+        }
+
+        /// Vision 请求属于哪一种
+        init(request: VNRequest) {
+            switch request {
+            case is VNClassifyImageRequest: self = .classify
+            case is VNRecognizeTextRequest: self = .text
+            case is VNDetectFaceRectanglesRequest: self = .faces
+            default: self = .codes
+            }
+        }
+    }
+
+    private final class Counts: @unchecked Sendable {
+        let lock = NSLock()
+        var values = [Int](repeating: 0, count: Kind.allCases.count)
+    }
+    private static let counts = Counts()
+
+    static func begin(_ kind: Kind) {
+        counts.lock.lock(); counts.values[kind.rawValue] += 1; counts.lock.unlock()
+    }
+
+    static func end(_ kind: Kind) {
+        counts.lock.lock(); counts.values[kind.rawValue] -= 1; counts.lock.unlock()
+    }
+
+    /// 正在进行的（个数大于 0 的）
+    static func snapshot() -> [Kind: Int] {
+        counts.lock.lock()
+        defer { counts.lock.unlock() }
+        var out: [Kind: Int] = [:]
+        for kind in Kind.allCases where counts.values[kind.rawValue] > 0 { out[kind] = counts.values[kind.rawValue] }
+        return out
+    }
+
+    /// 「文字识别 2 个、MobileCLIP 1 个」；什么都没在做时为 nil
+    static func summary(_ snapshot: [Kind: Int]? = nil) -> String? {
+        let s = snapshot ?? Self.snapshot()
+        let parts = Kind.allCases.compactMap { kind in s[kind].map { String(localized: "\(kind.name) \($0) 个") } }
+        return parts.isEmpty ? nil : L10n.list(parts)
     }
 }
