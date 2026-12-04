@@ -64,6 +64,8 @@ guard let tokenizer = CLIPTokenizer(vocabURL: resources.appendingPathComponent("
     print("模型或词表加载失败")
     exit(1)
 }
+// 描述向量里的通用成分（App 在模型加载时算好，见 SearchEngine.genericCorrection）
+let generic = SearchEngine.genericDirection(embedder: clip, dictionary: dictionary)
 
 // 1. 建索引：和 App 一样，每张图做 Vision 分析，并算 MobileCLIP 向量
 let files = try FileManager.default.contentsOfDirectory(atPath: imagesDir.path).filter { $0.hasSuffix(".jpg") }.sorted()
@@ -106,7 +108,7 @@ let configs: [(name: String, options: SearchOptions?)] = [
 /// ids：完整排名；shown：App 默认显示出来的结果（有完全匹配时只显示完全匹配），纯向量检索没有这一项
 func ranking(_ query: String, _ options: SearchOptions?) -> (ids: [String], prompt: String?, shown: [String]?) {
     let base = SearchEngine(dictionary: dictionary, expander: .shared, textEmbedder: clip, options: options ?? .all,
-                            glossary: glossary)
+                            glossary: glossary, genericDirection: generic)
     // 整句翻译：只有用到 MobileCLIP 的方案才有要翻的文本
     let translation = base.textForTranslation(query).flatMap { translations[$0] }
     guard let options else {
@@ -119,7 +121,8 @@ func ranking(_ query: String, _ options: SearchOptions?) -> (ids: [String], prom
         }
         return (sorted, prompt, nil)
     }
-    let engine = SearchEngine(dictionary: dictionary, expander: .shared, textEmbedder: clip, options: options, glossary: glossary)
+    let engine = SearchEngine(dictionary: dictionary, expander: .shared, textEmbedder: clip, options: options, glossary: glossary,
+                              genericDirection: generic)
     let out = engine.search(query: query, ids: ids, records: records, metas: metas,
                             translation: options.semantic ? translation : nil)
     return (out.hits.map(\.id), out.semanticPrompt, out.primaryHits.map(\.id))

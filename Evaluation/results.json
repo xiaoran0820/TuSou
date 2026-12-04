@@ -53,8 +53,8 @@
         "shown_irrelevant" : 0,
         "top5" : [
           "cat_5.jpg",
-          "cat_6.jpg",
           "cat_4.jpg",
+          "cat_6.jpg",
           "cat_1.jpg",
           "cat_3.jpg"
         ]
@@ -135,9 +135,9 @@
         "top5" : [
           "dog_6.jpg",
           "dog_4.jpg",
-          "dogbeach_1.jpg",
+          "dog_2.jpg",
           "dog_3.jpg",
-          "dog_2.jpg"
+          "dog_5.jpg"
         ]
       },
       "E" : {
@@ -215,8 +215,8 @@
         "shown" : 5,
         "shown_irrelevant" : 0,
         "top5" : [
-          "beachsunset_6.jpg",
           "beachsunset_2.jpg",
+          "beachsunset_6.jpg",
           "beachsunset_5.jpg",
           "beachsunset_4.jpg",
           "beachsunset_3.jpg"
@@ -296,9 +296,9 @@
         "shown_irrelevant" : 0,
         "top5" : [
           "cake_3.jpg",
-          "cake_2.jpg",
           "cake_1.jpg",
           "cake_4.jpg",
+          "cake_2.jpg",
           "cake_5.jpg"
         ]
       },
@@ -376,8 +376,8 @@
         "shown_irrelevant" : 3,
         "top5" : [
           "snowmountain_6.jpg",
-          "snowmountain_3.jpg",
           "snowmountain_4.jpg",
+          "snowmountain_3.jpg",
           "snowmountain_5.jpg",
           "snowmountain_1.jpg"
         ]
@@ -449,15 +449,15 @@
         ]
       },
       "D" : {
-        "mrr" : 0.5,
+        "mrr" : 1,
         "p5" : 0.59999999999999998,
         "r5" : 1,
         "shown" : 6,
         "shown_irrelevant" : 3,
         "top5" : [
-          "redcar_1.jpg",
           "redcar_6.jpg",
           "redcar_4.jpg",
+          "redcar_1.jpg",
           "redcar_3.jpg",
           "redcar_2.jpg"
         ]
@@ -767,10 +767,10 @@
         "shown_irrelevant" : 2,
         "top5" : [
           "noodles_2.jpg",
+          "noodles_3.jpg",
           "noodles_5.jpg",
           "noodles_1.jpg",
-          "noodles_4.jpg",
-          "noodles_3.jpg"
+          "noodles_4.jpg"
         ]
       },
       "E" : {
@@ -835,8 +835,8 @@
         "shown" : 3,
         "shown_irrelevant" : 1,
         "top5" : [
-          "flowers_4.jpg",
           "flowers_3.jpg",
+          "flowers_4.jpg",
           "menu_3.jpg"
         ]
       },
@@ -967,13 +967,13 @@
         "mrr" : 1,
         "p5" : 0.80000000000000004,
         "r5" : 0.80000000000000004,
-        "shown" : 5,
-        "shown_irrelevant" : 1,
+        "shown" : 6,
+        "shown_irrelevant" : 2,
         "top5" : [
           "menu_2.jpg",
           "menu_3.jpg",
-          "menu_4.jpg",
           "menu_1.jpg",
+          "menu_4.jpg",
           "noodles_4.jpg"
         ]
       },
@@ -1131,8 +1131,8 @@
         "shown" : 6,
         "shown_irrelevant" : 0,
         "top5" : [
-          "balloon_1.jpg",
           "balloon_4.jpg",
+          "balloon_1.jpg",
           "balloon_3.jpg",
           "balloon_5.jpg",
           "balloon_2.jpg"
@@ -1290,8 +1290,8 @@
         "shown" : 5,
         "shown_irrelevant" : 0,
         "top5" : [
-          "basketball_4.jpg",
           "basketball_2.jpg",
+          "basketball_4.jpg",
           "basketball_1.jpg",
           "basketball_5.jpg",
           "basketball_3.jpg"
@@ -1364,17 +1364,17 @@
         ]
       },
       "D" : {
-        "mrr" : 0.5,
+        "mrr" : 1,
         "p5" : 0.59999999999999998,
         "r5" : 1,
         "shown" : 6,
         "shown_irrelevant" : 3,
         "top5" : [
-          "redcar_1.jpg",
           "redcar_4.jpg",
-          "redcar_2.jpg",
+          "redcar_1.jpg",
+          "redcar_6.jpg",
           "redcar_3.jpg",
-          "redcar_6.jpg"
+          "redcar_2.jpg"
         ]
       },
       "E" : {
@@ -1666,8 +1666,8 @@
         "top5" : [
           "bridge_1.jpg",
           "bridge_4.jpg",
-          "bridge_3.jpg",
-          "bridge_5.jpg"
+          "bridge_5.jpg",
+          "bridge_3.jpg"
         ]
       },
       "E" : {
@@ -1723,11 +1723,11 @@
     },
     {
       "config" : "D C + MobileCLIP（接入后）",
-      "mrr" : 0.93181818181818177,
+      "mrr" : 0.97727272727272729,
       "precision@5" : 0.74545454545454537,
       "recall@5" : 0.86352813852813881,
-      "shown" : 106,
-      "shown_irrelevant" : 17
+      "shown" : 107,
+      "shown_irrelevant" : 18
     },
     {
       "config" : "E 只用 MobileCLIP（对照）",
