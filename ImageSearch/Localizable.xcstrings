@@ -1,0 +1,6876 @@
+{
+  "sourceLanguage": "zh-Hans",
+  "strings": {
+    "\n\n%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\n\n%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\n\n%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\n\n%@"
+          }
+        }
+      }
+    },
+    " · 失败 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · %lld failed"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · 失敗 %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · 失败 %lld"
+          }
+        }
+      }
+    },
+    " · 结果有差异": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · results differ"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · 結果に差異あり"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · 结果有差异"
+          }
+        }
+      }
+    },
+    "%@ %lld 个": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ×%lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %lld 件"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %lld 个"
+          }
+        }
+      }
+    },
+    "%@ · 全部": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · All"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · すべて"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 全部"
+          }
+        }
+      }
+    },
+    "%@ · 只搜导入的": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Imported only"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 読み込んだ画像のみ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 只搜导入的"
+          }
+        }
+      }
+    },
+    "%@ · 置信度 %lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · confidence %lld%%"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 信頼度 %lld%%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 置信度 %lld%%"
+          }
+        }
+      }
+    },
+    "%@ ≈ %@（近义词）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ≈ %@ (similar words)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ≈ %@（類義語）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ≈ %@（近义词）"
+          }
+        }
+      }
+    },
+    "%@ 张 · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ images · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 枚 · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 张 · %@"
+          }
+        }
+      }
+    },
+    "%@ 现在有不止一张，可以在「选择」里删掉多余的": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ now appear more than once; you can delete the extras under “Select”"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ が複数あります。「選択」から余分な画像を削除できます"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 现在有不止一张，可以在「选择」里删掉多余的"
+          }
+        }
+      }
+    },
+    "%@，结果可能不全": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@; results may be incomplete"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@。結果が不完全な可能性があります"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，结果可能不全"
+          }
+        }
+      }
+    },
+    "%@：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：%@"
+          }
+        }
+      }
+    },
+    "%@：只匹配图中文字": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: text in images only"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：画像内の文字のみ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：只匹配图中文字"
+          }
+        }
+      }
+    },
+    "%@：按日期": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: by date"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：日付"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：按日期"
+          }
+        }
+      }
+    },
+    "%@：画面语义 + 图中文字": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: visual meaning + text in images"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：画像の意味 + 画像内の文字"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：画面语义 + 图中文字"
+          }
+        }
+      }
+    },
+    "%lld / %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        }
+      }
+    },
+    "%lld / %lld 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld 枚"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld 张"
+          }
+        }
+      }
+    },
+    "%lld 分 %@ 秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min %@ s"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 分 %@ 秒"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 分 %@ 秒"
+          }
+        }
+      }
+    },
+    "%lld 张": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photos"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 张"
+          }
+        }
+      }
+    },
+    "%lld 张图片没能完成%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ unfinished: %1$lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚で%@が未完了"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 张图片没能完成%@"
+          }
+        }
+      }
+    },
+    "%lld 张图片读取失败，没有参与检索（可以在设置里重新扫描）。": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld image couldn't be read and wasn't searched (you can rescan in Settings)."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld images couldn't be read and weren't searched (you can rescan in Settings)."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚の画像を読み込めず、検索の対象外になりました（「設定」で再スキャンできます）。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 张图片读取失败，没有参与检索（可以在设置里重新扫描）。"
+          }
+        }
+      }
+    },
+    "%lld 张已移除图片的索引没能删除，下次扫描会重试：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't delete the index of removed images (%lld); will retry on the next scan: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除済みの画像 %lld 枚のインデックスを削除できませんでした。次回のスキャンで再試行します：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 张已移除图片的索引没能删除，下次扫描会重试：%@"
+          }
+        }
+      }
+    },
+    "%lld 张没能导入": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld image couldn't be imported"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld images couldn't be imported"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚を読み込めませんでした"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 张没能导入"
+          }
+        }
+      }
+    },
+    "%lld 张没能导入（%@）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't import: %lld (%@)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚を読み込めませんでした（%@）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 张没能导入（%@）"
+          }
+        }
+      }
+    },
+    "%lld 条通用描述的文本向量：%lld 毫秒（从缓存读出，现算一条核对）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text vectors for %lld generic descriptions: %lld ms (read from cache, one recomputed to check)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "汎用的な説明 %lld 件のテキストベクトル：%lld ミリ秒（キャッシュから読み込み、1件を計算し直して照合）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 条通用描述的文本向量：%lld 毫秒（从缓存读出，现算一条核对）"
+          }
+        }
+      }
+    },
+    "%lld 条通用描述的文本向量：%lld 毫秒（缓存里没有，全部现算）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text vectors for %lld generic descriptions: %lld ms (not cached, all computed)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "汎用的な説明 %lld 件のテキストベクトル：%lld ミリ秒（キャッシュがないため、すべて計算）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 条通用描述的文本向量：%lld 毫秒（缓存里没有，全部现算）"
+          }
+        }
+      }
+    },
+    "%lld 秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld s"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 秒"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 秒"
+          }
+        }
+      }
+    },
+    "1 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 image"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 枚"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 张"
+          }
+        }
+      }
+    },
+    "2 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 images"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 枚"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 张"
+          }
+        }
+      }
+    },
+    "4 张（默认）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 images (default)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 枚（デフォルト）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 张（默认）"
+          }
+        }
+      }
+    },
+    "App 内导入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported in app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App に読み込み"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 内导入"
+          }
+        }
+      }
+    },
+    "App 平常的方式：画面标签、图中文字、词典和 MobileCLIP 一起判断。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app's normal mode: image labels, text in images, the dictionaries and MobileCLIP decide together."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App の通常の方式：画像ラベル、画像内の文字、辞書、MobileCLIP を組み合わせて判断します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 平常的方式：画面标签、图中文字、词典和 MobileCLIP 一起判断。"
+          }
+        }
+      }
+    },
+    "MobileCLIP · 系统翻译": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP · system translation"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP · システム翻訳"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP · 系统翻译"
+          }
+        }
+      }
+    },
+    "MobileCLIP 只认英文。打开后，中文、日文查询先由 iOS 自带的翻译整句译成英文，再去比对画面；翻译在这台 iPhone 上完成，不联网。这需要系统里已经下载好对应的翻译语言（「中文（简体）」或「日语」，以及「英语」），可以在系统自带的「翻译」App 里下载。图搜自己不会下载；没有下载、或者关掉这个开关时，照旧逐词翻译。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP only understands English. When this is on, Chinese and Japanese queries are first translated into English as whole sentences by the translation built into iOS, then compared with the pictures; translation happens on this iPhone without going online. It requires the matching translation languages (“Chinese (Simplified)” or “Japanese”, plus “English”) to be downloaded in the system, which you can do in Apple's Translate app. TuSou never downloads them itself; if they aren't downloaded, or this switch is off, queries are translated word by word as before."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP は英語しか理解できません。オンにすると、中国語・日本語の検索語はまず iOS 内蔵の翻訳で文全体を英語に翻訳してから、画像と照合します。翻訳はこの iPhone 上で行われ、通信しません。システムに対応する翻訳言語（「中国語（簡体字）」または「日本語」と「英語」）がダウンロード済みである必要があり、Apple の「翻訳」App でダウンロードできます。TuSou 自身はダウンロードしません。ダウンロードされていない場合やこのスイッチがオフの場合は、これまでどおり単語ごとに翻訳します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP 只认英文。打开后，中文、日文查询先由 iOS 自带的翻译整句译成英文，再去比对画面；翻译在这台 iPhone 上完成，不联网。这需要系统里已经下载好对应的翻译语言（「中文（简体）」或「日语」，以及「英语」），可以在系统自带的「翻译」App 里下载。图搜自己不会下载；没有下载、或者关掉这个开关时，照旧逐词翻译。"
+          }
+        }
+      }
+    },
+    "MobileCLIP 并发": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP concurrency"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP の並列数"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP 并发"
+          }
+        }
+      }
+    },
+    "MobileCLIP 等锁": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP waiting"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP 待ち"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP 等锁"
+          }
+        }
+      }
+    },
+    "MobileCLIP 还在加载，加载好之前这个方式没有结果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP is still loading; this mode has no results until it's ready"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP を読み込み中です。読み込みが終わるまでこの方式では結果が出ません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP 还在加载，加载好之前这个方式没有结果"
+          }
+        }
+      }
+    },
+    "iOS 模拟器（Apple 芯片的 Mac）跑不了 Apple Vision 的神经网络模型，现在只能按图中文字、日期、截图等检索。装到 iPhone 真机上即可按画面内容（海边、猫、蛋糕…）搜索。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iOS Simulator (on Apple silicon Macs) can't run Apple Vision's neural network models, so for now you can only search by text in images, dates, screenshots and so on. On a real iPhone you can search by what's in the picture (beach, cat, cake…)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS シミュレータ（Apple シリコン搭載の Mac）では Apple Vision のニューラルネットワークモデルを実行できないため、現在は画像内の文字、日付、スクリーンショットなどでしか検索できません。実機の iPhone にインストールすると、写っている内容（海辺、猫、ケーキ…）で検索できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 模拟器（Apple 芯片的 Mac）跑不了 Apple Vision 的神经网络模型，现在只能按图中文字、日期、截图等检索。装到 iPhone 真机上即可按画面内容（海边、猫、蛋糕…）搜索。"
+          }
+        }
+      }
+    },
+    "iOS 模拟器（Apple 芯片的 Mac）跑不了 Apple Vision 的神经网络模型，画面内容目前只靠 MobileCLIP 的画面语义比对来搜。装到 iPhone 真机上，Vision 的画面标签、人脸和二维码检测也会一起用上。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iOS Simulator (on Apple silicon Macs) can't run Apple Vision's neural network models, so picture content is currently searched only by MobileCLIP's visual matching. On a real iPhone, Vision's image labels, face detection and QR code detection are used as well."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS シミュレータ（Apple シリコン搭載の Mac）では Apple Vision のニューラルネットワークモデルを実行できないため、写っている内容は現在 MobileCLIP の意味照合だけで検索しています。実機の iPhone では、Vision の画像ラベル、顔検出、QR コード検出も使われます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 模拟器（Apple 芯片的 Mac）跑不了 Apple Vision 的神经网络模型，画面内容目前只靠 MobileCLIP 的画面语义比对来搜。装到 iPhone 真机上，Vision 的画面标签、人脸和二维码检测也会一起用上。"
+          }
+        }
+      }
+    },
+    "、": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", "
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "、"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "、"
+          }
+        }
+      }
+    },
+    "。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ". "
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "。"
+          }
+        }
+      }
+    },
+    "「先只算画面语义」打开（默认）时分三步：先只读小图、算 MobileCLIP 向量，做完整个相册就能按画面搜；再识别画面标签、人脸和二维码；最后识别图中文字。关掉：回到原来的两步，先识别画面（含 MobileCLIP），再识别图中文字；没有 MobileCLIP 模型时也是这两步。「快速通道同时算」是第 1 步同时算几张图；某张图超过 20 秒没算完时，这一轮会自动降到一次一张。「先识别画面，再识别文字」只在快速通道关掉时起作用，关掉它回到最早一张图一次做完全部识别的方式。改了以后点「重建全部索引」，在「最近一次建索引的耗时」里就能对比。离开评测模式时，快速通道的两项会恢复成默认。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With “Visual meaning first” on (default), indexing has three steps: read small images and compute only MobileCLIP vectors — once this finishes, the whole library is searchable by content; then recognize scene labels, faces and QR codes; finally recognize text in images. Off: the previous two steps — recognize pictures (including MobileCLIP), then text in images; these two steps are also used when the MobileCLIP model isn't available. “Fast lane concurrency” is how many images step 1 processes at a time; if an image takes longer than 20 seconds, that run automatically drops to one at a time. “Recognize pictures first, then text” only applies when the fast lane is off; turning it off returns to the original method that does all recognition for an image in one go. After changing these, tap “Rebuild Entire Index” and compare under “Last Indexing Time”. Leaving evaluation mode resets the two fast-lane settings to their defaults."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「先に画像の意味だけ計算」がオン（デフォルト）のときは3つのステップで進めます。まず小さい画像を読み込んで MobileCLIP のベクトルだけを計算し、これが終わればライブラリ全体を内容で検索できます。次にシーンのラベル、顔、QRコードを認識し、最後に画像内の文字を認識します。オフにすると従来の2ステップ（画像の認識（MobileCLIP を含む）→ 画像内の文字の認識）に戻ります。MobileCLIP のモデルがないときもこの2ステップです。「高速レーンの同時処理数」はステップ1で同時に処理する画像の数で、1枚の計算が20秒を超えると、その回は自動的に1枚ずつに切り替わります。「先に画像、次に文字を認識」は高速レーンがオフのときだけ有効で、オフにすると1枚の画像のすべての認識を一度に行う最初の方式に戻ります。変更後に「インデックスをすべて再作成」をタップすると、「前回のインデックス作成の所要時間」で比べられます。評価モードを終了すると、高速レーンの2つの設定はデフォルトに戻ります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「先只算画面语义」打开（默认）时分三步：先只读小图、算 MobileCLIP 向量，做完整个相册就能按画面搜；再识别画面标签、人脸和二维码；最后识别图中文字。关掉：回到原来的两步，先识别画面（含 MobileCLIP），再识别图中文字；没有 MobileCLIP 模型时也是这两步。「快速通道同时算」是第 1 步同时算几张图；某张图超过 20 秒没算完时，这一轮会自动降到一次一张。「先识别画面，再识别文字」只在快速通道关掉时起作用，关掉它回到最早一张图一次做完全部识别的方式。改了以后点「重建全部索引」，在「最近一次建索引的耗时」里就能对比。离开评测模式时，快速通道的两项会恢复成默认。"
+          }
+        }
+      }
+    },
+    "「每次扫描最多分析」只做前 N 张新图，其余的留到下次扫描（不会删记录），适合开发时快速看到结果；想看全部就选「全部」再点「重新扫描」。打开「跳过文字识别」后，图片会标成文字待识别，搜索会如实提示结果不全，但建索引快很多。「第一步时同时识别文字」是让文字识别和第一步一起做，不用等第一步做完；默认关，因为 11-20 第一次在 iPhone 上打开它时，第一步做到第 4 张就不动了，打开它来测试时，卡住两分钟后的提示会写出卡在哪一步。「MobileCLIP 并发」是 MobileCLIP 最多同时算几张图，默认 4 张（原来一次只算 1 张，其余的图要排队等它），改了以后重开 App 生效。「测 MobileCLIP 同时算几张最快」用相册里最新的 60 张照片，在这台手机上把同时算 1、2、3、4、6、8 张各测两遍，列出每秒算几张；建索引进行中不能测，测的时候别切出 App。「快速模式探路」是实验项，重开 App 生效：它解决的是没有字的照片也要跑一遍慢识别的问题，但 Mac 上量过会漏掉约三分之一的字，开启后请确认漏字的比例可以接受。「小预览图先不建语义向量」针对原图只在 iCloud、系统只给很小预览图的照片：它们本来画面识别就不准，先跳过 CLIP 能明显缩短第一步，代价是这些图暂时不能按画面语义搜到，搜索会提示有多少张没比对；原图下载到本机后点「重新扫描」会补上。关掉评测模式会把这些实验开关恢复成默认。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Max per scan” analyzes only the first N new images and leaves the rest for the next scan (no records are deleted), so you can see results quickly during development; choose “All” and tap “Rescan” to index everything. With “Skip text recognition” on, images are marked as waiting for text recognition and search says that results may be incomplete, but indexing is much faster. “Recognize text during step 1 (pipeline)” runs text recognition alongside step 1 instead of after it; it's off by default because the first time it was turned on on an iPhone (11-20), step 1 stopped at the 4th image — if you turn it on to test, the message shown after a two-minute stall says which step was stuck. “MobileCLIP concurrency” is how many images MobileCLIP processes at once (default 4; it used to process one at a time while the others waited); changes take effect after reopening the app. “Measure MobileCLIP concurrency” uses the 60 newest photos to time 1, 2, 3, 4, 6 and 8 images at once, twice each, on this phone and lists images per second; it can't run while indexing, and don't leave the app while it runs. “Probe with fast mode before text recognition” is experimental and takes effect after reopening the app: it avoids running the slow recognizer on photos without text, but on the Mac it missed about a third of the characters, so check that the miss rate is acceptable. “Skip semantic vectors for small previews” is for photos whose originals are only in iCloud and that the system offers only as tiny previews: their recognition is unreliable anyway, and skipping CLIP shortens step 1 noticeably; the cost is that these images can't be found by visual meaning for now, and search says how many weren't compared. After the originals are downloaded, tap “Rescan” to fill them in. Turning off evaluation mode resets these experimental switches."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「1回のスキャンで分析する上限」は新しい画像の先頭 N 枚だけを分析し、残りは次回のスキャンに回します（記録は削除しません）。開発中に結果をすぐ見たいとき用です。すべて分析するには「すべて」を選んで「再スキャン」をタップしてください。「文字認識をスキップ」をオンにすると、画像は文字認識待ちとして記録され、検索結果が不完全な可能性があることを表示しますが、インデックス作成はかなり速くなります。「ステップ1で文字も認識（パイプライン）」はステップ1の完了を待たずに文字認識を並行して行います。11-20 に iPhone で初めてオンにしたとき、ステップ1が4枚目で止まったため、デフォルトはオフです。テストでオンにした場合、2分間止まると、どの処理で止まったかがメッセージに表示されます。「MobileCLIP の並列数」は MobileCLIP が同時に処理する画像の数で、デフォルトは 4 枚です（以前は 1 枚ずつで、ほかの画像は順番待ちでした）。変更は App を開き直すと反映されます。「MobileCLIP の最適な並列数を測る」は、写真ライブラリの最新 60 枚を使い、この iPhone で同時に 1・2・3・4・6・8 枚を処理する速さをそれぞれ2回ずつ測り、1秒あたりの枚数を表示します。インデックス作成中は測れません。測定中は App を切り替えないでください。「文字認識はまず高速モードで確認」は実験的な設定で、App を開き直すと反映されます。文字のない写真まで遅い認識を実行する問題を解決しますが、Mac での計測では文字の約3分の1を見落としました。オンにする場合は見落としの割合が許容できるか確認してください。「小さなプレビューは意味ベクトルを後回し」は、オリジナルが iCloud にしかなく、システムが小さなプレビューしか渡さない写真向けです。もともと画像認識の精度が低いため、CLIP を後回しにするとステップ1がかなり短くなります。その代わり、これらの画像はしばらく画像の意味では検索できず、照合されていない枚数が検索時に表示されます。オリジナルをこの端末にダウンロードしたあと「再スキャン」をタップすると補完されます。評価モードをオフにすると、これらの実験的な設定はデフォルトに戻ります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「每次扫描最多分析」只做前 N 张新图，其余的留到下次扫描（不会删记录），适合开发时快速看到结果；想看全部就选「全部」再点「重新扫描」。打开「跳过文字识别」后，图片会标成文字待识别，搜索会如实提示结果不全，但建索引快很多。「第一步时同时识别文字」是让文字识别和第一步一起做，不用等第一步做完；默认关，因为 11-20 第一次在 iPhone 上打开它时，第一步做到第 4 张就不动了，打开它来测试时，卡住两分钟后的提示会写出卡在哪一步。「MobileCLIP 并发」是 MobileCLIP 最多同时算几张图，默认 4 张（原来一次只算 1 张，其余的图要排队等它），改了以后重开 App 生效。「测 MobileCLIP 同时算几张最快」用相册里最新的 60 张照片，在这台手机上把同时算 1、2、3、4、6、8 张各测两遍，列出每秒算几张；建索引进行中不能测，测的时候别切出 App。「快速模式探路」是实验项，重开 App 生效：它解决的是没有字的照片也要跑一遍慢识别的问题，但 Mac 上量过会漏掉约三分之一的字，开启后请确认漏字的比例可以接受。「小预览图先不建语义向量」针对原图只在 iCloud、系统只给很小预览图的照片：它们本来画面识别就不准，先跳过 CLIP 能明显缩短第一步，代价是这些图暂时不能按画面语义搜到，搜索会提示有多少张没比对；原图下载到本机后点「重新扫描」会补上。关掉评测模式会把这些实验开关恢复成默认。"
+          }
+        }
+      }
+    },
+    "「测快速通道」照建索引第 1 步的做法，把相册里最新的这些照片读小图、算 MobileCLIP 向量、写进临时数据库，做完第 1 步就停，不动真正的索引；结果列出枚举相册和各步骤的耗时、每秒几张、推算的一万张用时，可以拷贝出来。用的是上面「快速通道同时算」的设置；建索引进行中不能测，测的时候别切出 App。按钮下面几行是这次打开 App 到能搜各段的耗时。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Measure the fast lane” follows step 1 of indexing for the newest photos in the library: it reads small images, computes MobileCLIP vectors and writes them to a temporary database, then stops after step 1 without touching the real index. The result lists the time to enumerate the library and for each step, images per second and a projection for 10,000 photos, and can be copied. It uses the “Fast lane concurrency” setting above; it can't run while indexing, and stay in the app while it runs. The lines below the button show how long each part of this app launch took until search was ready."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「高速レーンを測定」は、インデックス作成のステップ1と同じ手順で、ライブラリの最新の写真を小さい画像で読み込み、MobileCLIP のベクトルを計算して一時データベースに書き込みます。ステップ1が終わったら止まり、本来のインデックスには触れません。結果にはライブラリの列挙と各ステップの所要時間、1秒あたりの枚数、1万枚の推定時間が表示され、コピーできます。上の「高速レーンの同時処理数」の設定を使います。インデックス作成中は測定できません。測定中はアプリを切り替えないでください。ボタンの下の数行は、今回アプリを開いてから検索できるまでの各段階の所要時間です。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「测快速通道」照建索引第 1 步的做法，把相册里最新的这些照片读小图、算 MobileCLIP 向量、写进临时数据库，做完第 1 步就停，不动真正的索引；结果列出枚举相册和各步骤的耗时、每秒几张、推算的一万张用时，可以拷贝出来。用的是上面「快速通道同时算」的设置；建索引进行中不能测，测的时候别切出 App。按钮下面几行是这次打开 App 到能搜各段的耗时。"
+          }
+        }
+      }
+    },
+    "一步做完（原来的方式）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All at once (original method)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一度にすべて（従来の方式）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一步做完（原来的方式）"
+          }
+        }
+      }
+    },
+    "下面 %lld 张只符合部分条件": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The %lld image below matches only some of the terms"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The %lld images below match only some of the terms"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以下の %lld 枚は一部の条件にのみ一致します"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下面 %lld 张只符合部分条件"
+          }
+        }
+      }
+    },
+    "不可用（模拟器限制）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unavailable in Simulator"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シミュレータでは利用不可"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不可用（模拟器限制）"
+          }
+        }
+      }
+    },
+    "个人收藏": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorites"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お気に入り"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人收藏"
+          }
+        }
+      }
+    },
+    "中文 → 英语": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chinese → English"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中国語 → 英語"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中文 → 英语"
+          }
+        }
+      }
+    },
+    "为什么匹配": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why It Matched"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一致した理由"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为什么匹配"
+          }
+        }
+      }
+    },
+    "二维码": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QRコード"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "二维码"
+          }
+        }
+      }
+    },
+    "二维码/条形码识别": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR/barcode detection"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QRコード・バーコード検出"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "二维码/条形码识别"
+          }
+        }
+      }
+    },
+    "二维码条码": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR/barcodes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR・バーコード"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "二维码条码"
+          }
+        }
+      }
+    },
+    "人像模式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portrait"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポートレート"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人像模式"
+          }
+        }
+      }
+    },
+    "人脸": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faces"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顔"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人脸"
+          }
+        }
+      }
+    },
+    "人脸检测": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face detection"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顔検出"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人脸检测"
+          }
+        }
+      }
+    },
+    "从「文件」导入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from Files"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「ファイル」から読み込む"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从「文件」导入"
+          }
+        }
+      }
+    },
+    "从「文件」或相册导入的图片会复制到本 App 中，同样会在本机建立索引，可以和相册照片一起用关键词检索。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images imported from Files or your photo library are copied into this app, indexed on this device too, and can be searched by keyword together with your photos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「ファイル」や写真ライブラリから読み込んだ画像はこの App にコピーされ、同じくこの端末でインデックスが作成されます。写真ライブラリの写真と一緒にキーワードで検索できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从「文件」或相册导入的图片会复制到本 App 中，同样会在本机建立索引，可以和相册照片一起用关键词检索。"
+          }
+        }
+      }
+    },
+    "从本 App 中删除 %lld 张导入的图片？": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Delete %lld imported image from this app?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Delete %lld imported images from this app?"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込んだ画像 %lld 枚をこの App から削除しますか？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从本 App 中删除 %lld 张导入的图片？"
+          }
+        }
+      }
+    },
+    "从相册选择": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose from Photos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真から選ぶ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从相册选择"
+          }
+        }
+      }
+    },
+    "从进程启动算起：已有索引能搜 %@ 秒，开始建索引 %@ 秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From process start: existing index searchable at %@ s, indexing started at %@ s"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロセス起動から：既存のインデックスで検索できるまで %@ 秒、インデックス作成の開始まで %@ 秒"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从进程启动算起：已有索引能搜 %@ 秒，开始建索引 %@ 秒"
+          }
+        }
+      }
+    },
+    "你只授权了 %lld 张照片，搜索也只覆盖这些照片。想检索整个相册，请在系统设置里把照片权限改为「完全访问」。": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You've given access to only %lld photo, so search covers only that photo. To search your whole library, change photo access to “Full Access” in Settings."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You've given access to only %lld photos, so search covers only those photos. To search your whole library, change photo access to “Full Access” in Settings."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセスを許可した写真は %lld 枚だけなので、検索もその写真だけが対象です。ライブラリ全体を検索するには、設定で写真へのアクセスを「フルアクセス」に変更してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你只授权了 %lld 张照片，搜索也只覆盖这些照片。想检索整个相册，请在系统设置里把照片权限改为「完全访问」。"
+          }
+        }
+      }
+    },
+    "你的图片里常见": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Common in Your Photos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "よく写っているもの"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的图片里常见"
+          }
+        }
+      }
+    },
+    "偏热": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fair"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "やや高い"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "偏热"
+          }
+        }
+      }
+    },
+    "允许访问照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Photo Access"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真へのアクセスを許可"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许访问照片"
+          }
+        }
+      }
+    },
+    "先只算画面语义（快速通道）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visual meaning first (fast lane)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先に画像の意味だけ計算（高速レーン）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先只算画面语义（快速通道）"
+          }
+        }
+      }
+    },
+    "先只算画面语义：这一步做完，整个相册就能按画面内容搜；画面标签、人脸、二维码和图中文字随后接着识别。建索引时屏幕保持常亮。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First computing only the visual meaning — once this step finishes, your whole library is searchable by content. Scene labels, faces, QR codes and text in images are recognized afterwards. The screen stays on while indexing."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まず画像の意味だけを計算します。このステップが終わればライブラリ全体を内容で検索できます。シーンのラベル、顔、QRコード、画像内の文字はその後に続けて認識します。インデックス作成中は画面がオンのままになります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先只算画面语义：这一步做完，整个相册就能按画面内容搜；画面标签、人脸、二维码和图中文字随后接着识别。建索引时屏幕保持常亮。"
+          }
+        }
+      }
+    },
+    "先识别场景、物体、人脸和画面语义，这一步做完整个相册就能按画面搜；图中文字同时在识别，跟不上的在第 2 步补上。建索引时屏幕保持常亮。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First recognizing scenes, objects, faces and visual meaning — once this step finishes, your whole library is searchable by content. Text in images is recognized at the same time, and whatever can't keep up is done in step 2. The screen stays on while indexing."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まずシーン、物、顔、画像の意味を認識します。このステップが終わればライブラリ全体を内容で検索できます。画像内の文字も同時に認識し、間に合わない分はステップ2で補います。インデックス作成中は画面がオンのままになります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先识别场景、物体、人脸和画面语义，这一步做完整个相册就能按画面搜；图中文字同时在识别，跟不上的在第 2 步补上。建索引时屏幕保持常亮。"
+          }
+        }
+      }
+    },
+    "先识别画面，再识别文字": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognize pictures first, then text"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先に画像、次に文字を認識"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先识别画面，再识别文字"
+          }
+        }
+      }
+    },
+    "全景": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panorama"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パノラマ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全景"
+          }
+        }
+      }
+    },
+    "全部": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべて"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部"
+          }
+        }
+      }
+    },
+    "全部图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Images"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての画像"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部图片"
+          }
+        }
+      }
+    },
+    "全部图片 · %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Images · %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての画像 · %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部图片 · %lld"
+          }
+        }
+      }
+    },
+    "全部照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Photos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての写真"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部照片"
+          }
+        }
+      }
+    },
+    "关于": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "情報"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于"
+          }
+        }
+      }
+    },
+    "关键词识别": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyword Understanding"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーワードの理解"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关键词识别"
+          }
+        }
+      }
+    },
+    "其中 %lld 张只符合部分条件（标有「部分」，排在完全符合的后面）": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld of them matches only some terms (marked “Partial”, listed after full matches)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld of them match only some terms (marked “Partial”, listed after full matches)"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "うち %lld 枚は一部の条件にのみ一致します（「一部」と表示し、完全一致の後に並べています）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其中 %lld 张只符合部分条件（标有「部分」，排在完全符合的后面）"
+          }
+        }
+      }
+    },
+    "内置词典覆盖 Apple Vision 全部 1303 类识别结果的常用中文、日文和英文说法（含常见猫狗品种）。中文词典里没有的词，会用 iOS 自带的离线词向量找近义词（如「喵星人」→ 猫），并在图中文字里查找。查询里有假名或日文专用汉字（駅、桜）时按日文理解，有简体中文专用字（发、边）时按中文理解；只有中日通用的汉字时，按认识的词更多的那种语言理解，一样多就按界面语言。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The built-in dictionaries cover common Chinese, Japanese and English words for all 1,303 categories that Apple Vision recognizes (including common cat and dog breeds). For Chinese words that aren't in the dictionary, iOS's offline word vectors find similar words (e.g. 喵星人 → cat), and the text in images is searched as well. Queries with kana or Japanese-only kanji (駅, 桜) are read as Japanese, and queries with simplified-Chinese-only characters (发, 边) as Chinese; when a query uses only characters shared by both languages, it's read in the language whose dictionaries know more of its words, or in the interface language if both know the same."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内蔵の辞書は、Apple Vision が認識する 1303 種類すべてについて、中国語・日本語・英語のよく使われる言い方を収録しています（主な犬種・猫種を含む）。中国語の辞書にない語は、iOS 内蔵のオフライン単語ベクトルで類義語を探し（例：喵星人 → 猫）、画像内の文字からも探します。検索語に仮名や日本語特有の漢字（駅、桜）があれば日本語として、簡体字特有の文字（发、边）があれば中国語として解釈します。中国語と日本語に共通する漢字だけの場合は、辞書で分かる語が多いほうの言語として解釈し、同じ場合は表示言語に従います。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内置词典覆盖 Apple Vision 全部 1303 类识别结果的常用中文、日文和英文说法（含常见猫狗品种）。中文词典里没有的词，会用 iOS 自带的离线词向量找近义词（如「喵星人」→ 猫），并在图中文字里查找。查询里有假名或日文专用汉字（駅、桜）时按日文理解，有简体中文专用字（发、边）时按中文理解；只有中日通用的汉字时，按认识的词更多的那种语言理解，一样多就按界面语言。"
+          }
+        }
+      }
+    },
+    "写库": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写库"
+          }
+        }
+      }
+    },
+    "删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除"
+          }
+        }
+      }
+    },
+    "删除 %lld 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚を削除"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除 %lld 张"
+          }
+        }
+      }
+    },
+    "删除失败，图片都还在：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't delete; all images are still here: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除できませんでした。画像はすべて残っています：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除失败，图片都还在：%@"
+          }
+        }
+      }
+    },
+    "加载 MobileCLIP（三样同时加载）：共 %lld 毫秒；图片模型 %lld、文本模型 %lld、分词表 %lld 毫秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading MobileCLIP (three parts in parallel): %lld ms in total; image model %lld, text model %lld, tokenizer %lld ms"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP の読み込み（3つを同時に）：合計 %lld ミリ秒。画像モデル %lld、テキストモデル %lld、トークナイザー %lld ミリ秒"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加载 MobileCLIP（三样同时加载）：共 %lld 毫秒；图片模型 %lld、文本模型 %lld、分词表 %lld 毫秒"
+          }
+        }
+      }
+    },
+    "匹配：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matched: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一致：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匹配：%@"
+          }
+        }
+      }
+    },
+    "单张各步骤：%@ 毫秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per image by step: %@ ms"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1枚あたりの各処理：%@ ミリ秒"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单张各步骤：%@ 毫秒"
+          }
+        }
+      }
+    },
+    "去设置开启": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn On in Settings"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定でオンにする"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "去设置开启"
+          }
+        }
+      }
+    },
+    "去设置改为完全访问": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change to Full Access in Settings"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定でフルアクセスに変更"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "去设置改为完全访问"
+          }
+        }
+      }
+    },
+    "发票": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "receipt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシート"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发票"
+          }
+        }
+      }
+    },
+    "受限制": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restricted"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "制限あり"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "受限制"
+          }
+        }
+      }
+    },
+    "另有 %lld 张只符合部分条件": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld more image matches only some terms"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld more images match only some terms"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかに %lld 枚が一部の条件にのみ一致"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另有 %lld 张只符合部分条件"
+          }
+        }
+      }
+    },
+    "只再添加几张照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a Few More Photos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真をさらに追加"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只再添加几张照片"
+          }
+        }
+      }
+    },
+    "只删除 App 内的副本，不影响原文件和系统相册。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the copies inside the app are deleted; the original files and your photo library aren't affected."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 内のコピーだけを削除します。元のファイルや写真ライブラリには影響しません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只删除 App 内的副本，不影响原文件和系统相册。"
+          }
+        }
+      }
+    },
+    "只拿到小预览图的照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos with only a small preview"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小さなプレビューしかない写真"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只拿到小预览图的照片"
+          }
+        }
+      }
+    },
+    "只按 MobileCLIP 相似度给范围内全部图片排序，不设门槛。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranks every image in scope by MobileCLIP similarity, with no threshold."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範囲内のすべての画像を MobileCLIP の類似度だけで並べます。しきい値はありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只按 MobileCLIP 相似度给范围内全部图片排序，不设门槛。"
+          }
+        }
+      }
+    },
+    "只搜导入的（%lld 张）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported only (%lld)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込んだ画像のみ（%lld 枚）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只搜导入的（%lld 张）"
+          }
+        }
+      }
+    },
+    "只用 Apple Vision 的画面标签、图中文字识别和词典，不用 MobileCLIP。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uses only Apple Vision's image labels, text recognition and the dictionaries, without MobileCLIP."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Vision の画像ラベル、文字認識、辞書だけを使い、MobileCLIP は使いません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只用 Apple Vision 的画面标签、图中文字识别和词典，不用 MobileCLIP。"
+          }
+        }
+      }
+    },
+    "只用 CLIP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLIP only"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLIP のみ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只用 CLIP"
+          }
+        }
+      }
+    },
+    "只用 MobileCLIP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP only"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP のみ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只用 MobileCLIP"
+          }
+        }
+      }
+    },
+    "只用 Vision": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vision only"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vision のみ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只用 Vision"
+          }
+        }
+      }
+    },
+    "只统计 %lld 张以上的建索引，只保存到 App 关闭为止。单张各步骤的时间是每张图在这一步上花的时间；几张图同时处理，所以平均每张的总时间比各步骤加起来短。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only indexing runs of %lld or more images are recorded, and only until the app closes. Per-step times are the time each image spent in that step; several images are processed at once, so the average total per image is shorter than the sum of the steps."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚以上のインデックス作成だけを記録し、App を閉じるまで保持します。各処理の時間は1枚がその処理にかかった時間です。複数の画像を同時に処理するため、1枚あたりの平均合計時間は各処理の合計より短くなります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只统计 %lld 张以上的建索引，只保存到 App 关闭为止。单张各步骤的时间是每张图在这一步上花的时间；几张图同时处理，所以平均每张的总时间比各步骤加起来短。"
+          }
+        }
+      }
+    },
+    "可以在「设置」里点「重新扫描」重试。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can tap “Rescan” in Settings to try again."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「設定」で「再スキャン」をタップすると再試行できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以在「设置」里点「重新扫描」重试。"
+          }
+        }
+      }
+    },
+    "可用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "利用可能"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可用"
+          }
+        }
+      }
+    },
+    "各种路数算出的结果都和一张一张算的一致。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All concurrency levels produced the same results as one at a time."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "どの並列数でも、1枚ずつ処理した結果と一致しました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各种路数算出的结果都和一张一张算的一致。"
+          }
+        }
+      }
+    },
+    "同时 %lld 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld at once"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同時に %lld 枚"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时 %lld 张"
+          }
+        }
+      }
+    },
+    "后台读词典：中英对照表 %lld 毫秒，近义词扩展 %lld 毫秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictionaries in the background: Chinese–English glossary %lld ms, synonym expansion %lld ms"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックグラウンドでの辞書の読み込み：中英対照表 %lld ミリ秒、類義語の展開 %lld ミリ秒"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后台读词典：中英对照表 %lld 毫秒，近义词扩展 %lld 毫秒"
+          }
+        }
+      }
+    },
+    "含文字": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contains text"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字あり"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "含文字"
+          }
+        }
+      }
+    },
+    "图中文字": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text in Image"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像内の文字"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图中文字"
+          }
+        }
+      }
+    },
+    "图中文字含「%@」": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text in image contains “%@”"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像内の文字に「%@」"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图中文字含「%@」"
+          }
+        }
+      }
+    },
+    "图中文字还没识别": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text not yet recognized"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字認識待ち"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图中文字还没识别"
+          }
+        }
+      }
+    },
+    "图搜": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TuSou"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TuSou"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图搜"
+          }
+        }
+      }
+    },
+    "图搜不联网，也不包含任何网络请求代码。场景/物体识别、图中文字识别、人脸与二维码检测、画面语义比对（App 内置的 MobileCLIP 模型）、建立索引和搜索，全部在这台 iPhone 上完成，开着飞行模式也能正常使用。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TuSou never goes online and contains no networking code. Scene and object recognition, text recognition, face and QR code detection, visual matching (the MobileCLIP model built into the app), indexing and search all happen on this iPhone, and everything works in Airplane Mode."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TuSou は通信せず、ネットワーク通信のコードも含みません。シーン・物の認識、画像内の文字認識、顔と QR コードの検出、画像の意味照合（App に内蔵した MobileCLIP モデル）、インデックス作成と検索はすべてこの iPhone 上で行われ、機内モードでも使えます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图搜不联网，也不包含任何网络请求代码。场景/物体识别、图中文字识别、人脸与二维码检测、画面语义比对（App 内置的 MobileCLIP 模型）、建立索引和搜索，全部在这台 iPhone 上完成，开着飞行模式也能正常使用。"
+          }
+        }
+      }
+    },
+    "图搜快速通道实测": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TuSou fast lane benchmark"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TuSou 高速レーンの実測"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图搜快速通道实测"
+          }
+        }
+      }
+    },
+    "图片信息": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image Info"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像の情報"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片信息"
+          }
+        }
+      }
+    },
+    "图片加载失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load image"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像を読み込めませんでした"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片加载失败"
+          }
+        }
+      }
+    },
+    "在系统设置中开启": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn On in Settings"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定でオンにする"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在系统设置中开启"
+          }
+        }
+      }
+    },
+    "基本信息": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basics"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本情報"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基本信息"
+          }
+        }
+      }
+    },
+    "多人合影": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group photo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集合写真"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多人合影"
+          }
+        }
+      }
+    },
+    "如果开启了「优化 iPhone 储存空间」，原图只在 iCloud 的照片会用本机保存的预览图来识别，不会联网下载原图。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If “Optimize iPhone Storage” is on, photos whose originals are only in iCloud are recognized from the preview stored on this iPhone; originals are never downloaded."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「iPhone のストレージを最適化」がオンの場合、オリジナルが iCloud にしかない写真は、この iPhone に保存されたプレビューで認識します。オリジナルはダウンロードしません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果开启了「优化 iPhone 储存空间」，原图只在 iCloud 的照片会用本机保存的预览图来识别，不会联网下载原图。"
+          }
+        }
+      }
+    },
+    "完全离线运行": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fully Offline"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完全オフライン"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完全离线运行"
+          }
+        }
+      }
+    },
+    "完成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        }
+      }
+    },
+    "实况照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Photo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实况照片"
+          }
+        }
+      }
+    },
+    "实测张数": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos to measure"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定する枚数"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实测张数"
+          }
+        }
+      }
+    },
+    "导入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入"
+          }
+        }
+      }
+    },
+    "导入图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Images"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像を読み込む"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入图片"
+          }
+        }
+      }
+    },
+    "导入清单保存失败：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save the import list: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込みリストを保存できませんでした：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入清单保存失败：%@"
+          }
+        }
+      }
+    },
+    "导入的图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported Images"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込んだ画像"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入的图片"
+          }
+        }
+      }
+    },
+    "小预览图先不建语义向量": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip semantic vectors for small previews"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小さなプレビューは意味ベクトルを後回し"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小预览图先不建语义向量"
+          }
+        }
+      }
+    },
+    "尚未建立索引": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not indexed yet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだインデックスがありません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未建立索引"
+          }
+        }
+      }
+    },
+    "已导入 %lld 张，可以去「搜索」里按关键词找到它们": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Imported %lld image; you can find it by keyword in Search"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Imported %lld images; you can find them by keyword in Search"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚を読み込みました。「検索」でキーワードから探せます"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已导入 %lld 张，可以去「搜索」里按关键词找到它们"
+          }
+        }
+      }
+    },
+    "已建立索引": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indexed"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックス作成済み"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已建立索引"
+          }
+        }
+      }
+    },
+    "已拒绝": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denied"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拒否"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拒绝"
+          }
+        }
+      }
+    },
+    "已索引 %lld 张图片 · 全部在本机完成": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld image indexed · all on this device"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld images indexed · all on this device"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚をインデックス済み · すべてこの端末内で処理"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已索引 %lld 张图片 · 全部在本机完成"
+          }
+        }
+      }
+    },
+    "平均每张 %lld 毫秒（同时处理 %lld 张）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ms per image on average (%lld at a time)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1枚あたり平均 %lld ミリ秒（同時に %lld 枚処理）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均每张 %lld 毫秒（同时处理 %lld 张）"
+          }
+        }
+      }
+    },
+    "建索引实验（开发用）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indexing Experiments (Development)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックス作成の実験（開発用）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建索引实验（开发用）"
+          }
+        }
+      }
+    },
+    "建索引方式（评测用）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indexing Method (Evaluation)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックス作成の方式（評価用）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建索引方式（评测用）"
+          }
+        }
+      }
+    },
+    "建索引有 %lld 秒没有进展，系统的图片识别可能卡住了%@。请把图搜从后台划掉再打开，会从没做完的地方接着做。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indexing has made no progress for %lld seconds; the system's image recognition may be stuck%@. Swipe TuSou away in the app switcher and reopen it — indexing will continue where it left off."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックス作成が %lld 秒間進んでいません。システムの画像認識が止まっている可能性があります%@。App スイッチャーで TuSou を上にスワイプして終了し、もう一度開いてください。中断したところから続けます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建索引有 %lld 秒没有进展，系统的图片识别可能卡住了%@。请把图搜从后台划掉再打开，会从没做完的地方接着做。"
+          }
+        }
+      }
+    },
+    "当前：%@。%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current: %@. %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在：%@。%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前：%@。%@"
+          }
+        }
+      }
+    },
+    "很热": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "serious"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高い"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "很热"
+          }
+        }
+      }
+    },
+    "快捷方式：在快捷指令中打开 tusou://search?q=关键词 可直接搜索。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcut: open tusou://search?q=keyword in Shortcuts to search directly."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカット：「ショートカット」App で tusou://search?q=キーワード を開くと直接検索できます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷方式：在快捷指令中打开 tusou://search?q=关键词 可直接搜索。"
+          }
+        }
+      }
+    },
+    "快速通道同时算": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast lane concurrency"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高速レーンの同時処理数"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速通道同时算"
+          }
+        }
+      }
+    },
+    "截图": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショット"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截图"
+          }
+        }
+      }
+    },
+    "打开（默认）：一是画面语义比对时，先扣掉所有描述都有的「一张照片」这类成分，跟什么描述都有点像的照片不再老是混进结果、排到前面；二是只搜一个词时，画面标签和画面语义都认出来的照片，排在只有一种认出来的前面。关掉：回到 11-20 之前的算法，同一个查询可以开、关各搜一次对比。离开评测模式时会恢复成打开。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On (default): first, visual matching subtracts the component that every description shares (“a photo”), so photos that vaguely resemble any description no longer keep showing up at the top; second, for single-word searches, photos recognized by both the image labels and visual meaning rank above those recognized by only one. Off: the algorithm used before 11-20, so you can search the same query with it on and off to compare. Leaving evaluation mode turns it back on."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オン（デフォルト）：1つ目に、画像の意味照合で、すべての説明に共通する「写真」のような成分を差し引きます。どんな説明にも少し似ている写真が結果の上位に混ざり続けることがなくなります。2つ目に、1語だけで検索したとき、画像ラベルと画像の意味の両方で認識された写真を、片方だけの写真より上に並べます。オフ：11-20 以前のアルゴリズムに戻ります。同じ検索語でオン・オフを切り替えて比べられます。評価モードを終了するとオンに戻ります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开（默认）：一是画面语义比对时，先扣掉所有描述都有的「一张照片」这类成分，跟什么描述都有点像的照片不再老是混进结果、排到前面；二是只搜一个词时，画面标签和画面语义都认出来的照片，排在只有一种认出来的前面。关掉：回到 11-20 之前的算法，同一个查询可以开、关各搜一次对比。离开评测模式时会恢复成打开。"
+          }
+        }
+      }
+    },
+    "打开（默认）：先识别画面，做完整个相册就能按画面搜；图中文字同时识别，跟不上的随后补上。关掉：回到原来一张图一次做完全部识别的方式。改了以后点「重建全部索引」，在「最近一次建索引的耗时」里就能对比两种方式。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On (default): pictures are recognized first, so your whole library becomes searchable by content sooner; text in images is recognized at the same time and whatever can't keep up is done afterwards. Off: the original method that does all recognition for an image in one go. After changing it, tap “Rebuild Entire Index” and compare the two methods under “Last Indexing Time”."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オン（デフォルト）：先に画像を認識し、ライブラリ全体を早く内容で検索できるようにします。画像内の文字も同時に認識し、間に合わない分は後で補います。オフ：1枚の画像のすべての認識を一度に行う従来の方式に戻ります。変更後に「インデックスをすべて再作成」をタップすると、「前回のインデックス作成の所要時間」で2つの方式を比べられます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开（默认）：先识别画面，做完整个相册就能按画面搜；图中文字同时识别，跟不上的随后补上。关掉：回到原来一张图一次做完全部识别的方式。改了以后点「重建全部索引」，在「最近一次建索引的耗时」里就能对比两种方式。"
+          }
+        }
+      }
+    },
+    "找到 %lld 张": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld result"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld results"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚見つかりました"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找到 %lld 张"
+          }
+        }
+      }
+    },
+    "拍摄于%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taken %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撮影日：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍摄于%@"
+          }
+        }
+      }
+    },
+    "拷贝结果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy results"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結果をコピー"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝结果"
+          }
+        }
+      }
+    },
+    "拿到的图最长边：中位数 %lld 像素，最大 %lld 像素": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longest side of loaded images: median %lld px, max %lld px"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込んだ画像の長辺：中央値 %lld ピクセル、最大 %lld ピクセル"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拿到的图最长边：中位数 %lld 像素，最大 %lld 像素"
+          }
+        }
+      }
+    },
+    "按相似度排列 %lld 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ranked by similarity"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類似度順に %lld 枚"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按相似度排列 %lld 张"
+          }
+        }
+      }
+    },
+    "排队等 MobileCLIP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting for MobileCLIP"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP 待ち"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排队等 MobileCLIP"
+          }
+        }
+      }
+    },
+    "推算一万张：第 1 步约 %@ 秒，加上枚举相册约 %@ 秒、扫描比对约 %@ 秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projected for 10,000 photos: step 1 about %@ s, plus about %@ s to enumerate the library and %@ s to scan and compare"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1万枚の推定：ステップ1は約 %@ 秒、さらにライブラリの列挙に約 %@ 秒、スキャンと照合に約 %@ 秒"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "推算一万张：第 1 步约 %@ 秒，加上枚举相册约 %@ 秒、扫描比对约 %@ 秒"
+          }
+        }
+      }
+    },
+    "搜索": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索"
+          }
+        }
+      }
+    },
+    "收起只符合部分条件的 %lld 张": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hide %lld partial match"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Hide %lld partial matches"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一部一致の %lld 枚を隠す"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收起只符合部分条件的 %lld 张"
+          }
+        }
+      }
+    },
+    "数据库错误：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Database error: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データベースエラー：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据库错误：%@"
+          }
+        }
+      }
+    },
+    "整个相册已经能按画面内容搜了；现在识别场景标签、人脸和二维码，做完的图片按这些也能搜到，图中文字在最后一步识别。建索引时屏幕保持常亮。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your whole library is already searchable by content. Now recognizing scene labels, faces and QR codes — finished images can be found by these too; text in images is recognized in the last step. The screen stays on while indexing."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリ全体はすでに内容で検索できます。いまシーンのラベル、顔、QRコードを認識しています。終わった画像はこれらでも検索できます。画像内の文字は最後のステップで認識します。インデックス作成中は画面がオンのままになります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整个相册已经能按画面内容搜了；现在识别场景标签、人脸和二维码，做完的图片按这些也能搜到，图中文字在最后一步识别。建索引时屏幕保持常亮。"
+          }
+        }
+      }
+    },
+    "整句翻译中文、日文查询": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate Chinese & Japanese Queries as Sentences"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中国語・日本語の検索語を文ごと翻訳"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整句翻译中文、日文查询"
+          }
+        }
+      }
+    },
+    "文件名": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File Name"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル名"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件名"
+          }
+        }
+      }
+    },
+    "文件名含「%@」": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File name contains “%@”"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル名に「%@」"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件名含「%@」"
+          }
+        }
+      }
+    },
+    "文字识别": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text recognition"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字認識"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字识别"
+          }
+        }
+      }
+    },
+    "文字识别先用快速模式探路": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probe with fast mode before text recognition"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字認識はまず高速モードで確認"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字识别先用快速模式探路"
+          }
+        }
+      }
+    },
+    "新拍的照片、编辑或删除照片都会自动增量更新索引。建索引时先只算画面语义，做完整个相册就能按画面搜；画面标签、人脸、二维码和图中文字随后接着识别。建索引时屏幕保持常亮，因为锁屏后 App 会被系统暂停。「只拿到小预览图的照片」是原图不在这台 iPhone 上（多半在 iCloud）、系统只给了很小预览图的照片：图搜不联网下载原图，这些照片画面识别不准，也认不出图中文字。照片下载到本机后，点「重新扫描」会重新识别。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New, edited and deleted photos update the index automatically. Indexing first computes only the visual meaning, so your whole library becomes searchable by content quickly; scene labels, faces, QR codes and text in images are recognized afterwards. The screen stays on while indexing, because the system pauses the app when the screen locks. “Photos with only a small preview” are photos whose originals aren't on this iPhone (usually in iCloud) and for which the system provides only a tiny preview: TuSou never downloads originals, so recognition of these photos is unreliable and their text can't be read. After the photos are downloaded to this iPhone, tap “Rescan” to recognize them again."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しく撮った写真や、編集・削除した写真は自動的にインデックスに反映されます。まず画像の意味だけを計算するため、ライブラリ全体をすぐに内容で検索できます。シーンのラベル、顔、QRコード、画像内の文字はその後に続けて認識します。画面がロックされるとシステムが App を一時停止するため、インデックス作成中は画面がオンのままになります。「小さなプレビューしかない写真」は、オリジナルがこの iPhone になく（多くは iCloud）、システムが小さなプレビューしか渡さない写真です。TuSou はオリジナルをダウンロードしないため、これらの写真は画像認識の精度が低く、画像内の文字も読み取れません。写真をこの iPhone にダウンロードしたあと「再スキャン」をタップすると、もう一度認識します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新拍的照片、编辑或删除照片都会自动增量更新索引。建索引时先只算画面语义，做完整个相册就能按画面搜；画面标签、人脸、二维码和图中文字随后接着识别。建索引时屏幕保持常亮，因为锁屏后 App 会被系统暂停。「只拿到小预览图的照片」是原图不在这台 iPhone 上（多半在 iCloud）、系统只给了很小预览图的照片：图搜不联网下载原图，这些照片画面识别不准，也认不出图中文字。照片下载到本机后，点「重新扫描」会重新识别。"
+          }
+        }
+      }
+    },
+    "新拍的照片、编辑或删除照片都会自动增量更新索引。建索引时先识别画面，做完整个相册就能按画面搜；图中文字同时在识别，跟不上的随后补上。建索引时屏幕保持常亮，因为锁屏后 App 会被系统暂停。「只拿到小预览图的照片」是原图不在这台 iPhone 上（多半在 iCloud）、系统只给了很小预览图的照片：图搜不联网下载原图，这些照片画面识别不准，也认不出图中文字。照片下载到本机后，点「重新扫描」会重新识别。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New, edited and deleted photos update the index automatically. Pictures are recognized first, so your whole library becomes searchable by content sooner; text in images is recognized at the same time and whatever can't keep up is done afterwards. The screen stays on while indexing, because the system pauses the app when the screen locks. “Photos with only a small preview” are photos whose originals aren't on this iPhone (usually in iCloud) and for which the system provides only a tiny preview: TuSou never downloads originals, so recognition of these photos is unreliable and their text can't be read. After the photos are downloaded to this iPhone, tap “Rescan” to recognize them again."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しく撮った写真や、編集・削除した写真は自動的にインデックスに反映されます。先に画像を認識するため、ライブラリ全体を早く内容で検索できます。画像内の文字も同時に認識し、間に合わない分は後で補います。画面がロックされるとシステムが App を一時停止するため、インデックス作成中は画面がオンのままになります。「小さなプレビューしかない写真」は、オリジナルがこの iPhone になく（多くは iCloud）、システムが小さなプレビューしか渡さない写真です。TuSou はオリジナルをダウンロードしないため、これらの写真は画像認識の精度が低く、画像内の文字も読み取れません。写真をこの iPhone にダウンロードしたあと「再スキャン」をタップすると、もう一度認識します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新拍的照片、编辑或删除照片都会自动增量更新索引。建索引时先识别画面，做完整个相册就能按画面搜；图中文字同时在识别，跟不上的随后补上。建索引时屏幕保持常亮，因为锁屏后 App 会被系统暂停。「只拿到小预览图的照片」是原图不在这台 iPhone 上（多半在 iCloud）、系统只给了很小预览图的照片：图搜不联网下载原图，这些照片画面识别不准，也认不出图中文字。照片下载到本机后，点「重新扫描」会重新识别。"
+          }
+        }
+      }
+    },
+    "日落": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sunset"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夕日"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日落"
+          }
+        }
+      }
+    },
+    "日语 → 英语": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japanese → English"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日本語 → 英語"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日语 → 英语"
+          }
+        }
+      }
+    },
+    "时间": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日時"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "时间"
+          }
+        }
+      }
+    },
+    "暂不，只检索导入的图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Now — Search Imported Images Only"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今はしない（読み込んだ画像だけを検索）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂不，只检索导入的图片"
+          }
+        }
+      }
+    },
+    "暂时无法分析": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't analyze yet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在分析できない"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时无法分析"
+          }
+        }
+      }
+    },
+    "最后一步：识别图中文字": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last step: Recognizing text in images"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最後のステップ：画像内の文字を認識"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最后一步：识别图中文字"
+          }
+        }
+      }
+    },
+    "最新 %@ 张：从开始扫描到能按画面搜 %@ 秒（同时算 %lld 张），算出向量 %@ 张，卡住 %lld 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest %@ photos: %@ s from scan start until searchable by content (%lld at a time); vectors computed for %@, stalled %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新 %@ 枚：スキャン開始から内容で検索できるまで %@ 秒（同時に %lld 枚）、ベクトルを計算できたのは %@ 枚、止まったのは %lld 枚"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新 %@ 张：从开始扫描到能按画面搜 %@ 秒（同时算 %lld 张），算出向量 %@ 张，卡住 %lld 张"
+          }
+        }
+      }
+    },
+    "最新 %lld 张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest %lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新 %lld 枚"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最新 %lld 张"
+          }
+        }
+      }
+    },
+    "最近一次建索引的耗时": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Indexing Time"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回のインデックス作成の所要時間"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近一次建索引的耗时"
+          }
+        }
+      }
+    },
+    "有": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あり"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有"
+          }
+        }
+      }
+    },
+    "有 %lld 张图片的索引没能保存，下次扫描会重试：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Index not saved for some images (%lld); will retry on the next scan: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚の画像のインデックスを保存できませんでした。次回のスキャンで再試行します：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 %lld 张图片的索引没能保存，下次扫描会重试：%@"
+          }
+        }
+      }
+    },
+    "有 %lld 张图片的索引没能保存，暂时搜不到它们，下次扫描会重试。": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The index for %lld image couldn't be saved, so it can't be found for now; it will be retried on the next scan."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The index for %lld images couldn't be saved, so they can't be found for now; they will be retried on the next scan."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 枚の画像のインデックスを保存できなかったため、現在は検索できません。次回のスキャンで再試行します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 %lld 张图片的索引没能保存，暂时搜不到它们，下次扫描会重试。"
+          }
+        }
+      }
+    },
+    "有人脸": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has faces"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顔あり"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有人脸"
+          }
+        }
+      }
+    },
+    "有的路数结果不一致或没算出来，见下面每一行。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some concurrency levels gave different results or failed; see each row below."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一部の並列数で結果が一致しないか、計算できませんでした。下の各行を参照してください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有的路数结果不一致或没算出来，见下面每一行。"
+          }
+        }
+      }
+    },
+    "未授权": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Determined"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未許可"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未授权"
+          }
+        }
+      }
+    },
+    "未知": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        }
+      }
+    },
+    "条形码": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barcode"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バーコード"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "条形码"
+          }
+        }
+      }
+    },
+    "来源": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ソース"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来源"
+          }
+        }
+      }
+    },
+    "枚举相册：共 %@ 张，用时 %lld 毫秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enumerating the library: %@ photos in %lld ms"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリの列挙：全 %@ 枚、%lld ミリ秒"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "枚举相册：共 %@ 张，用时 %lld 毫秒"
+          }
+        }
+      }
+    },
+    "查系统翻译语言：%lld 毫秒（同时进行）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking system translation languages: %lld ms (in parallel)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム翻訳の言語の確認：%lld ミリ秒（並行して実行）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查系统翻译语言：%lld 毫秒（同时进行）"
+          }
+        }
+      }
+    },
+    "查询的翻译": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Query Translation"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索語の翻訳"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查询的翻译"
+          }
+        }
+      }
+    },
+    "检索排序的两项改进": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two ranking improvements"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索順位の2つの改善"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检索排序的两项改进"
+          }
+        }
+      }
+    },
+    "检索方式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Mode"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索方式"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检索方式"
+          }
+        }
+      }
+    },
+    "检索方式（评测用）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Method (Evaluation)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索方式（評価用）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检索方式（评测用）"
+          }
+        }
+      }
+    },
+    "模型未安装": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model not installed"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モデル未インストール"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型未安装"
+          }
+        }
+      }
+    },
+    "正在加载模型…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading model…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モデルを読み込み中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在加载模型…"
+          }
+        }
+      }
+    },
+    "正在导入…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importing…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在导入…"
+          }
+        }
+      }
+    },
+    "正在建立索引": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indexing"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックス作成中"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在建立索引"
+          }
+        }
+      }
+    },
+    "正在本机建立索引": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indexing on this device"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末でインデックス作成中"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在本机建立索引"
+          }
+        }
+      }
+    },
+    "正在本机建立索引 %lld/%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indexing on this device %lld/%lld"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末でインデックス作成中 %lld/%lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在本机建立索引 %lld/%lld"
+          }
+        }
+      }
+    },
+    "正在枚举相册…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enumerating the photo library…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真ライブラリを列挙しています…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在枚举相册…"
+          }
+        }
+      }
+    },
+    "正在测…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在测…"
+          }
+        }
+      }
+    },
+    "正在测：%lld 张照片，每种路数算两遍，大约要半分钟到一分钟…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring with %lld photos, each concurrency level twice; this takes about 30 seconds to a minute…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定中：写真 %lld 枚、各並列数で2回ずつ。30秒〜1分ほどかかります…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在测：%lld 张照片，每种路数算两遍，大约要半分钟到一分钟…"
+          }
+        }
+      }
+    },
+    "正在测：最新 %@ 张照片，第 1 步做完就停。测的时候别切出 App…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring the newest %@ photos; stops after step 1. Stay in the app while it runs…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定中：最新 %@ 枚の写真。ステップ1が終わったら止まります。測定中はアプリを切り替えないでください…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在测：最新 %@ 张照片，第 1 步做完就停。测的时候别切出 App…"
+          }
+        }
+      }
+    },
+    "正在清空旧索引…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clearing old index…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "古いインデックスを消去中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在清空旧索引…"
+          }
+        }
+      }
+    },
+    "正在读取照片…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading photos…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真を読み込み中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在读取照片…"
+          }
+        }
+      }
+    },
+    "正在读取相册…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading photo library…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真ライブラリを読み込み中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在读取相册…"
+          }
+        }
+      }
+    },
+    "正在载入索引…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading index…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックスを読み込み中…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在载入索引…"
+          }
+        }
+      }
+    },
+    "正常": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nominal"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
+          }
+        }
+      }
+    },
+    "此设备无法运行画面识别模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device can't run the image recognition model"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末では画像認識モデルを実行できません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备无法运行画面识别模型"
+          }
+        }
+      }
+    },
+    "每次扫描最多分析": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max per scan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1回のスキャンで分析する上限"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次扫描最多分析"
+          }
+        }
+      }
+    },
+    "每秒 %lld 张 · %@ 倍": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld images/s · %@×"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎秒 %lld 枚 · %@ 倍"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每秒 %lld 张 · %@ 倍"
+          }
+        }
+      }
+    },
+    "每秒 %lld 张，照这个速度一万张约 %lld 秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld images per second; at this rate 10,000 images take about %lld s"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎秒 %lld 枚。この速さなら1万枚で約 %lld 秒"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每秒 %lld 张，照这个速度一万张约 %lld 秒"
+          }
+        }
+      }
+    },
+    "没导入成功的编号：%@（重新选这几张导入，会补上这些编号）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers not imported: %@ (select these images again to fill in the numbers)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込めなかった番号：%@（この画像をもう一度選んで読み込むと、番号が補われます）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没导入成功的编号：%@（重新选这几张导入，会补上这些编号）"
+          }
+        }
+      }
+    },
+    "没有同时符合全部条件的图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No images match all the terms"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての条件に一致する画像はありません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有同时符合全部条件的图片"
+          }
+        }
+      }
+    },
+    "没有导入任何图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No images were imported"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像は読み込まれませんでした"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有导入任何图片"
+          }
+        }
+      }
+    },
+    "没有找到相关图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching images"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一致する画像が見つかりません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有找到相关图片"
+          }
+        }
+      }
+    },
+    "没有相册访问权限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Access to Photos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真へのアクセス権がありません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有相册访问权限"
+          }
+        }
+      }
+    },
+    "没有高置信度的结果，以下图片可能相关": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No high-confidence results; these images may be related"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確度の高い結果はありません。以下の画像が関連している可能性があります"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有高置信度的结果，以下图片可能相关"
+          }
+        }
+      }
+    },
+    "没跑成的识别": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incomplete recognition"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未完了の認識"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没跑成的识别"
+          }
+        }
+      }
+    },
+    "没跑成：%@。依赖这些识别的搜索结果可能不全。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not completed: %@. Search results that rely on these may be incomplete."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未完了：%@。これに依存する検索結果は不完全な可能性があります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没跑成：%@。依赖这些识别的搜索结果可能不全。"
+          }
+        }
+      }
+    },
+    "测 MobileCLIP 同时算几张最快": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure MobileCLIP concurrency"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP の最適な並列数を測る"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测 MobileCLIP 同时算几张最快"
+          }
+        }
+      }
+    },
+    "测快速通道（端到端）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure the fast lane (end to end)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高速レーンを測定（エンドツーエンド）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测快速通道（端到端）"
+          }
+        }
+      }
+    },
+    "测试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testing"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テスト"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试"
+          }
+        }
+      }
+    },
+    "测速（开发用）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed tests (development)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度測定（開発用）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测速（开发用）"
+          }
+        }
+      }
+    },
+    "海边": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "beach"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "海辺"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "海边"
+          }
+        }
+      }
+    },
+    "清空并重建全部索引？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear and rebuild the entire index?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックスをすべて消去して再作成しますか？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清空并重建全部索引？"
+          }
+        }
+      }
+    },
+    "清空索引失败，原有索引保持不变：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't clear the index; the existing index is unchanged: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックスを消去できませんでした。既存のインデックスはそのままです：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清空索引失败，原有索引保持不变：%@"
+          }
+        }
+      }
+    },
+    "版本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        }
+      }
+    },
+    "猫": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cat"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫"
+          }
+        }
+      }
+    },
+    "生日蛋糕": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "birthday cake"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "誕生日ケーキ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生日蛋糕"
+          }
+        }
+      }
+    },
+    "用相册里最新的 %lld 张照片测：最快是同时算 %lld 张，每秒 %lld 张，比一张一张算快 %@ 倍；同时算 %lld 张就到了最快的 95%%。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measured with the %lld newest photos: fastest at %lld at once, %lld images per second, %@× faster than one at a time; %lld at once already reaches 95%% of the fastest."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真ライブラリの最新 %lld 枚で測定：最速は同時に %lld 枚で毎秒 %lld 枚、1枚ずつより %@ 倍速く、同時に %lld 枚で最速の 95%% に達します。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用相册里最新的 %lld 张照片测：最快是同时算 %lld 张，每秒 %lld 张，比一张一张算快 %@ 倍；同时算 %lld 张就到了最快的 95%%。"
+          }
+        }
+      }
+    },
+    "画面内容已经都能搜了；文字识别完的图片，图中文字也已经能搜。建索引时屏幕保持常亮。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything is already searchable by content; images whose text has been recognized are searchable by their text too. The screen stays on while indexing."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての画像がすでに内容で検索できます。文字認識が終わった画像は、画像内の文字でも検索できます。インデックス作成中は画面がオンのままになります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面内容已经都能搜了；文字识别完的图片，图中文字也已经能搜。建索引时屏幕保持常亮。"
+          }
+        }
+      }
+    },
+    "画面分类": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classification"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像分類"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面分类"
+          }
+        }
+      }
+    },
+    "画面标签、人脸和二维码还没识别": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels, faces and QR codes not yet recognized"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ラベル・顔・QRコードの認識待ち"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面标签、人脸和二维码还没识别"
+          }
+        }
+      }
+    },
+    "画面识别": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image recognition"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像認識"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面识别"
+          }
+        }
+      }
+    },
+    "画面语义比对": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visual matching"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像の意味照合"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面语义比对"
+          }
+        }
+      }
+    },
+    "画面语义比对（%@）：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visual matching (%@): %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像の意味照合（%@）：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面语义比对（%@）：%@"
+          }
+        }
+      }
+    },
+    "画面语义相符 · 相似度 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visual match · similarity %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "意味が一致 · 類似度 %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面语义相符 · 相似度 %@"
+          }
+        }
+      }
+    },
+    "画面语义（%@）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visual Meaning (%@)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像の意味（%@）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面语义（%@）"
+          }
+        }
+      }
+    },
+    "画面语义（MobileCLIP-S2）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visual Meaning (MobileCLIP-S2)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像の意味（MobileCLIP-S2）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面语义（MobileCLIP-S2）"
+          }
+        }
+      }
+    },
+    "画面语义（MobileCLIP）有 %lld 张图超过 %lld 秒没算完，可能卡住了；建索引改成一次只算一张，接着做。没算完的图下次打开图搜时会补上。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visual meaning (MobileCLIP) took longer than %2$lld s on %1$lld image(s) and may be stuck; indexing now handles one image at a time and continues. Images that didn't finish will be done the next time you open TuSou."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像の意味（MobileCLIP）の計算が %lld 枚で %lld 秒以上終わらず、止まっている可能性があります。1枚ずつ処理する方式に切り替えて続けます。終わらなかった画像は、次に TuSou を開いたときに補います。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面语义（MobileCLIP）有 %lld 张图超过 %lld 秒没算完，可能卡住了；建索引改成一次只算一张，接着做。没算完的图下次打开图搜时会补上。"
+          }
+        }
+      }
+    },
+    "画面语义（MobileCLIP）有 %lld 张图超过 %lld 秒没算完，这次先跳过画面语义，接着识别画面标签、人脸和文字；下次打开图搜时会补上。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visual meaning (MobileCLIP) took longer than %2$lld s on %1$lld image(s), so it's skipped for now; scene labels, faces and text are still being recognized. It will be filled in the next time you open TuSou."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像の意味（MobileCLIP）の計算が %lld 枚で %lld 秒以上終わらなかったため、今回は画像の意味をスキップし、シーンのラベル、顔、文字の認識を続けます。次に TuSou を開いたときに補います。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面语义（MobileCLIP）有 %lld 张图超过 %lld 秒没算完，这次先跳过画面语义，接着识别画面标签、人脸和文字；下次打开图搜时会补上。"
+          }
+        }
+      }
+    },
+    "百分比是画面识别的置信度。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percentages are image recognition confidence."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パーセントは画像認識の信頼度です。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "百分比是画面识别的置信度。"
+          }
+        }
+      }
+    },
+    "目前只能搜索你选中的照片。改为「完全访问」后会自动为整个相册建立索引。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the photos you selected can be searched. Change to “Full Access” to index your whole library automatically."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は選択した写真だけを検索できます。「フルアクセス」に変更すると、ライブラリ全体のインデックスが自動的に作成されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前只能搜索你选中的照片。改为「完全访问」后会自动为整个相册建立索引。"
+          }
+        }
+      }
+    },
+    "目前只能检索在「导入」里添加的图片。如需检索相册，请到系统设置里开启照片权限。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For now you can only search images added under “Import”. To search your photo library, allow photo access in Settings."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在は「読み込み」で追加した画像だけを検索できます。写真ライブラリを検索するには、設定で写真へのアクセスをオンにしてください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前只能检索在「导入」里添加的图片。如需检索相册，请到系统设置里开启照片权限。"
+          }
+        }
+      }
+    },
+    "目前只能访问部分照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limited Photo Access"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一部の写真にのみアクセス可能"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前只能访问部分照片"
+          }
+        }
+      }
+    },
+    "相似度 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Similarity %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "類似度 %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相似度 %@"
+          }
+        }
+      }
+    },
+    "相册": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo Library"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真ライブラリ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相册"
+          }
+        }
+      }
+    },
+    "相册图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相册图片"
+          }
+        }
+      }
+    },
+    "相册照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library photos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリの写真"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相册照片"
+          }
+        }
+      }
+    },
+    "相册里的照片不到 %lld 张，测不了": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The library has fewer than %lld photos, so this can't be measured"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリの写真が %lld 枚未満のため測定できません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相册里的照片不到 %lld 张，测不了"
+          }
+        }
+      }
+    },
+    "第 1 步：画面语义": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 1: Visual meaning"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステップ1：画像の意味"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 1 步：画面语义"
+          }
+        }
+      }
+    },
+    "第 1 步：识别画面": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 1: Recognizing pictures"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステップ1：画像を認識"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 1 步：识别画面"
+          }
+        }
+      }
+    },
+    "第 2 步：画面标签、人脸和二维码": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 2: Scene labels, faces and QR codes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステップ2：シーンのラベル、顔、QRコード"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 2 步：画面标签、人脸和二维码"
+          }
+        }
+      }
+    },
+    "第 2 步：识别图中文字": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 2: Recognizing text in images"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステップ2：画像内の文字を認識"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 2 步：识别图中文字"
+          }
+        }
+      }
+    },
+    "第一步时同时识别文字（流水线）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognize text during step 1 (pipeline)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステップ1で文字も認識（パイプライン）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第一步时同时识别文字（流水线）"
+          }
+        }
+      }
+    },
+    "类型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "種類"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "类型"
+          }
+        }
+      }
+    },
+    "系统相册": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo Library"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真ライブラリ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统相册"
+          }
+        }
+      }
+    },
+    "索引": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Index"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックス"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "索引"
+          }
+        }
+      }
+    },
+    "索引数据库打不开（%@）。本次建立的索引不会保存，下次启动需要重新建立。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open the index database (%@). The index built this time won't be saved and will need to be rebuilt next launch."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックスのデータベースを開けません（%@）。今回作成したインデックスは保存されず、次回起動時に作り直す必要があります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "索引数据库打不开（%@）。本次建立的索引不会保存，下次启动需要重新建立。"
+          }
+        }
+      }
+    },
+    "索引没能保存（下次扫描重试）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Index not saved (retry on next scan)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックス未保存（次回スキャンで再試行）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "索引没能保存（下次扫描重试）"
+          }
+        }
+      }
+    },
+    "给对比测试用，平常不需要打开。打开后：搜索页出现「检索方式」（融合 / 只用 Vision / 只用 MobileCLIP）和「范围」（全部 / 只搜导入的图片）两组切换；结果按得分顺序全部列出，不再收起只符合部分条件的；缩略图标出名次和导入时的文件名；从相册导入的图片，原文件名已经是 IMG_07 这样的编号就沿用，其余按选择顺序命名为 IMG_01、IMG_02 …。关掉后恢复平常的搜索方式。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For comparison tests; normally you don't need it. When on: the search screen shows two sets of switches, “Search Mode” (Fusion / Vision only / MobileCLIP only) and “Scope” (All / Imported only); results are listed in score order without collapsing partial matches; thumbnails show the rank and the file name used at import; for images imported from Photos, a numbered original name like IMG_07 is kept and the rest are named IMG_01, IMG_02 … in selection order. Turn it off to return to the normal search."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比較テスト用で、普段はオンにする必要はありません。オンにすると、検索画面に「検索方式」（統合 / Vision のみ / MobileCLIP のみ）と「範囲」（すべて / 読み込んだ画像のみ）の切り替えが表示されます。結果はスコア順にすべて表示し、一部一致も折りたたみません。サムネイルには順位と読み込み時のファイル名を表示します。写真ライブラリから読み込んだ画像は、元のファイル名が IMG_07 のような番号ならそれを使い、それ以外は選択順に IMG_01、IMG_02 … と名付けます。オフにすると通常の検索に戻ります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "给对比测试用，平常不需要打开。打开后：搜索页出现「检索方式」（融合 / 只用 Vision / 只用 MobileCLIP）和「范围」（全部 / 只搜导入的图片）两组切换；结果按得分顺序全部列出，不再收起只符合部分条件的；缩略图标出名次和导入时的文件名；从相册导入的图片，原文件名已经是 IMG_07 这样的编号就沿用，其余按选择顺序命名为 IMG_01、IMG_02 …。关掉后恢复平常的搜索方式。"
+          }
+        }
+      }
+    },
+    "编号 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "番号 %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编号 %@"
+          }
+        }
+      }
+    },
+    "置信度是 Apple Vision 认为画面里有这样东西的把握，不是「这张图与搜索词有多相关」的概率。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidence is how sure Apple Vision is that the thing is in the picture — not the probability that the image is relevant to your search."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信頼度は、写っているものについての Apple Vision の確信度で、「この画像が検索語にどれだけ関連しているか」の確率ではありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "置信度是 Apple Vision 认为画面里有这样东西的把握，不是「这张图与搜索词有多相关」的概率。"
+          }
+        }
+      }
+    },
+    "美食": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "food"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グルメ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "美食"
+          }
+        }
+      }
+    },
+    "翻译语言未下载": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Languages not downloaded"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻訳言語が未ダウンロード"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻译语言未下载"
+          }
+        }
+      }
+    },
+    "自拍": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selfie"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セルフィー"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自拍"
+          }
+        }
+      }
+    },
+    "范围": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scope"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範囲"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "范围"
+          }
+        }
+      }
+    },
+    "融合": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fusion"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "統合"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "融合"
+          }
+        }
+      }
+    },
+    "设备：%@ · %@ · 温度：开始时%@，结束时%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device: %@ · %@ · Thermal state: %@ at start, %@ at end"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイス：%@ · %@ · 温度状態：開始時 %@、終了時 %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备：%@ · %@ · 温度：开始时%@，结束时%@"
+          }
+        }
+      }
+    },
+    "设置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
+          }
+        }
+      }
+    },
+    "访问权限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセス権"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "访问权限"
+          }
+        }
+      }
+    },
+    "评测模式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evaluation Mode"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "評価モード"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "评测模式"
+          }
+        }
+      }
+    },
+    "评测模式：按文件名排列。从「文件」导入时保留原来的文件名；从相册选择时，原文件名已经是 IMG_07 这样的编号就沿用，其余按点选的顺序编号。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evaluation mode: sorted by file name. Images imported from Files keep their names; for images chosen from Photos, a numbered original name like IMG_07 is kept and the rest are numbered in the order you tapped them."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "評価モード：ファイル名順に並べます。「ファイル」から読み込んだ画像は元のファイル名のまま、写真から選んだ画像は元のファイル名が IMG_07 のような番号ならそれを使い、それ以外はタップした順に番号を付けます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "评测模式：按文件名排列。从「文件」导入时保留原来的文件名；从相册选择时，原文件名已经是 IMG_07 这样的编号就沿用，其余按点选的顺序编号。"
+          }
+        }
+      }
+    },
+    "识别到的内容（Apple Vision，本机）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognized Content (Apple Vision, on device)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認識された内容（Apple Vision・端末上）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "识别到的内容（Apple Vision，本机）"
+          }
+        }
+      }
+    },
+    "识别场景、物体、图中文字和人脸；已完成的部分现在就能搜。建索引时屏幕保持常亮。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognizing scenes, objects, text in images and faces; finished images are already searchable. The screen stays on while indexing."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シーン、物、画像内の文字、顔を認識しています。完了した分はもう検索できます。インデックス作成中は画面がオンのままになります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "识别场景、物体、图中文字和人脸；已完成的部分现在就能搜。建索引时屏幕保持常亮。"
+          }
+        }
+      }
+    },
+    "试试搜": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Searching"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索してみる"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "试试搜"
+          }
+        }
+      }
+    },
+    "详情": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "詳細"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "详情"
+          }
+        }
+      }
+    },
+    "请在弹窗中选择「允许完全访问」，这样才能搜索整个相册。照片只在这台 iPhone 上分析，不会上传。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose “Allow Full Access” in the prompt so you can search your whole library. Photos are analyzed only on this iPhone and never uploaded."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示されるダイアログで「フルアクセスを許可」を選ぶと、ライブラリ全体を検索できます。写真はこの iPhone 上でのみ分析され、アップロードされることはありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在弹窗中选择「允许完全访问」，这样才能搜索整个相册。照片只在这台 iPhone 上分析，不会上传。"
+          }
+        }
+      }
+    },
+    "读取已有索引失败：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the existing index: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "既存のインデックスを読み込めませんでした：%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取已有索引失败：%@"
+          }
+        }
+      }
+    },
+    "读图": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像読み込み"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读图"
+          }
+        }
+      }
+    },
+    "读小图": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thumbnail"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "縮小画像の読み込み"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读小图"
+          }
+        }
+      }
+    },
+    "读已有索引：%lld 毫秒（%@ 张）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the existing index: %lld ms (%@ images)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "既存のインデックスの読み込み：%lld ミリ秒（%@ 枚）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读已有索引：%lld 毫秒（%@ 张）"
+          }
+        }
+      }
+    },
+    "跳过文字识别": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip text recognition"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字認識をスキップ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过文字识别"
+          }
+        }
+      }
+    },
+    "输入关键词，如 海边、猫、发票": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keywords, e.g. beach, cat, receipt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーワード（例：海辺、猫、レシート）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入关键词，如 海边、猫、发票"
+          }
+        }
+      }
+    },
+    "过热": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "critical"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "危険"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过热"
+          }
+        }
+      }
+    },
+    "还有 %lld 张图片没建好索引，没有参与这次检索；建好后结果会自动更新。": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld image isn't indexed yet and wasn't included in this search; results update automatically when it's done."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld images aren't indexed yet and weren't included in this search; results update automatically when they're done."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだインデックスがない画像 %lld 枚は今回の検索に含まれていません。作成されると結果は自動的に更新されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还有 %lld 张图片没建好索引，没有参与这次检索；建好后结果会自动更新。"
+          }
+        }
+      }
+    },
+    "还有 %lld 张图片的文字没识别完，按图中文字找到的结果可能不全；识别完后结果会自动更新。": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Text in %lld image hasn't been recognized yet, so results based on text in images may be incomplete; they update automatically when recognition finishes."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Text in %lld images hasn't been recognized yet, so results based on text in images may be incomplete; they update automatically when recognition finishes."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ文字認識が終わっていない画像が %lld 枚あるため、画像内の文字による結果は不完全な可能性があります。認識が終わると結果は自動的に更新されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还有 %lld 张图片的文字没识别完，按图中文字找到的结果可能不全；识别完后结果会自动更新。"
+          }
+        }
+      }
+    },
+    "还有 %lld 张图片的画面标签、人脸和二维码还没识别完，按这些找到的结果可能不全；识别完后结果会自动更新。": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Scene labels, faces and QR codes in %lld image haven't been recognized yet, so results based on them may be incomplete; they update automatically when recognition finishes."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Scene labels, faces and QR codes in %lld images haven't been recognized yet, so results based on them may be incomplete; they update automatically when recognition finishes."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだシーンのラベル、顔、QRコードの認識が終わっていない画像が %lld 枚あるため、これらによる結果は不完全な可能性があります。認識が終わると結果は自動的に更新されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还有 %lld 张图片的画面标签、人脸和二维码还没识别完，按这些找到的结果可能不全；识别完后结果会自动更新。"
+          }
+        }
+      }
+    },
+    "还没有导入图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Imported Images"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込んだ画像はありません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有导入图片"
+          }
+        }
+      }
+    },
+    "这台设备上 MobileCLIP 不可用，这个方式没有结果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileCLIP isn't available on this device; this mode has no results"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末では MobileCLIP を使えないため、この方式では結果が出ません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台设备上 MobileCLIP 不可用，这个方式没有结果"
+          }
+        }
+      }
+    },
+    "这台设备上能直接读到的照片不到 10 张，测不了": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fewer than 10 photos can be read directly on this device; can't measure"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この端末で直接読み込める写真が 10 枚未満のため、測定できません"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台设备上能直接读到的照片不到 10 张，测不了"
+          }
+        }
+      }
+    },
+    "这张图片暂时无法分析（原图可能只在 iCloud，本机没有可用的预览图）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This image can't be analyzed yet (the original may be only in iCloud, with no usable preview on this device)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この画像はまだ分析できません（オリジナルが iCloud にしかなく、この端末に使えるプレビューがない可能性があります）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这张图片暂时无法分析（原图可能只在 iCloud，本机没有可用的预览图）"
+          }
+        }
+      }
+    },
+    "这次打开 App：": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app launch:"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今回のアプリ起動："
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这次打开 App："
+          }
+        }
+      }
+    },
+    "进程启动到开始加载：%lld 毫秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Process start to loading: %lld ms"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロセス起動から読み込み開始まで：%lld ミリ秒"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进程启动到开始加载：%lld 毫秒"
+          }
+        }
+      }
+    },
+    "选择": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择"
+          }
+        }
+      }
+    },
+    "部分 · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一部 · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分 · %@"
+          }
+        }
+      }
+    },
+    "部分图片未完成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incomplete for some images"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一部の画像で未完了"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分图片未完成"
+          }
+        }
+      }
+    },
+    "部分图片没能完成识别": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some images couldn't be fully recognized"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一部の画像で認識が完了しませんでした"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分图片没能完成识别"
+          }
+        }
+      }
+    },
+    "部分照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limited"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一部の写真"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分照片"
+          }
+        }
+      }
+    },
+    "重建": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rebuild"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再作成"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重建"
+          }
+        }
+      }
+    },
+    "重建全部索引": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rebuild Entire Index"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インデックスをすべて再作成"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重建全部索引"
+          }
+        }
+      }
+    },
+    "重新扫描": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rescan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再スキャン"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新扫描"
+          }
+        }
+      }
+    },
+    "需要 iOS 18 或更新的系统": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requires iOS 18 or later"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 18 以降が必要"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要 iOS 18 或更新的系统"
+          }
+        }
+      }
+    },
+    "需要重新分析所有图片，照片多时会花一些时间。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All images will be analyzed again; this can take a while with many photos."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての画像を分析し直します。写真が多いと時間がかかります。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要重新分析所有图片，照片多时会花一些时间。"
+          }
+        }
+      }
+    },
+    "预处理": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preprocessing"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前処理"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预处理"
+          }
+        }
+      }
+    },
+    "默认（%lld 张）": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Default (%lld image)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Default (%lld images)"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デフォルト（%lld 枚）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认（%lld 张）"
+          }
+        }
+      }
+    },
+    "（中途停下）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " (stopped early)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "（途中で停止）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "（中途停下）"
+          }
+        }
+      }
+    },
+    "（卡住时正在做：%@）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " (in progress when it stalled: %@)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "（停止時の処理：%@）"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "（卡住时正在做：%@）"
+          }
+        }
+      }
+    },
+    "，能按画面搜 %@ 秒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", searchable by content at %@ s"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "、内容で検索できるまで %@ 秒"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "，能按画面搜 %@ 秒"
+          }
+        }
+      }
+    },
+    "；": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "; "
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "、"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "；"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

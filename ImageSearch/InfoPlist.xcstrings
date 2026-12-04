@@ -1,0 +1,66 @@
+{
+  "sourceLanguage": "zh-Hans",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Bundle display name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TuSou"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TuSou"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图搜"
+          }
+        }
+      }
+    },
+    "CFBundleName": {
+      "comment": "Bundle name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ImageSearch"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "comment": "Privacy - Photo Library Usage Description",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TuSou reads all the photos in your library to build a local search index on this iPhone, so you can find any photo by keyword. Photos are never uploaded, and the app never goes online."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TuSou はライブラリ内のすべての写真を読み取り、この iPhone 上で検索用のインデックスを作成します。これにより、どの写真もキーワードで見つけられます。写真がアップロードされることはなく、App は通信しません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图搜需要读取相册里的全部照片，在这台 iPhone 上建立本地检索索引，这样你就能用关键词找到任意一张照片。照片不会上传，App 也不联网。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
